@@ -85,9 +85,35 @@ def load_fdc(cur) -> tuple[int, int]:
     return len(used), len(rows)
 
 
+# Derived intakes: computed per respondent BEFORE taking percentiles. Summing the percentiles
+# of two nutrients is not the percentile of their sum -- for EPA and DHA, whose distributions
+# are dominated by whether a person ate fish that day, the difference is material.
+DERIVED = {
+    "EPA_DHA": (["DR1TP205", "DR1TP226"], "g/day"),
+}
+
+
 def load_nhanes(cur) -> int:
     df = pd.read_sas(NHANES, format="xport")
     n = 0
+    for code, (cols, unit) in DERIVED.items():
+        if not all(c in df.columns for c in cols):
+            continue
+        s = sum(pd.to_numeric(df[c], errors="coerce") for c in cols).dropna()
+        if s.empty:
+            continue
+        p = np.percentile(s, [5, 25, 50, 75, 95, 99])
+        cur.execute("""
+            INSERT INTO ref.population_intake
+              (survey, nutrient_code, unit, n_respondents, mean, p05, p25, p50, p75, p95, p99, notes)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+            ON CONFLICT (survey, nutrient_code) DO UPDATE SET
+              n_respondents=EXCLUDED.n_respondents, mean=EXCLUDED.mean, p05=EXCLUDED.p05,
+              p25=EXCLUDED.p25, p50=EXCLUDED.p50, p75=EXCLUDED.p75, p95=EXCLUDED.p95,
+              p99=EXCLUDED.p99, notes=EXCLUDED.notes""",
+            (SURVEY, code, unit, int(s.size), float(s.mean()), *[float(x) for x in p],
+             "Derived per respondent then summarised; summing separate percentiles would be wrong."))
+        n += 1
     for var, (code, unit) in NHANES_MAP.items():
         if var not in df.columns:
             continue

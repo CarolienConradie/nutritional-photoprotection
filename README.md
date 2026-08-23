@@ -1,50 +1,215 @@
-# Nutritional Photoprotection Intelligence (NPI)
+# Nutritional Photoprotection Intelligence
 
-> What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?
+**What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?**
 
-**Status: Phases 1–7 complete.**
-Start with [`reports/generated/PHASE1_feasibility_report.md`](reports/generated/PHASE1_feasibility_report.md).
+An end-to-end evidence synthesis: systematic literature discovery, a provenance-tracked
+extraction database, a stratified statistical synthesis, molecular analysis of human skin UV
+transcriptomes, and a nine-page dashboard — with every conclusion graded for how much it is
+actually worth.
 
-## What this project is
-
-An objective assessment of whether dietary fatty-acid composition and antioxidant intake are
-associated with human UV resilience, primarily measured as minimal erythema dose (MED). It does
-**not** assume that seed oils are harmful, that omega-3 is protective, or that diet can substitute
-for established UV protection. Hypotheses H1–H6 are stated so they can be falsified.
+![Conclusions page](docs/screenshots/conclusions.png)
 
 ---
 
-## Phase 1 — Research discovery
+## The research question
 
-2,111 PubMed records were screened; 70 are core candidates for extraction (human, oral/dietary
-exposure, erythema/MED-type outcome, primary study). The evidence is strongly asymmetric:
-antioxidants and polyphenols can support a real meta-analysis; omega-3 rests on ~6 reports and
-~118 participants from largely one research group, with the most recent controlled study
-reporting **no** effect on sunburn threshold; and there is **no human interventional evidence at
-all** on dietary linoleic acid and MED. NHANES confirms the trial doses (4–5 g/day EPA) are
-~300–400× median habitual intake — pharmacological, not dietary.
+Can dietary fatty-acid composition and antioxidant status influence human UV resilience,
+particularly resistance to UV-induced erythema?
 
-| File | Contents |
+**Minimal erythema dose (MED)** — the smallest UV dose producing just-visible redness at 24 hours
+— is the primary outcome. Secondary questions: does lower linoleic-acid exposure or a lower
+omega-6:omega-3 ratio associate with greater UV tolerance? Do nutritional interventions change
+biological responses to UV even when they do not change the sunburn threshold?
+
+The project was built to **falsify hypotheses, not to confirm a diet**. It does not assume that
+seed oils are harmful, that omega-3 is protective, or that diet can replace sunscreen.
+
+## Why this matters
+
+The claim that industrial seed oils make people burn more easily circulates widely and is rarely
+checked against the trials. It is a testable claim. Establishing what evidence exists — and
+where it runs out — is more useful than another opinion, in either direction.
+
+## Hypotheses
+
+| | Hypothesis | Verdict |
+|---|---|---|
+| **H1** | Higher EPA/DHA exposure increases MED | **Very limited** — no computable controlled effect |
+| **H2** | Higher linoleic-acid exposure lowers MED | **Insufficient evidence** — no such trial exists |
+| **H3** | Antioxidant intake increases UV tolerance | **Limited** — 2 of 5 clean effects exclude zero, both caveated |
+| **H4** | Omega-3 effect depends on omega-6 exposure | **Insufficient evidence** — untestable |
+| **H5** | Nutrients alter UV biology without changing erythema | **Conflicting** |
+| **H6** | Dose-response between intervention and MED | **Insufficient evidence** — doses largely unreported |
+
+Full reasoning: [`reports/generated/EVIDENCE_GRADES.md`](reports/generated/EVIDENCE_GRADES.md).
+
+---
+
+## Key findings
+
+**1. The seed-oil hypothesis is not testable with existing human data.**
+A dedicated search returned **zero** human trials manipulating dietary linoleic acid and
+measuring erythema. Not weak evidence — no evidence. That is a finding, not a gap to be papered
+over by widening inclusion criteria.
+
+**2. Reported benefit shrinks as study design improves.**
+
+| Design stratum | Arms | Median MED change |
+|---|---|---|
+| Single-arm, uncontrolled | 3 | **+70.7%** |
+| Active arm of a controlled trial | 8 | **+15.3%** |
+| Control arm of a controlled trial | 4 | **−1.5%** |
+
+This survived every addition of new data, and a machine-learning model independently
+rediscovered it (see finding 6).
+
+![Design gradient](reports/figures/fig2_design_gradient.png)
+
+**3. Only six controlled effects are computable at all**, from five trials. Two of five
+approximation-free estimates exclude zero — `almond_2021` (g = +1.02) and `pomegranate_2019`
+extract (g = +0.71) — and each carries a specific design caveat: a baseline skin-type imbalance,
+and open-label assessment with a placebo arm whose MED *fell*.
+
+**4. Trial doses are pharmacological, not dietary.**
+NHANES median EPA+DHA intake is **0.012 g/day**; the trials used **4–5 g/day** — roughly **333×**
+the median and above the 99th percentile. Matching a 4 g/day dose means eating **203 g of farmed
+Atlantic salmon every day**.
+
+**5. UV moves 1,960 probes. Oral vitamin D moves none.**
+In GSE86406 — the only human dataset pairing an oral nutrient with a UV challenge and a
+transcriptome — the UV response is overwhelming and reproduces on two independent cohorts. The
+vitamin D arm shows nothing, **including `CYP24A1`**, its own canonical target gene, which is the
+positive control for the supplement having reached the skin at all.
+
+![UV signature replication](reports/figures/fig5_uv_signature_replication.png)
+
+The UV signature **collapses to chance when the same dose is delivered through sunscreen** (49.2%)
+or below the erythema threshold (46.2%) — so it is UV biology, not a batch effect, which makes
+the nutrient null more informative rather than less.
+
+**6. A model beat the mean, and that was the problem.**
+A random forest reached R² = 0.52 under leave-one-study-out validation. Ablation showed the
+signal was `duration_days` and `is_controlled` — study *design*, not biology. Its top feature
+would publish as *"longer supplementation produces greater photoprotection"*, when what it
+learned is that older uncontrolled studies ran longer and reported bigger numbers. **No model is
+reported.**
+
+**7. Five publications, two trials.** Companion papers are grouped under the experiment they
+describe. Counting publications would have inflated this evidence base from **569 participants to
+819**.
+
+## What we do not know
+
+* Whether dietary linoleic acid affects UV sensitivity — the trial has not been done.
+* Whether omega-3 raises MED in a controlled comparison — not one fatty-acid trial yields a
+  computable between-arm effect.
+* Whether nutrients act below the erythema threshold — `kendall_2019` found lipid-mediator
+  changes with no erythema change, so effects can exist that MED cannot see.
+* Whether any of this matters for skin cancer. Nothing here measures it.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Sources
+    P[PubMed]; G[NCBI GEO]; U[USDA FoodData Central]; N[NHANES]; W[Unpaywall / PMC]
+  end
+  subgraph Pipeline["src/ — typed, tested Python"]
+    I[ingestion]; X[extraction contract<br/>Pydantic]; MA[meta_analysis]; MO[molecular]
+  end
+  DB[(PostgreSQL<br/>lit · mol · ref)]
+  subgraph Outputs
+    R[reports/generated<br/>7 reports + figures]; A[FastAPI]; F[React dashboard]
+  end
+  P & W --> I; G --> MO; U & N --> I
+  I --> DB; X --> DB
+  DB --> MA --> R; MO --> DB; MO --> R
+  DB --> A --> F
+```
+
+**Three database schemas, deliberately separated.** `lit` holds human clinical evidence, `mol`
+holds molecular data, `ref` holds vocabularies and external reference data. Molecular findings
+provide mechanistic context and are never pooled with clinical effect estimates.
+
+### The design decision that matters most
+
+`trial_families` sits **above** `studies`, and **arms belong to the trial, not the publication**.
+Each outcome records which paper reported it. A partial unique index makes it physically
+impossible for two companion papers to both enter the synthesis set for the same
+arm/measure/timepoint — while still letting both store their values, so no evidence is lost.
+
+```
+trial_family (the experiment)
+  ├── study (publication)  ×N        ← companion papers live here
+  ├── study_arm  ×N                  ← participants attach HERE, not to papers
+  │     ├── intervention → components  ← multi-ingredient confounding is visible
+  │     └── outcome → reported_in_study_id
+  └── uv_protocol                    ← source + scoring method are NOT NULL
+```
+
+## Data sources
+
+| Source | Role | Access |
+|---|---|---|
+| **PubMed** (E-utilities) | Literature discovery — 2,111 records | Public API |
+| **Unpaywall + PMC** | Legal full-text retrieval; CC-licensed only | Public API |
+| **NCBI GEO** | Human skin UV transcriptomes (GSE86406, GSE22083, GSE45493) | Public FTP |
+| **USDA FoodData Central** | Food composition — 7,730 foods | Public download |
+| **NHANES 2021–2023** | Population intake distributions | Public download |
+
+Bronze open access (free to read, no reuse licence) was deliberately **not** scraped.
+
+## Statistical methods
+
+Hedges' *g* with small-sample correction, mean difference, and log ratio of means — all verified
+against hand-worked examples in `tests/test_effect_sizes.py`. Within-arm changes get **no
+standard error**, because the variance of a paired change needs the pre/post correlation and no
+trial reports it. The effect-size layer raises `InsufficientData` rather than guessing.
+
+Risk of bias: **Cochrane RoB 2** for randomised trials, **ROBINS-I** for uncontrolled
+before/after designs. See [`docs/methodology.md`](docs/methodology.md).
+
+## Molecular analysis
+
+Welch t-tests with Benjamini–Hochberg FDR (conservative, and stated as such — limma is not
+available here). Probe-to-gene mapping by **genomic overlap against UCSC refGene hg19**; the
+RefSeq-accession route silently omitted `CYP24A1`, `VDR` and `NOS2`. Hand-curated pathway sets
+so a reader can see which genes drive each enrichment.
+
+---
+
+## Screenshots
+
+| | |
 |---|---|
-| `reports/generated/PHASE1_feasibility_report.md` | Full feasibility report (sections A–J) |
-| `reports/generated/source_inventory_core.csv` | 70 core candidate studies with PMIDs, DOIs, design, nutrient class |
-| `reports/generated/fatty_acid_evidence_table.csv` | Hand-curated fatty-acid evidence, incl. trial-family de-duplication |
-| `reports/generated/geo_registry.csv` | 130 human UV-relevant GEO series |
-| `reports/generated/prisma_phase1.json` | PRISMA-style counts and exclusion reasons |
-| `data/metadata/data_source_registry.json` | Provenance for every external source |
+| ![Overview](docs/screenshots/overview.png) | ![Synthesis](docs/screenshots/synthesis.png) |
+| **Overview** — evidence base at a glance | **Synthesis** — every computable controlled effect |
+| ![Molecular](docs/screenshots/molecular.png) | ![Population](docs/screenshots/population.png) |
+| **Molecular** — UV response and replication | **Population** — trial doses vs ordinary eating |
 
-### Data sources (all public, all verified reachable 2026-08-19)
+## Installation
 
-- **PubMed** via NCBI E-utilities — literature discovery
-- **NCBI GEO** — human skin UV transcriptomes
-- **USDA FoodData Central** — food-level nutrient composition
-- **NHANES 2021–2023 (DR1TOT_L)** — population dietary context (downloaded, 19/19 target variables verified)
-
-### Reproducing Phase 1
-
-Requires Python 3.12+ with `pandas`. Scripts hit public APIs; no keys needed.
+Requires Python 3.12+, PostgreSQL 14+, Node 20+.
 
 ```bash
+git clone https://github.com/CarolienConradie/nutritional-photoprotection.git
+cd nutritional-photoprotection
+pip install pandas numpy scipy statsmodels scikit-learn psycopg2-binary pydantic \
+            fastapi uvicorn matplotlib pytest
+createdb npi_dev
+psql -d npi_dev -f db/schema.sql
+psql -d npi_dev -f db/seed_reference.sql
+for m in db/migrations/*.sql; do psql -d npi_dev -f "$m"; done
+```
+
+## Running the pipeline
+
+Raw downloads are not committed — every one is re-fetchable, which is the point.
+
+```bash
+# Phase 1  discovery
 python3 scripts/pubmed_search.py
 python3 scripts/pubmed_fetch_abstracts.py
 python3 scripts/screen_candidates.py
@@ -53,332 +218,83 @@ python3 scripts/gap_search.py
 python3 scripts/consolidate_corpus.py
 python3 scripts/profile_core.py
 python3 scripts/geo_search.py
-python3 scripts/build_phase1_outputs.py
-```
 
----
-
-## Phase 2 — Schema design
-
-The database schema, data dictionary, inclusion/exclusion criteria, extraction contract and
-provenance system. Built and verified against a live PostgreSQL instance.
-
-| File | Contents |
-|---|---|
-| `db/schema.sql` | Canonical DDL — 22 tables, 4 views, 20 enum types, 155 constraints |
-| `db/seed_reference.sql` | Nutrient vocabulary, unit-conversion registry, exclusion reasons |
-| `db/fixture_phase1_trials.sql` | The two real omega-3 trial families, as a schema exercise |
-| `src/extraction/schemas.py` | Pydantic extraction contract; provenance is structurally required |
-| `docs/data_dictionary.md` | Generated from the live schema by `scripts/generate_data_dictionary.py` |
-| `docs/inclusion_exclusion_criteria.md` | Pre-specified PICOS criteria and exclusion vocabulary |
-| `docs/provenance.md` | Field-level provenance, unit normalisation, reported/derived separation |
-| `tests/test_schema_integrity.py` | 23 tests asserting the database refuses malformed evidence |
-| `tests/test_extraction_schemas.py` | 27 tests asserting the extraction contract catches real errors |
-
-### The central design decision
-
-`trial_families` sits above `studies`, and **arms belong to the trial, not to the publication**.
-Each outcome records which publication reported it. Loading the five real Rhodes/Pilkington
-papers demonstrates the effect:
-
-```
-publications                              5
-independent trials                        2
-participants summed per PUBLICATION     321   <- the error this prevents
-participants per TRIAL                  121   <- correct
-```
-
-Two partial unique indexes enforce it: `outcomes_one_synthesis_row_per_arm_measure` stops two
-companion papers both entering the synthesis set for the same arm/measure/timepoint, and
-`studies_one_primary_per_family` stops a trial having two primary reports. Neither destroys
-evidence — a companion paper may still store its value, just not flagged for synthesis.
-
-### Other design decisions
-
-* The outlined wide `fatty_acids` / `antioxidants` tables are replaced by long-format
-  `arm_nutrient_exposures` plus `intervention_components`. Both original names survive as
-  **views**. The wide shape cannot represent a multi-ingredient supplement, which is exactly
-  the confound in PMID 28884844 (EPA+DHA, GLA, lutein, zeaxanthin, vitamin D3).
-* `uv_protocols.source_type` and `.erythema_scoring` are **NOT NULL**, and an
-  `erythema_threshold` outcome cannot be stored without a protocol. MED under broadband UVB
-  scored visually is not the same measurement as a spectrophotometric haemoglobin index.
-* `effect_sizes` is a separate table recording `computation_method`, `input_outcome_ids`,
-  `assumptions` and `pipeline_version` — droppable and rebuildable from `outcomes`.
-* Provenance is **per field**, not per study, with two rules enforced by the database: a
-  non-reported value must carry a derivation note, and a value digitised from a figure can
-  never be high confidence.
-* **MED has no unit-conversion row, deliberately.** It is a person- and lamp-specific
-  threshold, not a transferable unit. A test asserts no such row exists. Vitamin E IU→mg is
-  stored form-specifically (0.67 natural, 0.45 synthetic) because one factor would be wrong
-  for half the literature.
-* Risk of bias uses **Cochrane RoB 2** for randomised trials and **ROBINS-I** for the
-  uncontrolled before/after studies. No bespoke quality score.
-
-### Setup
-
-```bash
-createdb npi_dev
-psql -d npi_dev -f db/schema.sql
-psql -d npi_dev -f db/seed_reference.sql
-psql -d npi_dev -f db/fixture_phase1_trials.sql   # required by tests/test_schema_integrity.py
-python3 -m pytest tests -q                        # 100 tests
-python3 scripts/generate_data_dictionary.py       # regenerate docs/data_dictionary.md
-```
-
----
-
-## Phase 3 — Ingestion and extraction
-
-The discovery corpus and the fatty-acid evidence set are now in PostgreSQL. PRISMA counts and
-coverage statistics are generated by query, not maintained by hand.
-
-| File | Contents |
-|---|---|
-| `src/ingestion/load_discovery.py` | Loads 2,111 records, 20 queries, 2,111 screening decisions, 130 GEO series |
-| `src/ingestion/load_extractions.py` | Validates extraction JSON and loads it with field-level provenance |
-| `scripts/author_fatty_acid_extractions.py` | Authors the 8 fatty-acid trial families through the Pydantic models |
-| `data/extraction/*.json` | The reviewable extraction artefacts, one per trial family |
-| `scripts/generate_prisma.py` | PRISMA flow from the database; asserts it balances |
-| `scripts/generate_coverage_report.py` | Coverage and missingness report |
-| `reports/generated/PHASE3_coverage_report.md` | **The Phase 3 result** |
-
-### The Phase 3 result
-
-The fatty-acid evidence set, fully extracted:
-
-```
-8 trial families / 11 publications / 200 participants
-  counted per publication instead:     400  (2.00x inflation avoided)
-24 extracted outcomes
-  synthesis-eligible:                    6 rows, from 3 of 8 trials
-open access:                             2 of 11 publications
-```
-
-All six synthesis rows are **single-arm before/after** measurements of the active arm. No
-control-arm MED exists anywhere in the set — `rhodes_2003` is the only trial with a concurrent
-comparator and its comparator values are not in the abstract. **A between-arm effect size cannot
-currently be computed for any omega-3 trial.**
-
-No extracted value is high confidence; all are abstract-derived pending full text.
-
-### Phase 3b — the antioxidant set (full text)
-
-Seven publications were retrieved from PMC under Creative Commons licences and extracted from
-full text, adding six trial families. Publisher sites blocked automated retrieval (403) even for
-CC-licensed articles; the NCBI PMC API was the workable route. Bronze open access (free to read,
-no reuse licence) was deliberately not scraped.
-
-```
-14 trial families / 18 publications / 365 participants
-  counted per publication instead:     615  (1.68x inflation avoided)
-43 extracted outcomes, 19 synthesis-eligible from 8 trials
-between-arm effect computable:         3 of 14 trials
-```
-
-**Of the three trials where a controlled effect can actually be computed, two are null**
-(green tea catechins, astaxanthin) **and the one positive result is a six-ingredient formula.**
-A second trial family turned out to be two publications of one trial — the green tea papers
-share registration NCT01032031 — which the `trial_families` design caught.
-
-### Running it
-
-```bash
+# Phase 3  ingestion and extraction
 python3 src/ingestion/load_discovery.py
+python3 scripts/check_oa_availability.py
+python3 scripts/sweep_pmc_availability.py
+python3 scripts/fetch_pmc_fulltext.py
 python3 scripts/author_fatty_acid_extractions.py
 python3 scripts/author_antioxidant_extractions.py
-python3 src/ingestion/load_extractions.py     # idempotent
+python3 scripts/author_phase4b_extractions.py
+python3 src/ingestion/load_extractions.py        # idempotent
+python3 src/ingestion/load_reference_nutrition.py
+
+# Phases 4-6  analysis
+python3 scripts/run_phase4_synthesis.py
+python3 scripts/annotate_probes.py
+python3 scripts/run_phase5_molecular.py
+python3 scripts/run_phase5b_replication.py
+python3 scripts/run_phase6_ml_feasibility.py
+
+# Reports
 python3 scripts/generate_prisma.py
 python3 scripts/generate_coverage_report.py
+python3 scripts/generate_evidence_grades.py
+python3 scripts/generate_data_dictionary.py
+
+pytest tests -q      # 100 tests
 ```
 
----
-
-## Phase 4 — Stratified descriptive synthesis
-
-A pooled random-effects meta-analysis is not defensible on this evidence, so it was not run.
-See `reports/generated/PHASE4_synthesis.md` for the full reasoning and results.
-
-| File | Contents |
-|---|---|
-| `src/meta_analysis/effect_sizes.py` | Effect-size formulae; refuses to compute rather than guess |
-| `tests/test_effect_sizes.py` | 27 tests checking each formula against a hand-worked example |
-| `scripts/run_phase4_synthesis.py` | Computes, stratifies, writes the report and figures |
-| `reports/generated/PHASE4_synthesis.md` | **The Phase 4 result** |
-| `reports/figures/fig1_controlled_effects.png` | All six controlled between-arm effects |
-| `reports/figures/fig2_design_gradient.png` | Effect size vs study design |
-
-### The result
-
-**The evidence is mixed, directionally consistent, and mostly imprecise.** Six controlled
-between-arm comparisons are computable, from five trials. All six point the same way (higher MED
-on the active arm), but most intervals are wide.
-
-| Trial | Hedges' g (95% CI) | |
-|---|---|---|
-| greentea_2015 | +1.33 (+0.72 to +1.93) | **artefact** — see below |
-| almond_2021 | +1.02 (+0.36 to +1.68) | excludes 0; baseline skin-type imbalance |
-| pomegranate_2019 (extract) | +0.71 (+0.15 to +1.28) | excludes 0; open label |
-| astaxanthin_2018 | +0.58 (−0.23 to +1.39) | spans 0 |
-| redorange_2025 | +0.51 (−0.04 to +1.05) | spans 0; six-ingredient formula |
-| pomegranate_2019 (juice) | +0.49 (−0.07 to +1.05) | spans 0 |
-
-Two of five approximation-free effects reach conventional significance, and each carries a
-specific design caveat: `almond_2021` had more Fitzpatrick type IV participants in the active
-arm (skin type being the strongest known determinant of MED), and `pomegranate_2019` was open
-label with a placebo arm whose MED *fell* over the study.
-
-The green tea estimate **contradicts its own paper**, which reported the comparison as
-non-significant. The cause is the median/IQR → mean/SD conversion: the reported upper quartile
-equals the median (both 28 mJ/cm²), so the distribution is clumped and the derived SD is far too
-small. The trial's nonparametric test is correct and this recomputation is not. The synthesis
-records the disagreement rather than burying it, and drops the estimate in sensitivity analysis.
-
-### An earlier conclusion that the data overturned
-
-Run on three controlled effects, this synthesis originally concluded that *every*
-approximation-free estimate spanned zero. Extracting four further trials from newly located
-open-access full text overturned that — two effects now exclude zero. The conclusion was wrong
-because the evidence base was small, not because the analysis was. The report's conclusions are
-now generated from the data rather than written by hand, so they cannot go stale again.
-
-### The design gradient
-
-| Design stratum | Arms | Median MED change |
-|---|---|---|
-| Single-arm, uncontrolled | 3 | **+70.7%** |
-| Active arm of a controlled trial | 8 | **+15.3%** |
-| Control arm of a controlled trial | 4 | **−1.5%** |
-
-The apparent benefit shrinks monotonically as design improves, and control arms move
-substantially too. This finding *survived* the addition of new data, unlike the one above.
-Design, not nutrient composition, is what tracks effect size in this corpus.
-
-Publication bias was **not** assessed: six estimates cannot support a funnel plot or Egger's
-test, and running one would imply a check that had not really been made.
-
----
-
-## Phase 5 — Molecular analysis
-
-**GSE86406 — "Oral vitamin D for the attenuation of sunburn"** is the only human in-vivo dataset
-found in Phase 1 linking an *orally ingested* nutrient to the UV response of skin. Biopsies came
-from the **3× MED site at 48 h**, anchoring it to the same erythema scale as the clinical
-synthesis. Molecular results live in schema `mol` and are never pooled with the MED evidence.
-
-| File | Contents |
-|---|---|
-| `src/molecular/geo_matrix.py` | Series-matrix parsing and GSE86406 design decoding |
-| `src/molecular/differential.py` | Welch t-test + Benjamini-Hochberg; Spearman dose-response |
-| `src/molecular/pathways.py` | Ten hand-curated pathway sets + Fisher enrichment |
-| `scripts/run_phase5_molecular.py` | Runs the contrasts, persists to `mol`, writes report and figures |
-| `reports/generated/PHASE5_molecular.md` | **The Phase 5 result** |
-| `reports/figures/fig3_gse86406_volcano.png` | UV effect vs vitamin D effect, side by side |
-
-### The result
-
-| Contrast | Significant at FDR < 0.05 |
-|---|---|
-| **C1** UV effect (36 irradiated vs 5 unirradiated) | **1,960 probes** (146 over two-fold) |
-| **C2** vitamin D effect (14 treated vs 22 untreated, all irradiated) | **0** |
-| **C3** dose-response, 0 / 50k / 100k / 200k IU | **0** (smallest FDR 0.09) |
-
-The UV response is textbook and recovers exactly the mechanisms the clinical literature invokes:
-cornified-envelope/barrier genes (OR 14.2), DNA damage and repair (OR 12.2), COX/prostaglandin
-and NF-κB up; dermal collagen and matrix down (OR 20.9). `PTGS2` (COX-2) +0.80 and `CDKN1A`
-(p21) +0.61 are the same prostaglandin and DNA-damage arms measured directly by Rhodes 2003 and
-the eicosanoid papers.
-
-**The vitamin D positive control fails.** `CYP24A1` — the most reliably vitamin-D-inducible gene
-in the genome, and the canonical readout that circulating vitamin D has engaged its receptor —
-moves +0.24 log2 (FDR 0.61). No induction. `VDR` is flat. The trial's own published findings
-(reduced TNF-α and iNOS) are not reproduced in the array data.
-
-That disagreement is reported fairly in both directions: the published results came from
-targeted protein assays, which can detect what a whole-transcriptome array cannot, and this
-analysis uses conservative Welch tests rather than limma/eBayes. But the absence of `CYP24A1`
-induction is harder to explain away than a subtle inflammatory endpoint.
-
-**For H5:** in the one human dataset able to address it, UV produced an overwhelming
-transcriptional signature and an oral nutrient produced none. This does *not* show nutrients are
-inert — `kendall_2019` found lipid-mediator changes without an erythema change, so effects can
-exist below the threshold of both erythema and a 41-sample array.
-
-### Phase 5b — does the UV signature replicate?
-
-A single dataset showing "UV moves a lot, vitamin D moves nothing" is only as good as that
-dataset. The UV half is testable against independent cohorts, and holds.
-
-| Dataset | Platform | Contrast | Same direction | ρ |
-|---|---|---|---|---|
-| GSE45493 | GPL6480 | UVB 30 mJ/cm² vs control | **79.8%** | 0.50 |
-| GSE22083 | GPL96 | 1 MED ssR vs unexposed | **75.8%** | 0.48 |
-| GSE45493 | GPL6480 | UVA1 vs control | 74.3% | 0.40 |
-| GSE22083 | GPL96 | 1 MED ssA (UVB removed) | 59.9% | 0.16 |
-| GSE22083 | GPL96 | **1 MED ssR through sunscreen** | **49.2%** | 0.00 |
-| GSE22083 | GPL96 | 0.1 MED ssR (sub-erythemal) | 46.2% | −0.02 |
-
-The 726-gene signature reproduces across two independent cohorts on two other platforms
-(binomial p = 4×10⁻⁵³), and the specificity controls behave exactly as they should:
-**sunscreen abolishes it** (49.2%, chance), and a **sub-erythemal dose produces none of it**
-(46.2%). A signature that appears with erythemal UVB, vanishes under sunscreen and vanishes
-below the erythema threshold is behaving like UV biology, not a batch effect.
-
-This does not replicate the *vitamin D* null — no second human dataset pairs an oral nutrient
-with a UV challenge and a transcriptome. But it does mean the assay demonstrably detects a real
-effect in the same tissue while detecting nothing from the nutrient.
-
----
-
-## Phase 6 — Machine learning: a documented refusal
-
-`reports/generated/PHASE6_ml_feasibility.md`. A random forest **does** beat the mean under
-leave-one-study-out validation (R² = 0.52). Ablation shows why that is not a result: the signal
-sits in `duration_days` and `is_controlled`, which encode study design, not biology. The two
-uncontrolled fish-oil trials ran longest and reported the largest changes, so duration is a
-proxy for *which study a row came from*. The model rediscovers the Phase 4 design gradient and
-would publish `duration_days` as its top feature — read as "longer supplementation works
-better", which the data does not support. Dropping any one of 13 rows moves R² between 0.20 and
-0.64. **No predictive model is reported.**
-
-## Phase 7 — API and dashboard (minimal)
-
-A read-only FastAPI service over the evidence database, plus a single-page dashboard. Every
-number on the page is a live query, so the dashboard cannot drift from the analysis.
+## Running the dashboard
 
 ```bash
-python3 -m uvicorn api.main:app --port 8137 --reload
-# then open http://localhost:8137
+python3 -m uvicorn api.main:app --port 8137 --reload   # API
+npm --prefix frontend install && npm --prefix frontend run dev   # UI on :5183
 ```
 
-Endpoints: `/api/overview`, `/api/effects`, `/api/trials`, `/api/design-gradient`,
-`/api/molecular`, `/api/nutrients`.
+Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/molecular`,
+`/replication`, `/grades`, `/foods`, `/population`, `/nutrient-outcomes`, `/nutrients`.
 
----
+## Reports
 
-## Evidence grades
-
-Every conclusion carries a grade, generated from the database against criteria in
-[`docs/evidence_grading.md`](docs/evidence_grading.md) so a grade cannot drift from its
-evidence. Full detail: `reports/generated/EVIDENCE_GRADES.md`.
-
-| Question | Grade |
+| File | Contents |
 |---|---|
-| Does UV produce a reproducible transcriptional response in human skin? | **Strong** |
-| Does reported MED gain depend on study design rather than nutrient? | **Moderate** |
-| Are clinical-trial nutrient exposures achievable through ordinary food? | **Moderate** |
-| Do oral antioxidant / botanical interventions increase MED? | **Limited** |
-| Does omega-3 supplementation increase MED? | **Very limited** |
-| Do oral nutrients alter the UV molecular response without an erythema change? (H5) | **Conflicting** |
-| Is dietary linoleic acid associated with UV sensitivity? | **Insufficient evidence** |
-| Does the omega-6:omega-3 ratio affect UV tolerance? | **Insufficient evidence** |
+| [`PHASE1_feasibility_report.md`](reports/generated/PHASE1_feasibility_report.md) | Research-data feasibility (sections A–J) |
+| [`PHASE3_coverage_report.md`](reports/generated/PHASE3_coverage_report.md) | Dataset coverage and missingness |
+| [`PHASE4_synthesis.md`](reports/generated/PHASE4_synthesis.md) | Stratified descriptive synthesis |
+| [`PHASE5_molecular.md`](reports/generated/PHASE5_molecular.md) | GSE86406 differential expression |
+| [`PHASE5b_replication.md`](reports/generated/PHASE5b_replication.md) | UV signature replication |
+| [`PHASE6_ml_feasibility.md`](reports/generated/PHASE6_ml_feasibility.md) | Why no model is reported |
+| [`EVIDENCE_GRADES.md`](reports/generated/EVIDENCE_GRADES.md) | Every conclusion, graded |
 
-*Insufficient evidence* means the trials have not been done. It is not evidence of no effect.
+Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitations.md) ·
+[data dictionary](docs/data_dictionary.md) · [inclusion criteria](docs/inclusion_exclusion_criteria.md) ·
+[provenance](docs/provenance.md) · [evidence grading](docs/evidence_grading.md)
 
----
+## Engineering notes
+
+* **100 tests.** Schema-integrity tests assert the database *physically refuses* to store
+  malformed evidence: a companion paper cannot double-enter the synthesis set, an erythema
+  outcome cannot exist without its UV protocol, a value digitised from a figure cannot be marked
+  high confidence.
+* **Provenance is per field, not per study** — 133 records covering where each value came from,
+  and whether it was reported, derived, imputed or read off a plot.
+* **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the
+  data after a hand-written conclusion went stale when new evidence arrived.
+* **Verified end-to-end** from an empty database.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). Please also cite the primary studies, which are identified by
+PMID and DOI throughout.
 
 ## Disclaimer
 
-This project is an analysis of scientific evidence and is **not medical advice**. Reduced erythema
-does not mean absence of UV-induced cellular or DNA damage — one of the studies found here
-(PMID 8040603) reported increased epidermal lipid peroxidation alongside a raised MED. Dietary
-factors are not substitutes for established UV-protection strategies.
+**This project is an analysis of scientific evidence and is not medical advice.**
+
+Reduced erythema does not mean absence of UV-induced cellular or DNA damage — `rhodes_1994`
+reported *increased* epidermal lipid peroxidation alongside a raised threshold. Minimal erythema
+dose is a surrogate for sunburn, and sunburn is not the outcome that matters clinically. Dietary
+factors are not substitutes for established UV-protection strategies, and nothing here supports
+increasing UV exposure on the basis of diet.

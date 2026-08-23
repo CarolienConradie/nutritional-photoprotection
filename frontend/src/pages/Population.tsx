@@ -12,11 +12,13 @@ export default function Population() {
   const { data, error } = useApi<{ intake: Intake[]; trial_doses: Dose[] }>("/api/population");
   if (!data) return <Loading error={error} />;
 
-  const epa = data.intake.find((i) => i.nutrient_code === "EPA");
-  const dha = data.intake.find((i) => i.nutrient_code === "DHA");
+  // EPA_DHA is derived per respondent before percentiles are taken. Summing the separate
+  // percentiles of EPA and DHA would not give the percentile of their sum, and for intakes
+  // driven by whether someone ate fish that day the difference is material.
+  const combined = data.intake.find((i) => i.nutrient_code === "EPA_DHA");
   const la = data.intake.find((i) => i.nutrient_code === "LA");
-  const medEpaDha = epa && dha ? +epa.p50 + +dha.p50 : null;
-  const p95EpaDha = epa && dha ? +epa.p95 + +dha.p95 : null;
+  const medEpaDha = combined ? +combined.p50 : null;
+  const p95EpaDha = combined ? +combined.p95 : null;
   const TRIAL = 4.0;
 
   return (
@@ -27,7 +29,7 @@ export default function Population() {
         note={<>Single 24-hour recall understates habitual intake of episodically eaten foods such
           as oily fish, so the upper percentiles for EPA and DHA should be read as a lower bound.</>} />
 
-      {medEpaDha !== null && (
+      {medEpaDha !== null && p95EpaDha !== null && (
         <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
           <Stat value={`${medEpaDha.toFixed(3)} g`} label="median EPA+DHA intake per day" />
           <Stat value={`${p95EpaDha!.toFixed(3)} g`} label="95th percentile EPA+DHA per day" />
