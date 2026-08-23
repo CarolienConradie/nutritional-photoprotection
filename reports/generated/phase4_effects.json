@@ -1,0 +1,719 @@
+{
+  "generated": "2026-08-22",
+  "pipeline_version": "npi-effects-1.0",
+  "controlled": [
+    {
+      "family_key": "almond_2021",
+      "active_arm": "almond",
+      "comparator_arm": "pretzel",
+      "timepoint": "12 weeks",
+      "n_active": 18,
+      "n_comparator": 21,
+      "uv_source": "narrowband_uvb",
+      "scoring": "visual_med_24h",
+      "n_components": 1,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 1.0189655385821095,
+        "standard_error": 0.33513845871222364,
+        "ci_low": 0.3620941595061512,
+        "ci_high": 1.6758369176580676,
+        "n_comparison": 18,
+        "n_reference": 21,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "comparator_arm": "pretzel",
+          "hedges_correction_j": 0.97959
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 660.0,
+        "standard_error": 201.77977937612917,
+        "ci_low": 264.5116324227868,
+        "ci_high": 1055.4883675772132,
+        "n_comparison": 18,
+        "n_reference": 21,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "comparator_arm": "pretzel"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.14563128940020845,
+        "standard_error": 0.044960623458471946,
+        "ci_low": 0.05750846742160344,
+        "ci_high": 0.23375411137881347,
+        "n_comparison": 18,
+        "n_reference": 21,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "comparator_arm": "pretzel"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": false,
+      "paper_comparison": "+18.7 (SD 19.2)% vs baseline; pretzel arm +1.8 (SD 11.1)%"
+    },
+    {
+      "family_key": "astaxanthin_2018",
+      "active_arm": "astaxanthin",
+      "comparator_arm": "placebo",
+      "timepoint": "9 weeks",
+      "n_active": 12,
+      "n_comparator": 11,
+      "uv_source": "broadband_uvb",
+      "scoring": "visual_med_24h",
+      "n_components": 1,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 0.5796733511050887,
+        "standard_error": 0.41131378597712964,
+        "ci_low": -0.22650166941008543,
+        "ci_high": 1.3858483716202628,
+        "n_comparison": 12,
+        "n_reference": 11,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "comparator_arm": "placebo",
+          "hedges_correction_j": 0.96386
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 44.0,
+        "standard_error": 30.162690178229774,
+        "ci_low": -15.118872749330357,
+        "ci_high": 103.11887274933036,
+        "n_comparison": 12,
+        "n_reference": 11,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.09531017980432493,
+        "standard_error": 0.0647842870427889,
+        "ci_low": -0.03166702279954128,
+        "ci_high": 0.22228738240819115,
+        "n_comparison": 12,
+        "n_reference": 11,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": true,
+      "paper_comparison": "vs placebo 44.0 (SD 6.2); between-group NOT significant (p=0.162)"
+    },
+    {
+      "family_key": "greentea_2015",
+      "active_arm": "gtc",
+      "comparator_arm": "placebo",
+      "timepoint": "12 weeks",
+      "n_active": 25,
+      "n_comparator": 25,
+      "uv_source": "solar_simulated",
+      "scoring": "visual_med_24h",
+      "n_components": 2,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 1.3287958115183247,
+        "standard_error": 0.3084860294777368,
+        "ci_low": 0.7241631937419606,
+        "ci_high": 1.9334284292946888,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "sd_approximated": true,
+          "sd_from_iqr": true,
+          "median_treated_as_mean": true,
+          "comparator_arm": "placebo",
+          "hedges_correction_j": 0.98429
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 80.0,
+        "standard_error": 16.76104962812557,
+        "ci_low": 47.148342728873885,
+        "ci_high": 112.85165727112611,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "sd_approximated": true,
+          "sd_from_iqr": true,
+          "median_treated_as_mean": true,
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.3364722366212129,
+        "standard_error": 0.07282391760459365,
+        "ci_low": 0.19373735811620935,
+        "ci_high": 0.47920711512621644,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "sd_approximated": true,
+          "sd_from_iqr": true,
+          "median_treated_as_mean": true,
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": true,
+      "paper_comparison": "active vs placebo, non-significant"
+    },
+    {
+      "family_key": "pomegranate_2019",
+      "active_arm": "pom_extract",
+      "comparator_arm": "placebo",
+      "timepoint": "12 weeks",
+      "n_active": 25,
+      "n_comparator": 25,
+      "uv_source": "broadband_uvb",
+      "scoring": "visual_med_24h",
+      "n_components": 1,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 0.7133346579370703,
+        "standard_error": 0.2873936510050189,
+        "ci_low": 0.15004310196723325,
+        "ci_high": 1.2766262139069073,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "comparator_arm": "placebo",
+          "hedges_correction_j": 0.98429
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 624.0,
+        "standard_error": 243.53463819342002,
+        "ci_low": 146.67210914089674,
+        "ci_high": 1101.3278908591033,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.15694788444831959,
+        "standard_error": 0.062159853395929214,
+        "ci_low": 0.03511457179229832,
+        "ci_high": 0.27878119710434085,
+        "n_comparison": 25,
+        "n_reference": 25,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": false,
+      "paper_comparison": "vs placebo, p=0.011 on baseline-to-final difference"
+    },
+    {
+      "family_key": "pomegranate_2019",
+      "active_arm": "pom_juice",
+      "comparator_arm": "placebo",
+      "timepoint": "12 weeks",
+      "n_active": 24,
+      "n_comparator": 25,
+      "uv_source": "broadband_uvb",
+      "scoring": "visual_med_24h",
+      "n_components": 1,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 0.4926995020879494,
+        "standard_error": 0.2855598602898204,
+        "ci_low": -0.06699782408009852,
+        "ci_high": 1.0523968282559972,
+        "n_comparison": 24,
+        "n_reference": 25,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "comparator_arm": "placebo",
+          "hedges_correction_j": 0.98396
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 511.0,
+        "standard_error": 292.9889673690803,
+        "ci_low": -63.258376043397334,
+        "ci_high": 1085.2583760433972,
+        "n_comparison": 24,
+        "n_reference": 25,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.13029221970181737,
+        "standard_error": 0.07388959308963165,
+        "ci_low": -0.014531382753860678,
+        "ci_high": 0.2751158221574954,
+        "n_comparison": 24,
+        "n_reference": 25,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": false,
+      "paper_comparison": "vs placebo, p=0.038 on baseline-to-final difference"
+    },
+    {
+      "family_key": "redorange_2025",
+      "active_arm": "ip",
+      "comparator_arm": "placebo",
+      "timepoint": "8 weeks",
+      "n_active": 27,
+      "n_comparator": 25,
+      "uv_source": "broadband_uvb",
+      "scoring": "visual_med_24h",
+      "n_components": 6,
+      "set": "antioxidant",
+      "hedges_g": {
+        "measure": "hedges_g",
+        "value": 0.5076138705341564,
+        "standard_error": 0.2778658563745839,
+        "ci_low": -0.037003207960027984,
+        "ci_high": 1.0522309490283408,
+        "n_comparison": 27,
+        "n_reference": 25,
+        "method": "hedges_g_v1",
+        "assumptions": {
+          "comparator_arm": "placebo",
+          "hedges_correction_j": 0.98492
+        },
+        "uncontrolled": false
+      },
+      "mean_difference": {
+        "measure": "mean_difference",
+        "value": 660.0,
+        "standard_error": 352.08732081897165,
+        "ci_low": -30.09114880518439,
+        "ci_high": 1350.0911488051843,
+        "n_comparison": 27,
+        "n_reference": 25,
+        "method": "md_independent_groups_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "log_rom": {
+        "measure": "ratio_of_means",
+        "value": 0.12709387843974493,
+        "standard_error": 0.06723174463483768,
+        "ci_low": -0.0046803410445369065,
+        "ci_high": 0.25886809792402676,
+        "n_comparison": 27,
+        "n_reference": 25,
+        "method": "log_rom_v1",
+        "assumptions": {
+          "comparator_arm": "placebo"
+        },
+        "uncontrolled": false
+      },
+      "paper_reported_null": true,
+      "paper_comparison": "+23.8% vs baseline; placebo unchanged"
+    }
+  ],
+  "uncontrolled": [
+    {
+      "family_key": "almond_2021",
+      "arm_key": "almond",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 17.349397590361445,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 18,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "almond_2021",
+      "arm_key": "pretzel",
+      "arm_role": "active_comparator",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 1.4457831325301205,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 21,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "astaxanthin_2018",
+      "arm_key": "astaxanthin",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "9 weeks",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 13.348946135831383,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 12,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "greentea_2015",
+      "arm_key": "gtc",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 2,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 0.0,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 25,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "greentea_2015",
+      "arm_key": "placebo",
+      "arm_role": "placebo_control",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 0,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": -28.57142857142857,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 25,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "melon_2018",
+      "arm_key": "supplement",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "D34",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 17.8,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 22,
+        "n_reference": null,
+        "method": "reported_percent_change",
+        "assumptions": {
+          "reported_directly": true,
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "polypodium_2013",
+      "arm_key": "ple",
+      "arm_role": "single_arm_baseline",
+      "design": "uncontrolled_before_after",
+      "timepoint": "post-treatment",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 29.838709677419356,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 61,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "pomegranate_2019",
+      "arm_key": "placebo",
+      "arm_role": "placebo_control",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 0,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": -4.424778761061947,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 25,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "pomegranate_2019",
+      "arm_key": "pom_extract",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 8.266129032258064,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 25,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "pomegranate_2019",
+      "arm_key": "pom_juice",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "12 weeks",
+      "n_components": 1,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 9.045881126173096,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 24,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "redorange_2025",
+      "arm_key": "ip",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "8 weeks",
+      "n_components": 6,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 23.713646532438478,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 27,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "redorange_2025",
+      "arm_key": "placebo",
+      "arm_role": "placebo_control",
+      "design": "rct_parallel",
+      "timepoint": "8 weeks",
+      "n_components": 0,
+      "set": "antioxidant",
+      "effect": {
+        "measure": "percent_change",
+        "value": 2.3109243697478994,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": 25,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "rhodes_1994",
+      "arm_key": "fish_oil_10g",
+      "arm_role": "single_arm_baseline",
+      "design": "uncontrolled_before_after",
+      "timepoint": "6 months",
+      "n_components": 2,
+      "set": "fatty_acid",
+      "effect": {
+        "measure": "percent_change",
+        "value": 117.46031746031747,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": null,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "rhodes_1995",
+      "arm_key": "fish_oil",
+      "arm_role": "single_arm_baseline",
+      "design": "uncontrolled_before_after",
+      "timepoint": "3 months",
+      "n_components": 2,
+      "set": "fatty_acid",
+      "effect": {
+        "measure": "percent_change",
+        "value": 70.70707070707071,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": null,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    },
+    {
+      "family_key": "rhodes_2003",
+      "arm_key": "epa_4g",
+      "arm_role": "active_intervention",
+      "design": "rct_parallel",
+      "timepoint": "3 months",
+      "n_components": 1,
+      "set": "fatty_acid",
+      "effect": {
+        "measure": "percent_change",
+        "value": 36.11111111111111,
+        "standard_error": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n_comparison": null,
+        "n_reference": null,
+        "method": "within_arm_percent_change_v1",
+        "assumptions": {
+          "no_standard_error_reason": "pre/post correlation not reported",
+          "uncontrolled_design": true
+        },
+        "uncontrolled": true
+      }
+    }
+  ]
+}

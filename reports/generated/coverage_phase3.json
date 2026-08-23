@@ -1,0 +1,234 @@
+{
+  "generated": "2026-08-22",
+  "scope": "fatty-acid evidence set only",
+  "trials": 14,
+  "publications": 18,
+  "arms": 24,
+  "outcomes": 43,
+  "participants_per_trial": 365,
+  "participants_per_publication": 615,
+  "open_access_publications": 9,
+  "synthesis_rows": 19,
+  "synthesis_trials": 8,
+  "designs": [
+    {
+      "design": "rct_parallel",
+      "trials": 10,
+      "participants": 306
+    },
+    {
+      "design": "uncontrolled_before_after",
+      "trials": 3,
+      "participants": 56
+    },
+    {
+      "design": "case_series",
+      "trials": 1,
+      "participants": 3
+    }
+  ],
+  "nutrients": [
+    {
+      "nutrient": "EPA",
+      "class": "omega3_pufa",
+      "trials": 8,
+      "dose_reported": 4,
+      "dose_missing": 4
+    },
+    {
+      "nutrient": "DHA",
+      "class": "omega3_pufa",
+      "trials": 6,
+      "dose_reported": 2,
+      "dose_missing": 4
+    },
+    {
+      "nutrient": "LUTEIN",
+      "class": "carotenoid",
+      "trials": 2,
+      "dose_reported": 1,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "VIT_C",
+      "class": "vitamin",
+      "trials": 2,
+      "dose_reported": 1,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "VIT_D",
+      "class": "vitamin",
+      "trials": 2,
+      "dose_reported": 1,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "ASTAXANTHIN",
+      "class": "carotenoid",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "CATECHIN",
+      "class": "polyphenol",
+      "trials": 1,
+      "dose_reported": 1,
+      "dose_missing": 0
+    },
+    {
+      "nutrient": "FLAVANOL",
+      "class": "polyphenol",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 2
+    },
+    {
+      "nutrient": "GLA",
+      "class": "omega6_pufa",
+      "trials": 1,
+      "dose_reported": 1,
+      "dose_missing": 0
+    },
+    {
+      "nutrient": "OA",
+      "class": "mufa",
+      "trials": 1,
+      "dose_reported": 1,
+      "dose_missing": 0
+    },
+    {
+      "nutrient": "POLYPHENOL",
+      "class": "polyphenol",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "POLYPODIUM",
+      "class": "botanical",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "SOD",
+      "class": "botanical",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "VIT_A",
+      "class": "vitamin",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    },
+    {
+      "nutrient": "VIT_E",
+      "class": "vitamin",
+      "trials": 1,
+      "dose_reported": 0,
+      "dose_missing": 1
+    }
+  ],
+  "outcome_domains": [
+    {
+      "domain": "erythema_threshold",
+      "rows": 31,
+      "with_estimate": 26,
+      "synthesis": 19
+    },
+    {
+      "domain": "immune_function",
+      "rows": 4,
+      "with_estimate": 2,
+      "synthesis": 0
+    },
+    {
+      "domain": "lipid_mediator",
+      "rows": 2,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "inflammatory_mediator",
+      "rows": 2,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "skin_fatty_acid_composition",
+      "rows": 1,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "oxidative_stress",
+      "rows": 1,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "photoaging",
+      "rows": 1,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "dna_damage",
+      "rows": 1,
+      "with_estimate": 1,
+      "synthesis": 0
+    }
+  ],
+  "missingness": [
+    {
+      "field": "trial: n_randomised",
+      "missing": 3,
+      "total": 14
+    },
+    {
+      "field": "arm: n_allocated",
+      "missing": 12,
+      "total": 24
+    },
+    {
+      "field": "arm: mean_age",
+      "missing": 22,
+      "total": 24
+    },
+    {
+      "field": "arm: Fitzpatrick type",
+      "missing": 18,
+      "total": 24
+    },
+    {
+      "field": "arm: sex distribution",
+      "missing": 22,
+      "total": 24
+    },
+    {
+      "field": "component: daily dose",
+      "missing": 19,
+      "total": 31
+    },
+    {
+      "field": "outcome: point estimate",
+      "missing": 9,
+      "total": 43
+    },
+    {
+      "field": "outcome: dispersion",
+      "missing": 15,
+      "total": 43
+    },
+    {
+      "field": "study: open access",
+      "missing": 9,
+      "total": 18
+    }
+  ]
+}

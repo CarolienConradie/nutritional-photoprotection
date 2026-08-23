@@ -1,0 +1,104 @@
+{
+  "generated": "2026-08-23",
+  "rows_with_paired_med": 14,
+  "independent_trials": 9,
+  "feature_coverage": {
+    "n_analysed": 11,
+    "fitzpatrick_min": 4,
+    "mean_age": 2,
+    "duration_days": 13,
+    "n_components": 14,
+    "med_baseline": 14,
+    "is_active": 14,
+    "is_controlled": 14
+  },
+  "complete_cases_all_features": 2,
+  "viable_features": [
+    "duration_days",
+    "n_components",
+    "med_baseline",
+    "is_active",
+    "is_controlled"
+  ],
+  "rows_with_viable_features": 13,
+  "events_per_variable": 2.6,
+  "leave_one_study_out": {
+    "mean baseline": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 29.0,
+      "r2": -0.226
+    },
+    "ridge": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 25.1,
+      "r2": 0.249
+    },
+    "random forest": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 16.8,
+      "r2": 0.521
+    }
+  },
+  "ablation_random_forest": {
+    "all viable features": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 16.8,
+      "r2": 0.521
+    },
+    "without med_baseline": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 14.3,
+      "r2": 0.648
+    },
+    "without is_active": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 17.1,
+      "r2": 0.504
+    },
+    "without design flag (is_controlled)": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 17.5,
+      "r2": 0.458
+    },
+    "duration_days alone": {
+      "n": 13,
+      "predictions": 13,
+      "mae": 18.4,
+      "r2": 0.442
+    },
+    "is_controlled alone": {
+      "n": 14,
+      "predictions": 14,
+      "mae": 19.7,
+      "r2": 0.299
+    },
+    "n_components alone": {
+      "n": 14,
+      "predictions": 14,
+      "mae": 25.3,
+      "r2": -0.082
+    }
+  },
+  "stability_jackknife_r2": {
+    "min": -0.099,
+    "max": 0.595,
+    "n_rows": 13
+  },
+  "mean_change_by_design": {
+    "rct_parallel": {
+      "n": 11,
+      "mean_pct": 7.1
+    },
+    "uncontrolled_before_after": {
+      "n": 3,
+      "mean_pct": 72.7
+    }
+  }
+}

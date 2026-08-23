@@ -1,0 +1,154 @@
+{
+  "family_key": "rhodes_1998",
+  "family_label": "MaxEPA in hydroa vacciniforme, case series",
+  "design": "case_series",
+  "research_group": "Rhodes / Photobiology Unit",
+  "institution": null,
+  "country": "United Kingdom",
+  "registry_id": null,
+  "n_randomised": 3,
+  "studies": [
+    {
+      "pubmed_id": "9536243",
+      "report_role": "primary_outcome_report",
+      "title": "Dietary fish oil as a photoprotective agent in hydroa vacciniforme",
+      "pub_year": 1998,
+      "journal": "Br J Dermatol",
+      "doi": "10.1046/j.1365-2133.1998.02047.x",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "maxepa",
+      "arm_label": "MaxEPA 5 capsules/day",
+      "arm_role": "single_arm_baseline",
+      "population_type": "photosensitive_patient",
+      "n_allocated": 3,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "MaxEPA, 5 capsules daily",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 3.0,
+          "unit": "months",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "not stated in abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "DHA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "not stated in abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "9536243",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "Erythemal threshold (monochromated UVA/UVB)",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "qualitative only: 'reduced erythemal sensitivity'",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "mono_uva",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "case series n=3; no numeric threshold data"
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "mono_uva",
+      "source_type": "monochromated",
+      "erythema_scoring": "visual_med_other_timepoint",
+      "lamp_model": null,
+      "wavelength_min_nm": 300.0,
+      "wavelength_max_nm": 370.0,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": null,
+      "body_site": null
+    }
+  ],
+  "notes": "EXCLUDED from quantitative synthesis: n=3 case series, rare-disease population, no numeric erythemal thresholds reported."
+}

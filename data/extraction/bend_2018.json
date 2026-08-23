@@ -1,0 +1,244 @@
+{
+  "family_key": "bend_2018",
+  "family_label": "Bend Skincare Anti-Aging Formula, open label, 8 weeks",
+  "design": "uncontrolled_before_after",
+  "research_group": null,
+  "institution": null,
+  "country": "United States",
+  "registry_id": null,
+  "n_randomised": 28,
+  "studies": [
+    {
+      "pubmed_id": "28884844",
+      "report_role": "primary_outcome_report",
+      "title": "An open-label clinical trial assessing the efficacy and safety of Bend Skincare Anti-Aging Formula on minimal erythema dose in skin",
+      "pub_year": 2018,
+      "journal": "Photodermatol Photoimmunol Photomed",
+      "doi": "10.1111/phpp.12350",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "bend_formula",
+      "arm_label": "Bend Skincare Anti-Aging Formula, 4 capsules/day",
+      "arm_role": "single_arm_baseline",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 28,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": "I-III",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 3,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "Bend Skincare Anti-Aging Formula",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 8.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 1.4,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "imputed",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "abstract gives combined 'EPA + DHA 1400 mg'; split not reported, recorded against EPA with DHA flagged not_reported",
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "DHA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "EPA/DHA split not reported; combined dose recorded on EPA",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "GLA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 0.12,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "reported",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "LUTEIN",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 0.005,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "reported",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_D",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 25.0,
+              "unit": "ug/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "1000 IU x 0.025 ug/IU per ref.unit_conversions",
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "28884844",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED percent change",
+          "timepoint_label": "4 weeks",
+          "timepoint_days": 28.0,
+          "value_type": "percent_change_from_baseline",
+          "quantity": {
+            "value": 39.0,
+            "unit": "%",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.001,
+          "p_value_operator": "<",
+          "comparison": "vs baseline",
+          "protocol_key": "ssr",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "confounded multi-component intervention; sensitivity analysis only"
+        },
+        {
+          "reported_in_pmid": "28884844",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED percent change",
+          "timepoint_label": "8 weeks",
+          "timepoint_days": 56.0,
+          "value_type": "percent_change_from_baseline",
+          "quantity": {
+            "value": 84.0,
+            "unit": "%",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.001,
+          "p_value_operator": "<",
+          "comparison": "vs baseline",
+          "protocol_key": "ssr",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "confounded multi-component intervention; sensitivity analysis only"
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "ssr",
+      "source_type": "solar_simulated",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "CONFOUNDED: five active ingredients. The +84% MED cannot be attributed to omega-3. Open-label and single-arm. Sensitivity analysis only."
+}

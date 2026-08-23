@@ -1,0 +1,39 @@
+{
+  "generated": "2026-08-21",
+  "source": "PostgreSQL npi_dev (lit.search_queries, lit.records, lit.screening_decisions)",
+  "identification": {
+    "queries_executed": 20,
+    "total_query_hits_reported_by_source": 2802,
+    "unique_records_retrieved": 2111
+  },
+  "screening": {
+    "records_screened_title_abstract": 2111,
+    "included": 70,
+    "excluded": 2041,
+    "exclusion_reasons": {
+      "review_article": 784,
+      "no_nutritional_exposure": 773,
+      "no_uv_outcome": 380,
+      "animal_study": 58,
+      "topical_route": 17,
+      "no_human_participants": 17,
+      "route_unclear": 12
+    }
+  },
+  "molecular": {
+    "geo_series_registered": 130
+  },
+  "truncated_queries": [
+    {
+      "query_id": "g08_nutrient_med_broad",
+      "total_hits": 503,
+      "retrieved": 300
+    }
+  ],
+  "caveats": [
+    "Query hit totals are not additive across queries (records overlap).",
+    "Truncated queries listed above had a retmax cap hide results; GEO recall is partial.",
+    "Screening is rule-based on title/abstract only; full-text screening has not run.",
+    "No study has been finally included or excluded; the 70 are candidates."
+  ]
+}

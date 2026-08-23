@@ -1,0 +1,163 @@
+{
+  "24970388": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC4082621",
+    "license": "cc-by",
+    "doi": "10.1186/1475-2891-13-66",
+    "text_path": "data/raw/fulltext/24970388.txt",
+    "chars": 75785,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "26178731": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC4548173",
+    "license": "cc-by",
+    "doi": "10.3945/ajcn.115.107995",
+    "text_path": "data/raw/fulltext/26178731.txt",
+    "chars": 46719,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "29614719": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC5946222",
+    "license": "cc-by",
+    "doi": "10.3390/nu10040437",
+    "text_path": "data/raw/fulltext/29614719.txt",
+    "chars": 59906,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "29941810": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC6073124",
+    "license": "cc-by",
+    "doi": "10.3390/nu10070817",
+    "text_path": "data/raw/fulltext/29941810.txt",
+    "chars": 35073,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "31601842": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC6787198",
+    "text_path": "data/raw/fulltext/31601842.txt",
+    "chars": 61472,
+    "has_body": true,
+    "retrieved": "2026-08-22"
+  },
+  "32072695": {
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/phpp.12541",
+    "license": "cc-by-nc",
+    "doi": "10.1111/phpp.12541",
+    "content_type": "text/html;charset=UTF-8",
+    "text_path": "data/raw/fulltext/32072695.txt",
+    "chars": 329,
+    "retrieved": "2026-08-21"
+  },
+  "33491323": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC8451851",
+    "text_path": "data/raw/fulltext/33491323.txt",
+    "chars": 31471,
+    "has_body": true,
+    "retrieved": "2026-08-22"
+  },
+  "35037373": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC9786235",
+    "license": "cc-by-nc",
+    "doi": "10.1111/jocd.14717",
+    "text_path": "data/raw/fulltext/35037373.txt",
+    "chars": 43869,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "35279873": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC9320810",
+    "license": "cc-by",
+    "doi": "10.1111/ced.15179",
+    "text_path": "data/raw/fulltext/35279873.txt",
+    "chars": 35910,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "40218997": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC11990338",
+    "license": "cc-by",
+    "doi": "10.3390/nu17071240",
+    "text_path": "data/raw/fulltext/40218997.txt",
+    "chars": 61292,
+    "has_body": true,
+    "retrieved": "2026-08-21"
+  },
+  "41182568": {
+    "url": "https://link.springer.com/content/pdf/10.1007/s43630-025-00807-7.pdf",
+    "license": "cc-by",
+    "doi": "10.1007/s43630-025-00807-7",
+    "content_type": "text/html; charset=utf-8",
+    "text_path": "data/raw/fulltext/41182568.txt",
+    "chars": 305,
+    "retrieved": "2026-08-21"
+  },
+  "41838346": {
+    "url": "https://doi.org/10.1007/s43630-026-00884-2",
+    "license": "cc-by",
+    "doi": "10.1007/s43630-026-00884-2",
+    "content_type": "text/html; charset=utf-8",
+    "text_path": "data/raw/fulltext/41838346.txt",
+    "chars": 305,
+    "retrieved": "2026-08-21"
+  },
+  "36099100": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC9463890",
+    "text_path": "data/raw/fulltext/36099100.txt",
+    "chars": 1562,
+    "has_body": false,
+    "retrieved": "2026-08-22"
+  },
+  "31797305": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC6994571",
+    "text_path": "data/raw/fulltext/31797305.txt",
+    "chars": 59873,
+    "has_body": true,
+    "retrieved": "2026-08-22"
+  },
+  "31518521": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC6902719",
+    "text_path": "data/raw/fulltext/31518521.txt",
+    "chars": 77498,
+    "has_body": true,
+    "retrieved": "2026-08-22"
+  },
+  "25741399": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC4345929",
+    "text_path": "data/raw/fulltext/25741399.txt",
+    "chars": 1748,
+    "has_body": false,
+    "retrieved": "2026-08-22"
+  },
+  "22849563": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC4556114",
+    "text_path": "data/raw/fulltext/22849563.txt",
+    "chars": 37133,
+    "has_body": true,
+    "retrieved": "2026-08-22"
+  },
+  "687504": {
+    "source": "pmc_efetch",
+    "pmcid": "PMC1429458",
+    "text_path": "data/raw/fulltext/687504.txt",
+    "chars": 1069,
+    "has_body": false,
+    "retrieved": "2026-08-22"
+  }
+}

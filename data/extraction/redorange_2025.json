@@ -1,0 +1,370 @@
+{
+  "family_key": "redorange_2025",
+  "family_label": "Polypodium leucotomos + red orange extract + vitamins A/C/D/E vs placebo, 8 weeks",
+  "design": "rct_parallel",
+  "research_group": null,
+  "institution": null,
+  "country": "Poland",
+  "registry_id": null,
+  "n_randomised": 52,
+  "studies": [
+    {
+      "pubmed_id": "40218997",
+      "report_role": "primary_outcome_report",
+      "title": "Effects of Eight-Week Supplementation Containing Red Orange and Polypodium leucotomos Extracts on UVB-Induced Skin Response",
+      "pub_year": 2025,
+      "journal": "Nutrients",
+      "doi": null,
+      "pmcid": "PMC11990338",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "ip",
+      "arm_label": "PLE + ROE + vitamins A, C, D, E",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 27,
+      "n_analysed": 27,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": "I-III",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 3,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "Syrup with Polypodium leucotomos and red orange extract",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 8.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "POLYPODIUM",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "POLYPHENOL",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_A",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_C",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_D",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_E",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "40218997",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.447,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.096,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 27,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "40218997",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "8 weeks",
+          "timepoint_days": 56.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.553,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.142,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 27,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "+23.8% vs baseline; placebo unchanged",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "placebo",
+      "arm_label": "Placebo syrup",
+      "arm_role": "placebo_control",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 25,
+      "n_analysed": 25,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": "I-III",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 3,
+      "intervention": {
+        "intervention_type": "placebo",
+        "product_name": "Placebo syrup",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 8.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "40218997",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.476,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.119,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "40218997",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "8 weeks",
+          "timepoint_days": 56.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.487,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.111,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "minimal, non-significant fluctuation over time",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": "Dermalight 80 MED Tester UVB",
+      "wavelength_min_nm": 310.0,
+      "wavelength_max_nm": 315.0,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": "lumbar region"
+    }
+  ],
+  "notes": "CONFOUNDED: six active ingredients. The +23.8% MED increase cannot be attributed to any one component. Well conducted otherwise (double-blind, placebo-controlled)."
+}

@@ -1,0 +1,340 @@
+{
+  "family_key": "rhodes_2003",
+  "family_label": "EPA 4 g/day vs oleic acid 4 g/day, 3 months",
+  "design": "rct_parallel",
+  "research_group": "Rhodes / Photobiology Unit",
+  "institution": "University of Manchester",
+  "country": "United Kingdom",
+  "registry_id": null,
+  "n_randomised": 42,
+  "studies": [
+    {
+      "pubmed_id": "12771037",
+      "report_role": "primary_outcome_report",
+      "title": "Effect of eicosapentaenoic acid, an omega-3 polyunsaturated fatty acid, on UVR-related cancer risk in humans. An assessment of early genotoxic markers",
+      "pub_year": 2003,
+      "journal": "Carcinogenesis",
+      "doi": "10.1093/carcin/bgg038",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    },
+    {
+      "pubmed_id": "15362934",
+      "report_role": "companion_report",
+      "title": "Influence of eicosapentaenoic acid on ultraviolet-B generation of prostaglandin-E2 and proinflammatory cytokines in human skin in vivo",
+      "pub_year": 2004,
+      "journal": "Photochem Photobiol",
+      "doi": "10.1562/2004-01-27-RA-066",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "epa_4g",
+      "arm_label": "EPA 4 g/day",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "isolated_supplement",
+        "product_name": "Purified EPA (95% ethyl esters)",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 3.0,
+          "unit": "months",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 4.0,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "reported",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "12771037",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 36.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 10.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs baseline",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "12771037",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "3 months",
+          "timepoint_days": 91.3,
+          "value_type": "mean",
+          "quantity": {
+            "value": 49.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 16.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs baseline",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "12771037",
+          "outcome_domain": "dna_damage",
+          "outcome_name": "UVR-induced epidermal p53+ cells per 100 cells",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 8.0,
+            "unit": "positive cells/100 epidermal cells",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 4.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs baseline 16 (SD 5)",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "15362934",
+          "outcome_domain": "inflammatory_mediator",
+          "outcome_name": "UVB-induced blister fluid PGE2",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "described as 'abolished'; no point estimate in abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs baseline; abolished after EPA but not oleic acid",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "oleic_4g",
+      "arm_label": "Oleic acid 4 g/day",
+      "arm_role": "active_comparator",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "isolated_supplement",
+        "product_name": "Oleic acid",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 3.0,
+          "unit": "months",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "OA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 4.0,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "reported",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "12771037",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "comparator arm MED not given numerically in abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "ssr",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "control-arm values not reported in abstract; full text required for a between-arm effect size"
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "ssr",
+      "source_type": "solar_simulated",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "Highest-quality trial in the fatty-acid set: double-blind, randomised, with an active fatty-acid comparator (oleic acid). Per-arm allocation is not stated in either abstract. PMID 15362934 is a companion report of the SAME trial (n=28 subset) and must not contribute a second MED row."
+}

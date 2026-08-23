@@ -1,0 +1,175 @@
+{
+  "family_key": "avocado_2022",
+  "family_label": "Daily avocado vs control diet, 8 weeks",
+  "design": "rct_parallel",
+  "research_group": null,
+  "institution": null,
+  "country": "United States",
+  "registry_id": null,
+  "n_randomised": 40,
+  "studies": [
+    {
+      "pubmed_id": "35037373",
+      "report_role": "primary_outcome_report",
+      "title": "Avocado Consumption Increased Skin Elasticity and Firmness in Women - A Pilot Study",
+      "pub_year": 2022,
+      "journal": "J Cosmet Dermatol",
+      "doi": null,
+      "pmcid": "PMC9786235",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "avocado",
+      "arm_label": "One avocado per day",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": 21,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "whole_food",
+        "product_name": "One avocado daily",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 8.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "LUTEIN",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "35037373",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "8 weeks",
+          "timepoint_days": 56.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "Table 2",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 21,
+          "p_value": 0.447,
+          "p_value_operator": "=",
+          "comparison": "vs control; no significant between-group difference",
+          "protocol_key": "uvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "point estimate not extracted; second full-text pass required"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "control",
+      "arm_label": "Control diet",
+      "arm_role": "no_treatment_control",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": 19,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "no_intervention",
+        "product_name": "Habitual diet",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 8.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "NULL: no significant between-group difference in MED at 8 weeks; both groups showed a non-significant upward trend (avocado p=0.447). Numeric MED values are in Table 2, which was not machine-readable in the retrieved XML; recorded as not_reported pending a second pass."
+}

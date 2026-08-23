@@ -1,0 +1,74 @@
+[
+  {
+    "query_id": "q01_med_omega3",
+    "term": "\"minimal erythema dose\"[tiab] AND (omega-3[tiab] OR n-3[tiab] OR EPA[tiab] OR DHA[tiab] OR \"fish oil\"[tiab] OR eicosapentaenoic[tiab] OR docosahexaenoic[tiab])",
+    "total_hits": 7,
+    "retrieved_ids": 7
+  },
+  {
+    "query_id": "q02_med_linoleic",
+    "term": "\"minimal erythema dose\"[tiab] AND (linoleic[tiab] OR omega-6[tiab] OR n-6[tiab] OR PUFA[tiab] OR \"polyunsaturated\"[tiab] OR arachidonic[tiab])",
+    "total_hits": 14,
+    "retrieved_ids": 14
+  },
+  {
+    "query_id": "q03_med_antioxidant",
+    "term": "\"minimal erythema dose\"[tiab] AND (antioxidant*[tiab] OR carotenoid*[tiab] OR \"beta-carotene\"[tiab] OR lycopene[tiab] OR \"vitamin E\"[tiab] OR \"vitamin C\"[tiab] OR tocopherol[tiab] OR polyphenol*[tiab] OR flavanol*[tiab])",
+    "total_hits": 75,
+    "retrieved_ids": 75
+  },
+  {
+    "query_id": "q04_med_any_supp",
+    "term": "\"minimal erythema dose\"[tiab] AND (supplement*[tiab] OR diet*[tiab] OR nutrition*[tiab] OR oral[tiab]) AND humans[mh]",
+    "total_hits": 72,
+    "retrieved_ids": 72
+  },
+  {
+    "query_id": "q05_uv_erythema_diet",
+    "term": "(erythema[tiab] AND (ultraviolet[tiab] OR UV[tiab] OR \"solar simulated\"[tiab])) AND (diet*[tiab] OR nutrition*[tiab] OR supplement*[tiab]) AND humans[mh]",
+    "total_hits": 117,
+    "retrieved_ids": 117
+  },
+  {
+    "query_id": "q06_fattyacid_skin_uv",
+    "term": "((\"fatty acid\"[tiab] OR \"fatty acids\"[tiab]) AND skin[tiab] AND (ultraviolet[tiab] OR UV[tiab])) AND humans[mh]",
+    "total_hits": 146,
+    "retrieved_ids": 146
+  },
+  {
+    "query_id": "q07_photoprotection_nutrition",
+    "term": "(\"systemic photoprotection\"[tiab] OR \"oral photoprotection\"[tiab] OR \"nutritional photoprotection\"[tiab] OR \"dietary photoprotection\"[tiab])",
+    "total_hits": 53,
+    "retrieved_ids": 53
+  },
+  {
+    "query_id": "q08_epa_sunburn",
+    "term": "(eicosapentaenoic[tiab] OR \"fish oil\"[tiab] OR omega-3[tiab]) AND (sunburn[tiab] OR \"UV-induced\"[tiab] OR photosensitivit*[tiab] OR \"solar simulated radiation\"[tiab]) AND humans[mh]",
+    "total_hits": 15,
+    "retrieved_ids": 15
+  },
+  {
+    "query_id": "q09_carotenoid_uv_human",
+    "term": "(carotenoid*[tiab] OR \"beta-carotene\"[tiab] OR lycopene[tiab] OR lutein[tiab] OR astaxanthin[tiab]) AND (erythema[tiab] OR \"UV protection\"[tiab] OR photoprotect*[tiab]) AND humans[mh]",
+    "total_hits": 215,
+    "retrieved_ids": 215
+  },
+  {
+    "query_id": "q10_uv_p53_diet",
+    "term": "(ultraviolet[tiab] OR UV[tiab]) AND skin[tiab] AND (p53[tiab] OR \"DNA damage\"[tiab] OR \"thymine dimer\"[tiab] OR \"cyclobutane pyrimidine\"[tiab]) AND (omega-3[tiab] OR \"fish oil\"[tiab] OR EPA[tiab] OR supplement*[tiab] OR antioxidant*[tiab]) AND humans[mh]",
+    "total_hits": 307,
+    "retrieved_ids": 307
+  },
+  {
+    "query_id": "q11_reviews",
+    "term": "((\"minimal erythema dose\"[tiab] OR photoprotect*[tiab]) AND (diet*[tiab] OR nutrition*[tiab] OR supplement*[tiab] OR \"fatty acid*\"[tiab] OR antioxidant*[tiab])) AND (systematic[sb] OR meta-analysis[pt] OR review[pt])",
+    "total_hits": 500,
+    "retrieved_ids": 500
+  },
+  {
+    "query_id": "q12_uv_prostaglandin_skin",
+    "term": "(ultraviolet[tiab] OR UV[tiab]) AND skin[tiab] AND (prostaglandin*[tiab] OR \"PGE2\"[tiab] OR \"lipid mediator*\"[tiab] OR eicosanoid*[tiab]) AND humans[mh]",
+    "total_hits": 242,
+    "retrieved_ids": 242
+  }
+]

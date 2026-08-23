@@ -1,0 +1,2036 @@
+[
+ {
+  "pmid": "28884844",
+  "year": "2018",
+  "title": "An open-label clinical trial assessing the efficacy and safety of Bend Skincare Anti-Aging Formula on minimal erythema dose in skin.",
+  "journal": "Photodermatology, photoimmunology & photomedicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND/PURPOSE: Sunburn and other health risks associated with excess sun exposure place huge economic burdens on societies, and create discomfort and disease within susceptible individuals. Oral supplements that reduce sunburn may be advantageous. This study evaluated the safety and efficacy of Bend Skincare Anti-Aging Formula to ameliorate sunburn induced with a solar simulator. METHODS: Subjects (n\u00a0=\u00a028) with Fitzpatrick skin phototypes I, II, or III took 4 capsules daily of the supplement providing 1400\u00a0mg of eicosapentaenoic acid (EPA)\u00a0+\u00a0docosahexaenoic acid (DHA), 120\u00a0mg of gamma-linolenic acid (GLA), 5\u00a0mg of lutein, 2.5\u00a0mg of zeaxanthin, and 1000\u00a0IU of vitamin D3 for 8\u00a0weeks. Skin on each subject's back was exposed to a progressive sequence of timed ultraviolet (UV) radiation exposure doses at baseline, and after 4- and 8-week treatment to determine their minimal erythema dose (MED). Results were compared before and after treatment using 3 paired t tests and subsequently 3 linear mixed models. RESULTS: Treatment significantly improved tolerance to UV exposure as evidenced by increased MED at 4 and 8\u00a0weeks compared with baseline (P\u00a0<\u00a0.001). This protection increased with prolonged use of Bend Skincare Anti-Aging Formula as demonstrated by progressively increased MED between baseline and 4\u00a0weeks, and again between 4 and 8\u00a0weeks (P\u00a0<\u00a0.001). Nearly 86% of patients responded to treatment within 4\u00a0weeks and 100% of patients responded by the end of the study, resulting in a 39% mean increase in MED at 4\u00a0weeks, and an 84% mean increase in MED at 8\u00a0weeks compared with baseline. Treatment was well tolerated with no product associated adverse events (AE) and only a few mild and expected side effects. CONCLUSION: Bend Skincare Anti-Aging Formula safely and effectively provides significant skin photoprotection that increases with continued use.",
+  "nutrient_classes": [
+   "omega3",
+   "omega6_pufa",
+   "carotenoid"
+  ],
+  "n_reported": 28,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "7561154",
+  "year": "1995",
+  "title": "Dietary fish oil reduces basal and ultraviolet B-generated PGE2 levels in skin and increases the threshold to provocation of polymorphic light eruption.",
+  "journal": "The Journal of investigative dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "The sunburn response is markedly reduced by dietary fish oil rich in omega-3 polyunsaturated fatty acids. Because prostaglandins mediate the vasodilatation, we examined the effect of fish oil on ultraviolet (UV) B-induced prostaglandin metabolism. In addition we assessed the potential photoprotective effect of fish oil in light-sensitive patients. Thirteen patients with polymorphic light eruption received dietary supplements of fish oil rich in omega-3 polyunsaturated fatty acids for 3 months. At baseline and 3 months, the minimal erythema dose of UVB irradiation was determined, and a graded UVA challenge given to a forearm to assess the threshold dose for papule provocation. Suction blisters were raised on the other forearm, on control skin, and on skin irradiated with four times the minimal erythema dose of UVB 24 h previously, and blister fluid prostaglandin E2 was measured by radioimmunoassay. Following 3 months of fish oil, the mean minimal erythema dose of UVB irradiation increased from 19.8 +/- 2.6 to 33.8 +/- 3.7 mJ/cm2 (mean +/- SEM), p < 0.01. The UVA provocation test was positive in 10 patients at baseline, and after 3 months nine of these showed reduced sensitivity to papule provocation, p < 0.001. Before fish oil, PGE2 increased from 8.6 (SEM 2.1) ng/ml in control skin to 27.2 (11) ng/ml after UVB, p < 0.01. Following 3 months of fish oil, PGE2 decreased to 4.1 (1) and 9.6 (2.4) ng/ml in control and irradiated skin, respectively, p < 0.05. Reduction of UV-induced inflammation by fish oil may be due, at least partially, to lowered prostaglandin E2 levels. The photoprotection against UVA-provocation of a papular response suggests a clinical application for fish oil in polymorphic light eruption.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": 10,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "8040603",
+  "year": "1994",
+  "title": "Dietary fish-oil supplementation in humans reduces UVB-erythemal sensitivity but increases epidermal lipid peroxidation.",
+  "journal": "The Journal of investigative dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Controlled Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Ultraviolet radiation (UVR)-induced erythema may be mediated in part by free radical-generated tissue damage, including lipid peroxidation. We have examined the effect of dietary fish oil rich in omega-3 fatty acids upon susceptibility to UVB-induced erythema and epidermal lipid peroxidation. Fifteen volunteers took 10 g fish oil, containing 18% eicosapentaenoic acid and 12% docosahexaenoic acid, daily for 3 or 6 months. Sensitivity to UVB was assessed at intervals on fish oil, and 2.5 months after stopping treatment. Paired skin shave biopsies were taken from six subjects, at baseline and 3 months, from both irradiated and control skin. Fatty acid composition was analyzed and thiobarbituric acid-reactive substances measured as an index of lipid peroxidation. With increasing time on fish oil the minimal erythema dose rose progressively, from 18.9 +/- 13.9 mJ/cm2 (mean +/- SD) at baseline to 41.1 +/- 16.6 mJ/cm2 at 6 months, p < 0.01. Ten weeks after stopping fish oil the minimal erythema dose fell to 23.1 +/- 4.9 mJ/cm2, p < 0.05. Epidermal total omega-3 fatty acids rose from 1.8 +/- 0.4% total fatty acids (mean +/- SEM) to 24.2 +/- 3.9% at 3 months, p < 0.01. This was accompanied by a rise in thiobarbituric acid-reactive substances in irradiated skin from 6 +/- 0.3 (mean +/- SEM) to 18.5 +/- 2.6 A532/g skin, p < 0.01. Hence dietary omega-3 fatty acids produce a pronounced reduction in UVB-erythemal sensitivity, although susceptibility of skin to lipid peroxidation is increased. Thus, omega-3 fatty acids may act as an oxidizable buffer, protecting more vital structures from free radical damage.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "1417068",
+  "year": "1992",
+  "title": "Influence of fish oil supplementation on the minimal erythema dose in humans.",
+  "journal": "Archives of dermatological research",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "A previous study using the hairless mouse model demonstrated that diets containing a fish-oil lipid source, which contained high levels of omega-3 fatty acids, markedly increased the minimum erythema dose (MED) when compared with diets containing other polyunsaturated fatty acids. To determine whether fish oil supplementation could produce a similar effect in humans, 20 subjects were randomized into two groups, a placebo group and a group receiving fish-oil supplements over a 4-week period. Results showed a small, but statistically significant, increase in MED in patients whose diet was supplemented with fish oil. Cholesterol and prostaglandin E2 levels were unchanged, while triglyceride levels were significantly decreased in the fish oil group. No significant changes in any of these parameters occurred in the placebo group.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": 20,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "988444",
+  "year": "1976",
+  "title": "[Polymorphic light dermatitis. Photobiology and photoprotection].",
+  "journal": "Medicina cutanea ibero-latino-americana",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "English Abstract",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "It is possible in the majority of patients with polymorphic light eruption to produce lesions experimentally. Only the reproduction of the clinical reaction is significant for the diagnosis. Irradiation is carried out in the same test area two or three times with a dose of up to eight times the minimal erythema dose. Sunlight is the best agent for the evaluation of this protocutaneous disorder. A localised area of the skin can be exposed to midday sunshine about half an hour on three consecutive days. But sunlight has the disadvantage of having a variable ultraviolet emission at different times. It is necessary to differentiate lupus erythematosus and photocontact dermatitis, which may produce identical reactions. Other light sources are the hot quartz lamp, fluorescent tube \"sun lamp\", solar simulator and the monochromater. Patients with polymorphic light eruption are sensitive to light in the range 300 to 320 nm. but some of them are sensitive to savelengths shorter or longer than this range. The methods of protection against solar radiation which have been tried include: 1) Avoidance of sunlight; 2) Promotion of melanin hyperpgimentation and thickening of the stratum corneum-by controlled exposure to sunlight; 3) Application of a film of a chemical compound that will act as a physical screen and absorb, scatter or reflect damaging radiation; 4) Chemical modification of the stratum corneum by topically applied substances which can conjugate chemically or be absorbed onto the stratum corneum and filter the damaging rays. Many authors at present consider the use of alcoholic solutions of para-aminobenzoic acid (PABA) to be the most effective method of preventing reactions from exposure to sunlight. Pathak and Fitzpatrick showed that 5 % PABA in 70 % ethanol and 2,5 % Escalol 506 in 65 % ethanol is the most effective sunscreen against radiation of the sunburn spectrum. A dihydroxyacetone (DHA) and naphthaquinone (lawsone) sunscreen provides photoprotection for all types of photosensitivity throughout the whole UV spectrum even into the visible region. Systemic photoprotection: The administration of beta-carotene to patients with erythropoietic protoporphyria has resulted in amelioriation of their photosensitivity. Antimalarials are valuable therapeutic agents and are highly effective in controlling cutaneous lupus erythematosus, polymorphic light eruption and occasionally solar urticaria.",
+  "nutrient_classes": [
+   "omega3",
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "28399620",
+  "year": "2019",
+  "title": "Efficacy and safety of S-acyl glutathione 2% cream vs. placebo against UVB-induced erythema: a randomized, double-blinded clinical trial.",
+  "journal": "Giornale italiano di dermatologia e venereologia : organo ufficiale, Societa italiana di dermatologia e sifilografia",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Reactive oxygen species have a major role in the UV-induced short- and long-term damage, thus the exogenous supplementation of antioxidant molecules may allow better skin protection. Despite glutathione has pivotal properties in the complex cytoplasmic antioxidant system, its supplementation is hampered by limited transmembrane absorption. Modification of glutathione pharmacokinetic properties via acetylation with long-chain polyunsaturated fatty acid may improve its passage through phospholipidic membranes. METHODS: This was a single center randomized double-blinded clinical trial, versus placebo, cross-sectional pairwise at time 0. The participants were 10 healthy volunteers with skin phototypes II or III and age \u226518 years interested in performing minimal erythema dose (MED) evaluation performed by photoallergology unit of Division of Dermatology at P. Palagi Hospital, in Florence. Each volunteer underwent UVB phototesting, treating four different areas with increasing UVB doses in four different conditions. One arm was treated as standard procedure (na\u00efve arm), one applying linolenic-glutathione conjugate (Lin-GSH) cream 2% before irradiation (pre-Lin-GSH arm), one with placebo (placebo arm) and one applying Lin-GSH cream 2% (SoloSale Srl, Florence, Italy) after irradiation (post-Lin-GSH arm). The main endpoint was to evaluate efficacy of Lin-GSH cream 2% before UVB irradiation compared with placebo. A secondary endpoint was the evaluation of the same cream applied after irradiation compared to no treatment. Another secondary objective is the evaluation of safety in both conditions. Mean MED was evaluated at distinct conditions. Safety was evaluated reporting all grade 3-4 adverse events up to 30 days after treatment. All volunteers were treated in all four experimental conditions. The pre-Lin-GSH and placebo arms were applied in a double-blind condition for each volunteer. Neither the volunteer nor the investigator executing MED evaluation knew which arm was given Lin-GSH and which one placebo. RESULTS: Ten volunteers among 12 recruited for the study were correctly randomized and completed all study evaluations. Recruitment went from April 1st, 2016 to May 1st, 2016, up to adequate population number. Mean MED in pre-Lin-GSH arm was superior to mean MED in placebo arm (135\u00b15.53 mJ/cm2 vs. 105\u00b17.64 mJ/cm2, P=0.0003). No difference was observed among mean MED in post-Lin-GSH and na\u00efve arms. No grade 3-4 adverse events were reported. CONCLUSIONS: Lin-GSH 2% cream seems a safe and effective in producing a significant increase in MED compared with placebo thanks to its antioxidant properties.",
+  "nutrient_classes": [
+   "botanical_extract",
+   "other_micronutrient"
+  ],
+  "n_reported": 10,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "687504",
+  "year": "1978",
+  "title": "The effects of indomethacin on arachidonic acid and prostaglandins e2 and f2alpha levels in human skin 24 h after u.v.B and u.v.C irradiation.",
+  "journal": "British journal of clinical pharmacology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "1 Clinically normal human abdominal skin was irradiated with either three times its minimal erythema dose (MED) of ultraviolet B (u.v.B) or six MEDs of ultraviolet C (u.v.C) radiation. In both instances erythema was maximal at 24 h. 2 Exudate was recovered by a suction bulla technique from normal and irradiated skin at 24 h after irradiation. 3 Arachidonic acid, prostaglandins E2 and FSalpha, as measured by GC--MS, were significantly elevated at 24 h. Radioimmunoassay also showed increased PGF2alpha-like concentrations. 4 Oral indomethacin only partially reduced the erythema resulting from both types of radiation but totally suppressed the elevation of PGE 2 and F2alpha concentrations. 5 Topical indomethacin also suppressed u.v.B-induced increases in prostaglandins E2 and F2alpha. Unexpectedly, the vehicle alone produced a similar suppressive effect on prostaglandins although erythema appeared unaltered. 6 Most of the arachidonic acid metabolized by indomethacin-sensitive pathways is not converted to prostaglandins E2 and F2alpha in human skin.",
+  "nutrient_classes": [
+   "omega6_pufa"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "41838346",
+  "year": "2026",
+  "title": "Changes in ultraviolet a radiation-induced thymidine dimers and erythema after oral nicotinamide or polypodium leucotomos extract in healthy volunteers: a randomized intraindividual trial.",
+  "journal": "Photochemical & photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Nicotinamide (NAM) and Polypodium leucotomos extract (PL) have demonstrated photoprotective effects, but their role in preventing UVA-induced DNA damage in humans remains unclear. OBJECTIVE: To evaluate the effects of oral NAM and PL on UVA-induced erythema and thymidine dimer (TT-dimer) formation. METHODS: In this intraindividual trial, 50 healthy volunteers (phototypes I-III) were randomized (1:1) to receive either NAM (2000\u00a0mg daily) or PL (Heliocare Advanced: 480\u00a0mg daily) for 30 days. UVA-induced erythema, assessed by minimal erythema dose (MED), and TT-dimers, quantified in urine and skin biopsies, were measured before and after treatment with NAM or PL. RESULTS: Both NAM and PL increased MED by 26%. With a median MED of 27.7\u00a0J/cm\u00b2 (13.4-51.1\u00a0J/cm\u00b2) pre-NAM and 34.8\u00a0J/cm\u00b2 (13.4-62.5\u00a0J/cm\u00b2) post-NAM (p\u2009=\u20090.0008). And A median MED of 27.7\u00a0J/cm\u00b2 (13.4-51.1\u00a0J/cm\u00b2) pre-PL and 34.8\u00a0J/cm\u00b2 (16.4-62.5\u00a0J/cm\u00b2) post-PL (p\u2009=\u20090.0002). Neither treatment reduced UVA-induced TT-dimers in skin (NAM: p\u2009=\u20090.15; PL: p\u2009=\u20090.15) or urine (NAM: p\u2009=\u20090.89; PL: p\u2009=\u20090.30). LIMITATIONS: NAM and PL were not administered during the urine collection-period, which limited the assessment of the treatment's effect after radiation. CONCLUSION: UVA-induced erythema was significantly reduced by PL and NAM, but neither had measurable effects on TT-dimer induction. Further research should investigate the relation between these findings and the chemopreventive effect of NAM and PL on skin cancer.",
+  "nutrient_classes": [
+   "botanical_extract",
+   "other_micronutrient"
+  ],
+  "n_reported": 50,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "41182568",
+  "year": "2025",
+  "title": "Changes in ultraviolet B radiation-induced DNA damage and erythema after oral nicotinamide and polypodium leucotomos in healthy volunteers: an intraindividual controlled trial.",
+  "journal": "Photochemical & photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Controlled Clinical Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Skin cancer, primarily caused by ultraviolet radiation (UVR), is the most common malignancy worldwide. The increasing incidence emphasizes the need for new protective measures. OBJECTIVE: To evaluate the photoprotective effects of oral nicotinamide (NAM) and polypodium leucotomos (PL) in healthy individuals. METHODS: In this intraindividual controlled trial, participants (skin phototype I-III) were treated orally with NAM (2000\u00a0mg daily) or PL (480\u00a0mg daily) for 30 days. Protective effects against narrowband UVB-induced erythema and DNA damage were assessed by measuring the minimal erythema dose (MED) and thymidine dimer (TT-dimers) levels in urine and skin before and after treatment. RESULTS: A total of 47 participants completed the study. PL treatment increased MED by 29% (p\u2009=\u20090.00018), while NAM did not affect MED (p\u2009=\u20090.533). Neither treatment significantly affected TT-dimer levels measured in skin biopsies or urine. LIMITATIONS: Non-randomized design and use of a narrow-band light source not covering the full solar UV spectrum. CONCLUSION: PL reduced UVB-induced erythema but had no measurable effect on DNA damage. NAM did not provide protection against erythema or DNA damage. Further research should explore the discrepancy between these findings and chemopreventative effects on skin cancer, using a light source covering the full solar UV spectrum.",
+  "nutrient_classes": [
+   "botanical_extract",
+   "other_micronutrient"
+  ],
+  "n_reported": 47,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "35279873",
+  "year": "2022",
+  "title": "Ultraviolet radiation-induced degradation of dermal extracellular matrix and protection by green tea catechins: a randomized controlled trial.",
+  "journal": "Clinical and experimental dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Loss and remodelling of the dermal extracellular matrix (ECM) are key features of photodamaged human skin. Green tea catechins (GTCs) have been explored for their anti-inflammatory and chemopreventive properties, but data on the impact of GTCs on ultraviolet radiation (UVR)-induced changes to the dermal ECM are lacking. AIM: To investigate the effect of an inflammatory dose of solar-simulated UVR on human dermal ECM and potential for protection by GTCs in a double-blind randomized controlled trial. METHODS: In total, 50 healthy white (Fitzpatrick skin type I-II) adults aged 18-65\u2009years were randomized to a combination of GTCs 540\u2009mg plus vitamin C 50\u2009mg or to placebo twice daily for 12\u2009weeks. The impact of solar-simulated UVR at 3\u2009\u00d7\u2009minimal erythema dose on the dermal collagen and elastic fibre networks was assessed by histology and immunohistochemistry in all participants at baseline. The impact of GTC supplementation on UVR-induced effects was compared between the groups post-supplementation. RESULTS: The area of papillary dermis covered by collagen and elastic fibres was significantly lower (P\u2009<\u20090.001) in UVR-exposed skin than in unexposed skin. Significantly lower levels of fibrillin-rich microfibrils (P\u2009=\u20090.02), fibulin-2 (P\u2009<\u20090.001) and fibulin-5 (P\u2009<\u20090.001) were seen in UVR-exposed than unexposed skin, while procollagen-1 deposition was significantly higher in UVR-exposed skin (P\u2009=\u20090.01). Following GTC supplementation, the UVR-induced change in fibulin-5 was abrogated in the active group but not the placebo group, with no difference between the two groups for other components. CONCLUSIONS: Acute UVR induced significant changes in the human dermal collagen and elastic fibre networks, whereas oral GTCs conferred specific UVR protection to fibulin-5. Future studies could explore the impact of GTCs on the effects of repeated suberythemal UVR exposure of human skin.",
+  "nutrient_classes": [
+   "vitamin_CE",
+   "polyphenol"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "35037373",
+  "year": "2022",
+  "title": "Avocado Consumption Increased Skin Elasticity and Firmness in Women - A Pilot Study.",
+  "journal": "Journal of cosmetic dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Avocados are a rich dietary source of monounsaturated fatty acids, carotenoids, and phenolic compounds. Clinical studies have demonstrated that oral consumption of carotenoids improved skin aging. However, no studies have investigated whether oral intake of avocado will reduce skin aging. OBJECTIVES: We therefore performed this pilot study to assess whether oral consumption of one avocado daily for 8\u00a0weeks can reduce skin aging in healthy overweight women assessing skin physical characteristics and resistance to UVB radiation. METHODS: Thirty-nine female participants (age 27-73\u00a0years) with Fitzpatrick skin type II-IV were randomly assigned to consume either one avocado daily or continue habitual diet for 8\u00a0weeks. Facial skin elasticity, firmness, pigmentation, sebum, and hydration were determined using a cutometer on the forehead and under eye. Minimal erythema dose (MED) was determined by standardized protocol at inner arm. RESULTS: Elasticity and firmness were increased at forehead comparing 8\u00a0weeks to baseline in the avocado group. Comparing avocado to control, change in firmness marker from baseline to week 8 indicated a significant increase in forehead skin firmness in the avocado group. We did not observe any change in hydration, pigmentation, sebum, and UVB resistance between the avocado and control group, although changes in melanin and erythema were observed in both groups over time. CONCLUSIONS: Our findings suggest that daily oral avocado consumption may lead to enhanced elasticity and firmness of the facial skin in healthy women. Further studies of other skin locations are required to establish the connection between avocado consumption and skin aging.",
+  "nutrient_classes": [
+   "carotenoid",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "33491323",
+  "year": "2021",
+  "title": "Almond consumption increased UVB resistance in healthy Asian women.",
+  "journal": "Journal of cosmetic dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Almonds are a rich source of phenolic and polyphenolic compounds, which have antioxidant activity. In vitro and in vivo studies have demonstrated that topical application of almond oil and almond skin extract reduces UVB-induced photoaging. Ultraviolet-B (UVB) protection by oral almond consumption has not been previously studied in humans. OBJECTIVES: To investigate whether oral almond consumption can increase resistance to UVB radiation and reduce skin aging in healthy Asian women. METHODS: Thirty-nine female participants (18-45\u00a0years) with Fitzpatrick skin type II-IV were randomly assigned to consume either 1.5\u00a0oz of almonds or 1.8\u00a0oz of pretzels daily for 12\u00a0weeks. Minimal erythema dose (MED) was determined using a standardized protocol, which determined the minimal radiation needed to induce erythema on the inner arm following UVB exposure. Facial skin texture was evaluated by two dermatologists using the Clinician's Erythema Assessment scale and Allergan Roughness scale. Facial melanin index, hydration, sebum, and erythema were determined using a cutometer. RESULTS: The MED was increased in the subjects consuming almonds compared to the control group consuming pretzels. There were no differences noted between the groups consuming almonds versus pretzels in Allergan roughness, melanin, hydration, or sebum on facial skin. CONCLUSIONS: Our findings suggest that daily oral almond consumption may lead to enhanced protection from UV photodamage by increasing the MED.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "31797305",
+  "year": "2020",
+  "title": "Prospective Evaluation of the Efficacy of a Food Supplement in Increasing Photoprotection and Improving Selective Markers Related to Skin Photo-Ageing.",
+  "journal": "Dermatology and therapy",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "INTRODUCTION: Skin exposure to ultraviolet radiation (UVR) can cause oxidative stress, particularly in the absence of adequate protective measures or in individuals with a sensitive skin type. Most commonly, protection from UVR entails the use of topical sunscreens. Sunscreens, however, have various limitations. The objective of this study was to evaluate the efficacy and tolerability of an oral food supplement containing a combination of actives with mainly antioxidative properties (vitamins A, C, D3, E, selenium, lycopene, lutein, as well as green tea, polypodium and grape extracts) in the context of photoprotection. METHODS: Photoprotective efficacy was assessed in a 12-week-long, open, prospective and monocentric clinical study with 30 subjects (27 women and 3 men) having a Fitzpatrick skin type I-III and manifesting clinical ageing signs. The study included several visits (14, 28, 56, and 84\u00a0days after starting supplement intake), in which photoprotection was evaluated by the measurement of the minimal erythema dose (MED), while the antioxidant capacity of the skin was assessed through ferric reducing antioxidant power (FRAP) and malondialdehyde (MDA) assays. Additionally, several skin parameters (including radiance, elasticity, and moisture) were evaluated. Product evaluation was performed throughout the length of the study by means of a self-assessment questionnaire, and safety was monitored through a self-recording of all observed adverse reactions. RESULTS: The MED levels increased significantly compared to baseline throughout the study visits, reaching an increase of +\u20098.1% at T84, p\u2009<\u20090.001. FRAP results also indicated a significant increase in the antioxidant capacity of the skin compared to baseline (+\u200922.7% at T84, p\u2009<\u20090.001), while the MDA assay showed a significant decrease in MDA concentration compared to baseline (-\u20096.4% at T84, p\u2009<\u20090.001) which, in line with the FRAP results, indicated enhanced antioxidative protection of the skin. All assessed skin parameters, including radiance (+\u200936.1% at T84, p\u2009<\u20090.001), gross elasticity (+\u200913.2% at T84, p\u2009<\u20090.001), net elasticity (+\u200928.0% at T84, p\u2009<\u20090.001), and moisture (+\u200913.8% at T84, p\u2009<\u20090.001) were also significantly improved. The product was well tolerated as no adverse events were attributed by the investigators to the use of the product. Additionally, the global score obtained from the self-assessment questionnaires provided overwhelmingly positive feedback from the study subjects. CONCLUSIONS: The food supplement evaluated in this study was effective and well-tolerated by the subjects, demonstrating a beneficial effect in terms of photoprotection, enhancing the antioxidative status of the skin and improving general skin condition. TRIAL REGISTRATION: Retrospectively registered 3rd October 2019, ISRCTN18121679.",
+  "nutrient_classes": [
+   "carotenoid",
+   "polyphenol",
+   "botanical_extract",
+   "other_micronutrient"
+  ],
+  "n_reported": 30,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "31790610",
+  "year": "2022",
+  "title": "Areca nut procyanidins prevent ultraviolet light B-induced photoaging via suppression of cyclooxygenase-2 and matrix metalloproteinases in mouse skin.",
+  "journal": "Drug and chemical toxicology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Chronic exposure to solar ultraviolet (UV) light induces photoaging in human skin. Our previous results have shown that areca nut procyanidins (ANPs) have antioxidant capacity and possess potential anti-inflammatory effects. Here, we aimed to investigate the effect of ANPs on UVB-induced photoaging. In the present study, dorsal skin of CD-1 mice was exposed to UVB at a minimal erythema dose (130\u2009mJ/cm2) throughout a 3-week period. The effects of ANPs and epigallocatechin-3-gallate (EGCG), a polyphenolic constituent of green tea, on UVB-induced photoaging were compared. The results show that oral administration of ANP prevented UVB-induced photoaging, indicated by epidermal thickness and collagen disorientation, and inhibited UVB-induced expression of cyclooxygenase-2 and matrix metalloproteinases (MMPs), such as MMP-2, MMP-9, and TIMP1. The protective potential of ANP on UVB-induced photodamage was comparable to that of EGCG. These data suggest that ANP could be useful as a dietary supplement to attenuate solar UVB-induced premature skin aging.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "30663066",
+  "year": "2019",
+  "title": "Cutaneous Photoprotective Activity of a Short-term Ingestion of High-Flavanol Cocoa: A Nutritional Intervention Study.",
+  "journal": "Photochemistry and photobiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "In vivo and in\u00a0vitro studies have shown that prolonged oral administration of flavanol-rich cocoas extracts have photoprotective effects. The aim of the present study was to assess the photoprotective activity of short-time administration of a new variety of naturally selected cocoa extract rich in bioactive compounds. We selected a cocoa powder particularly rich in polyphenols, flavanols, caffeine, theobromine and theophylline. We then investigated, in 10 healthy subjects, the photoprotective effects of one week of daily oral administration of two doses of such powder. Phototesting with solar simulated radiation was performed at baseline and after cocoa supplementation. Visual assessment of the minimal erythema dose and spectrophotometric measurement of the \"a\" parameter were done after 24\u00a0h from the irradiation. Oral daily supplementation of 1\u00a0g of high-flavanol cocoa was not effective but a one-week administration of 4-6\u00a0g of cocoa induced a statistically significant increase in the visual erythema threshold and a significant reduction in the \"a\" parameter. We demonstrated that a new variety of naturally selected cocoa extract, even when administered for a short time, retains a dose-dependent photoprotective effect. These results are also indicative of the fact that topical sunscreens could be supplemented by a specific diet.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": 10,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "29941810",
+  "year": "2018",
+  "title": "The Protective Role of Astaxanthin for UV-Induced Skin Deterioration in Healthy People-A Randomized, Double-Blind, Placebo-Controlled Trial.",
+  "journal": "Nutrients",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Skin is a major safeguard tissue in humans. Because biological barrier function is deteriorated by several kinds of stresses including exposure to ultra-violet (UV) rays, the protection and treatment of skin conditions by dietary supplements are important. We therefore evaluated the effects of dietary supplementation with an algal food-derived antioxidant, astaxanthin, on UV-induced skin deterioration. Twenty-three healthy Japanese participants were recruited to a 10-week double-blind placebo-controlled study. They were assigned to the astaxanthin group supplemented with a capsule containing 4 mg of astaxanthin or the placebo group. To assess the protective role of astaxanthin for UV-induced skin deterioration, we determined the minimal erythema dose (MED) and analyzed UV-induced changes of moisture and transepidermal water loss (TEWL) at baseline and after 9 weeks of supplementation. Subjective skin conditions were assessed by the visual analog scale. The astaxanthin group showed increased MED compared with placebo. In addition, the astaxanthin group had a reduced loss of skin moisture in the irradiated area compared with placebo. Subjective skin conditions for &ldquo;improvement of rough skin&rdquo; and &ldquo;texture&rdquo; in non-irradiated areas were significantly improved by astaxanthin. Astaxanthin seems protective against UV-induced skin deterioration and helps maintain healthy skin in healthy people.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "29877227",
+  "year": "2018",
+  "title": "Effects of Dietary Paprika Xanthophylls on Ultraviolet Light-Induced Skin Damage: A Double-Blind Placebo-Controlled Study.",
+  "journal": "Journal of oleo science",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Generation of singlet oxygen by solar ultraviolet (UV) radiation causes acute inflammatory responses in the skin. Accumulation of singlet-oxygen-quenching antioxidants in the skin can suppress this photo-oxidative stress. This study evaluated the effect of dietary xanthophylls from red paprika fruit extract on UV-induced skin damage. A randomised double-blind placebo-controlled parallel group comparison study involving 46 healthy volunteers was performed. The minimal erythema dose (MED) of each individual was determined prior to the study. A capsule containing paprika xanthophylls (9 mg) or a placebo was administered daily for 5 weeks. The MED, minimal tanning dose (MTD), skin physiology parameters (skin color, hydration, and barrier function), and facial skin physiology parameters were evaluated at weeks 0, 2, and 4. The MED of the verum group at 2 and 4 weeks after administration was significantly higher than that of the placebo group. At 4 weeks, the suppression of UV-induced skin darkening by the verum diet was significantly greater than that of the placebo. There were no significant differences in facial skin parameters between the verum and placebo groups. Our results indicate the efficacy of dietary paprika xanthophylls in suppression of UV-induced skin damage.",
+  "nutrient_classes": [
+   "carotenoid",
+   "botanical_extract"
+  ],
+  "n_reported": 46,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "29614719",
+  "year": "2018",
+  "title": "A Specific Melon Concentrate Exhibits Photoprotective Effects from Antioxidant Activity in Healthy Adults.",
+  "journal": "Nutrients",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Skin is the largest body organ and the first barrier to exogenous threats. This organ is constantly exposed to external factors such as ultraviolet radiation, which induces many adverse effects including sunburn, depigmentation, photo aging, photo immune suppression, and even skin cancer. Antioxidants seem to be good candidates in order to reduce ultraviolet-mediated damages and to prevent the health consequences of ultraviolet exposure. The present investigation aims to further characterize the potential skin photoprotective effects of a food supplementation and a topical administration of a melon concentrate alone or in combination. A clinical study assessing the Minimal Erythema Dose (MED) was first set up to evaluate photoprotection. Afterward, an independent in vitro study was performed on human skin explants from a donor to evaluate the effect of the melon concentrate at different levels including on the sunburn cells formation and on the endogenous antioxidant enzymes and its influence on melanin. Clinical study results demonstrate that melon concentrate application and/or supplementation increased MED. It also increased the endogenous antioxidant enzymes and reduced sunburn cells and melanin level on irradiated skin explants. Therefore, it is suggested that melon concentrate administration (oral and/or topical) could be a useful strategy for photoprotection due to its antioxidant properties.",
+  "nutrient_classes": [
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "27548886",
+  "year": "2017",
+  "title": "The effect of dietary intake of coenzyme Q10 on skin parameters and condition: Results of a randomised, placebo-controlled, double-blind study.",
+  "journal": "BioFactors (Oxford, England)",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Coenzyme Q10 (CoQ10) is a natural constituent of foods and is also often used in both functional foods and supplements. In addition, it is a common ingredient of cosmetics where it is believed to reduce the signs of skin ageing. However, the existing data about the effect of dietary intake of CoQ10 on skin parameters and condition are scarce. To gain an insight into this issue, we conducted a double-blind, placebo-controlled experiment with 33 healthy subjects. Our objective was to investigate the effects of 12\u00a0weeks of daily supplementation with 50 and 150\u00a0mg of CoQ10 on skin parameters and condition. Study was conducted with a water-soluble form of CoQ10 with superior bioavailability (Q10Vital\u00ae ). While the results of some previous in vitro studies showed possible protection in UVB response, we did not observe significant changes in the minimal erythema dose (MED). On the other hand, the intake of CoQ10 limited seasonal deterioration of viscoelasticity and reduced some visible signs of ageing. We determined significantly reduced wrinkles and microrelief lines, and improved skin smoothness. Supplementation with CoQ10 did not significantly affect skin hydration and dermis thickness. \u00a9 2016 BioFactors, 43(1):132-140, 2017.",
+  "nutrient_classes": [
+   "other_micronutrient"
+  ],
+  "n_reported": 33,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "26408963",
+  "year": "2016",
+  "title": "Oral Polypodium leucomotos increases the anti-inflammatory and melanogenic responses of the skin to different modalities of sun exposures: a pilot study.",
+  "journal": "Photodermatology, photoimmunology & photomedicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Retracted Publication"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: The effects on the inflammatory and tanning responses of sunlight/UVR of several oral antioxidants are still unknown. OBJECTIVE: Assess intensity, time course of the inflammatory, and tanning responses to increasing dosages of solar-simulated radiation (SSR) at baseline and after oral supplementation of an extract of Polypodium leucotomos (PLE). METHODS: Ten healthy subjects underwent phototesting with SSR with a visual and spectrophotometrical assessment of the responses with or without daily oral supplementation of two tablets containing 240 mg of PLE for a total of 15 days. RESULTS: Polypodium leucotomos supplementation induced a significant increase of the minimal erythema dose (MED), a faster recovery of the inflammation following the delivery of super-erythemal doses, and no significant changes of the minimal melanogenic dose (MMD). Spectrophotometric assessment of the \u0394a* in test areas exposed to equally doses of SSR did not show differences. CONCLUSIONS: Polypodium leucotomos supplementation increased the MED and induced a faster recovery of the inflammation and a stronger tanning response with no changes in the melanogenic threshold.",
+  "nutrient_classes": [
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "26178731",
+  "year": "2015",
+  "title": "A randomized controlled trial of green tea catechins in protection against ultraviolet radiation-induced cutaneous inflammation.",
+  "journal": "The American journal of clinical nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Safe systemic protection from the health hazards of ultraviolet radiation (UVR) in sunlight is desirable. Green tea is consumed globally and is reported to have anti-inflammatory properties, which may be mediated through the impact on cyclooxygenase and lipoxygenase pathways. Recent data suggest that green tea catechins (GTCs) reduce acute UVR effects, but human trials examining their photoprotective potential are scarce. OBJECTIVE: We performed a double-blind, randomized, placebo-controlled trial to examine whether GTCs protect against clinical, histologic, and biochemical indicators of UVR-induced inflammation. DESIGN: Healthy adults (aged 18-65 y, phototypes I-II) were randomly allocated to 1350 mg encapsulated green tea extract (540 mg GTC) with 50 mg vitamin C or placebo twice daily for 3 mo. Impact on skin erythema, dermal leukocytic infiltration, and concentrations of proinflammatory eicosanoids was assessed after solar-simulated UVR challenge, and subject compliance was determined through assay of urinary GTC metabolite epigallocatechin glucuronide. RESULTS: Volunteers were assigned to the active (n = 25) or the placebo (n = 25) group. After supplementation, median (IQR) sunburn threshold (minimal erythema dose) was 28 (20-28) and 20 (20-28) mJ/cm(2) in the active and placebo groups, respectively (nonsignificant), with no difference in AUC analysis for measured erythema index after a geometric series of 10 UVR doses. Skin immunohistochemistry showed increased neutrophil and CD3(+) T-lymphocyte numbers post-UVR in both groups (P < 0.01) with no statistically significant differences between groups after supplementation. Cyclooxygenase and lipoxygenase metabolites prostaglandin E2 (vasodilator) and 12-hydroxyeicosatetraenoicacid (chemoattractant), respectively, increased after UVR (P < 0.05), with no differences between supplementation groups. CONCLUSION: Oral GTC (1080 mg/d) with vitamin C over 3 mo did not significantly reduce skin erythema, leukocyte infiltration, or eicosanoid response to UVR inflammatory challenge. This trial was registered at clinicaltrials.gov as NCT01032031.",
+  "nutrient_classes": [
+   "vitamin_CE",
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": 25,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "24970388",
+  "year": "2014",
+  "title": "Chocolate flavanols and skin photoprotection: a parallel, double-blind, randomized clinical trial.",
+  "journal": "Nutrition journal",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Solar ultraviolet (UV) radiation has deleterious effects on the skin, including sunburn, photoaging and cancer. Chocolate flavanols are naturally-occurring antioxidant and anti-inflammatory molecules that could play a role in preventing cutaneous UV damage. We investigated the influence of 12-week high-flavanol chocolate (HFC) consumption on skin sensitivity to UV radiation, measured by minimal erythema dose (MED). We also evaluated skin elasticity and hydration. METHODS: In this 2-group, parallel, double-blind, randomized controlled trial, 74 women aged 20-65 years and Fitzpatrick skin phototypes I or II were recruited from the general community in Quebec City, for randomization to either HFC (n\u2009=\u200933) or low-flavanol chocolate (LFC) (n\u2009=\u200941). A blocked randomisation (4), considering date of entry, skin type and age as factors, generated a sequentially-numbered allocation list. Study participants and research assistants were blinded. Totally, 30\u00a0g of chocolate were consumed daily for 12\u00a0weeks, followed by a 3-week washout period. MED was assessed at baseline and at 6, 9, 12 and 15\u00a0weeks. Main outcome was changes in MED at week 12. RESULTS: 33 participants in the HFC group and 41 in the LFC group were analyzed with 15\u00a0weeks of follow-up. Both groups showed similarly-increased MED at 12\u00a0weeks (HFC: 0.0252\u2009\u00b1\u20090.1099\u00a0J/cm2 [mean\u2009\u00b1\u2009standard deviation (SD)]; LFC: 0.0151\u2009\u00b1\u20090.1118; mean difference (MD): 0.0100\u00a0J/cm2; 95% confidence interval (CI): -0.0417 to 0.0618). However, after 3-week washout, the HFC group presented decreased MED (-0.0248\u2009\u00b1\u20090.1145) whereas no effect was seen in the LFC group (0.0168\u2009\u00b1\u20090.1698) (MD: -0.0417; 95% CI: -0.1106 to 0.0272). Net temple elasticity increased slightly but significantly by 0.09\u2009\u00b1\u20090.12\u00a0mm in the HFC group at 12\u00a0weeks compared to 0.02\u2009\u00b1\u20090.12\u00a0mm in the LFC group (MD: 0.06; 95% CI: 0.01 to 0.12 ). No significant adverse events were reported. CONCLUSION: Our study failed to demonstrate a statistically-significant protective effect of HFC vs. LFC consumption on skin sensitivity to UV radiation as measured by MED. TRIAL REGISTRATION: ClinicalTrials.gov identifier: NCT01444625.",
+  "nutrient_classes": [
+   "polyphenol"
+  ],
+  "n_reported": 74,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "24815058",
+  "year": "2014",
+  "title": "Protective effects of citrus and rosemary extracts on UV-induced damage in skin cell model and human volunteers.",
+  "journal": "Journal of photochemistry and photobiology. B, Biology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Ultraviolet radiation absorbed by the epidermis is the major cause of various cutaneous disorders, including photoaging and skin cancers. Although topical sunscreens may offer proper skin protection, dietary plant compounds may significantly contribute to lifelong protection of skin health, especially when unconsciously sun UV exposed. A combination of rosemary and citrus bioflavonoids extracts was used to inhibit UV harmful effects on human HaCaT keratinocytes and in human volunteers after oral intake. Survival of HaCaT cells after UVB radiation was higher in treatments using the combination of extracts than in those performed with individual extracts, indicating potential synergic effects. The combination of extracts also decreased UVB-induced intracellular radical oxygen species (ROS) and prevented DNA damage in HaCaT cells by comet assay and decreased chromosomal aberrations in X-irradiated human lymphocytes. The oral daily consumption of 250 mg of the combination by human volunteers revealed a significant minimal erythema dose (MED) increase after eight weeks (34%, p<0.05). Stronger protection was achieved after 12 weeks (56%, p<0.01). The combination of citrus flavonoids and rosemary polyphenols and diterpenes may be considered as an ingredient for oral photoprotection. Their mechanism of action may deserve further attention.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "23147451",
+  "year": "2013",
+  "title": "Alcohol consumption decreases the protection efficiency of the antioxidant network and increases the risk of sunburn in human skin.",
+  "journal": "Skin pharmacology and physiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Controlled Clinical Trial",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "In recent years, epidemiological data has demonstrated that alcohol consumption is a risk factor for sunburn, melanoma and nonmelanoma skin cancer. We hypothesized that if the concentration of the antioxidants in the skin has already decreased due to alcohol consumption, then an adequate neutralization of the free radicals induced by ultraviolet light cannot be performed. Based on this hypothesis, we determined the carotenoid concentration in the skin and the minimal erythema dose (MED) of 6 male human volunteers before and after consumption of alcohol or alcohol and orange juice combined. The results showed a significant decrease in the carotenoid concentration in the skin and the MED after alcohol consumption, but no significant decrease after a combined intake of alcohol and orange juice.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "20854436",
+  "year": "2011",
+  "title": "Tomato paste rich in lycopene protects against cutaneous photodamage in humans in vivo: a randomized controlled trial.",
+  "journal": "The British journal of dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Previous epidemiological, animal and human data report that lycopene has a protective effect against ultraviolet radiation (UVR)-induced erythema. OBJECTIVES: We examined whether tomato paste--rich in lycopene, a powerful antioxidant--can protect human skin against UVR-induced effects partially mediated by oxidative stress, i.e. erythema, matrix changes and mitochondrial DNA (mtDNA) damage. METHODS: In a randomized controlled study, 20 healthy women (median age 33 years, range 21-47; phototype I/II) ingested 55 g tomato paste (16 mg lycopene) in olive oil, or olive oil alone, daily for 12 weeks. Pre- and postsupplementation, UVR erythemal sensitivity was assessed visually as the minimal erythema dose (MED) and quantified with a reflectance instrument. Biopsies were taken from unexposed and UVR-exposed (3 \u00d7 MED 24 h earlier) buttock skin pre- and postsupplementation, and analysed immunohistochemically for procollagen (pC) I, fibrillin-1 and matrix metalloproteinase (MMP)-1, and by quantitative polymerase chain reaction for mtDNA 3895-bp deletion. RESULTS: Mean \u00b1 SD erythemal D(30) was significantly higher following tomato paste vs. control (baseline, 26\u00b75 \u00b1 7\u00b75 mJ cm(-2); control, 23 \u00b1 6\u00b76 mJ cm(-2); tomato paste, 36\u00b76 \u00b1 14\u00b77 mJ cm(-2); P = 0\u00b703), while the MED was not significantly different between groups (baseline, 35\u00b71 \u00b1 9\u00b79 mJ cm(-2); control, 32\u00b76 \u00b1 9\u00b76 mJ cm(-2); tomato paste, 42\u00b72 \u00b1 11\u00b73 mJ cm(-2)). Presupplementation, UVR induced an increase in MMP-1 (P = 0\u00b701) and a reduction in fibrillin-1 (P = 0\u00b703). Postsupplementation, UVR-induced MMP-1 was reduced in the tomato paste vs. control group (P = 0\u00b704), while the UVR-induced reduction in fibrillin-1 was similarly abrogated in both groups, and an increase in pCI deposition was seen following tomato paste (P = 0\u00b705). mtDNA 3895-bp deletion following 3 \u00d7 MED UVR was significantly reduced postsupplementation with tomato paste (P = 0\u00b701). CONCLUSIONS: Tomato paste containing lycopene provides protection against acute and potentially longer-term aspects of photodamage.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": 20,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "20516658",
+  "year": "2010",
+  "title": "Differential effects of low-dose and high-dose beta-carotene supplementation on the signs of photoaging and type I procollagen gene expression in human skin in vivo.",
+  "journal": "Dermatology (Basel, Switzerland)",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Although the photoprotective effects of beta-carotene are thought to originate from its antioxidant properties, some studies documented pro-oxidant effects of beta-carotene. OBJECTIVE: Our purpose was to determine the effects of 2 different doses of dietary beta-carotene on wrinkles and elasticity, procollagen gene expression and ultraviolet (UV)-induced DNA damage in human skin. METHODS: Thirty healthy female subjects over the age of 50 years were randomized and received 2 different doses (30 and 90 mg/day) of beta-carotene for 90 days. The baseline status was used as control. At baseline and completion of the study, facial wrinkles and elasticity were measured objectively. Buttock skin was taken to determine the type I procollagen, matrix metalloproteinase-1 and fibrillin-1 mRNA levels, and UV-induced thymine dimer and 8-hydroxy-2'-deoxyguanosine formation. RESULTS: beta-Carotene improved facial wrinkles and elasticity significantly only in the low-dose group. The minimal erythema dose decreased significantly only in the high-dose group. Type I procollagen mRNA levels were significantly increased to 4.4 +/- 1.6 times the baseline level only in the low-dose group, and procollagen immunostaining increased accordingly. UV-induced thymine dimer staining was reduced in the low-dose group but tended to increase in the high-dose group. 8-hydroxy-2'-deoxyguanosine staining was significantly reduced in the low-dose group. CONCLUSIONS: 30 mg/day of beta-carotene supplementation is demonstrated to prevent and repair photoaging.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "19735513",
+  "year": "2009",
+  "title": "Eating chocolate can significantly protect the skin from UV light.",
+  "journal": "Journal of cosmetic dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Cocoa beans fresh from the tree are exceptionally rich in flavanols. Unfortunately, during conventional chocolate making, this high antioxidant capacity is greatly reduced due to manufacturing processes. AIM: To evaluate the photoprotective potential of chocolate consumption, comparing a conventional dark chocolate to a specially produced chocolate with preserved high flavanol (HF) levels. METHODS: A double-blind in vivo study in 30 healthy subjects was conducted. Fifteen subjects each were randomly assigned to either a HF or low flavanol (LF) chocolate group and consumed a 20 g portion of their allocated chocolate daily. The minimal erythema dose (MED) was assessed at baseline and after 12 weeks under standardized conditions. RESULTS: In the HF chocolate group the mean MED more than doubled after 12 weeks of chocolate consumption, while in the LF chocolate group, the MED remained without significant change. CONCLUSIONS: Our study demonstrated that regular consumption of a chocolate rich in flavanols confers significant photoprotection and can thus be effective at protecting human skin from harmful UV effects. Conventional chocolate has no such effect.",
+  "nutrient_classes": [
+   "polyphenol"
+  ],
+  "n_reported": 30,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "18673407",
+  "year": "2009",
+  "title": "Sun protection by red wine?",
+  "journal": "Journal der Deutschen Dermatologischen Gesellschaft = Journal of the German Society of Dermatology : JDDG",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Controlled Clinical Trial",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: There is increasing evidence that polyphenols, antioxidants from plants such as green tea or grapes, may impair the UV-induced erythema reaction as well as carcinogenesis and metastasis of melanoma and epithelial skin cancer. The UVB-protective potential of wine polyphenols has not been studied so far in humans. PATIENTS AND METHODS: We tested the influence of local and systemic application of three red wines on the minimal erythema dose (MED) after UVB exposure in 15 healthy male physicians. Baseline MED were determined in all subjects. Irradiation was carried out prior to and immediately following 20 minutes of occlusive application of red wine as well as 12 % alcohol to the back. The systemic effect was tested by ultraviolet irradiation immediately prior to oral intake, RESULTS: There were no topical effects. Wine A also provided no protection systemically. Drinking wine B has led to an almost significant rise of MED, while wine C, which had the highest polyphenol content, produced a statistically significant higher MED (p = 0.031). CONCLUSIONS: \"Wine baths\" will not have sun protective properties. A significant rise of the MED following oral intake of the wine with the highest polyphenol content might be due to these substances. Further research is needed to clarify the role of polyphenol content, dose and duration of wine consumption.",
+  "nutrient_classes": [
+   "polyphenol"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "15531675",
+  "year": "2004",
+  "title": "Effects of oral vitamin E and beta-carotene supplementation on ultraviolet radiation-induced oxidative stress in human skin.",
+  "journal": "The American journal of clinical nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Controlled Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Ultraviolet radiation (UVR) generates reactive oxygen species in skin that can play a role in skin damage, but reports about the photoprotective properties of oral antioxidant supplements are conflicting. OBJECTIVE: We examined the ability of 2 lipid-soluble antioxidants, vitamin E and beta-carotene, to reduce markers of oxidative stress and erythema in human skin exposed to UVR. DESIGN: Sixteen healthy subjects took either alpha-tocopherol (n = 8; 400 IU/d) or beta-carotene (n = 8; 15 mg/d) for 8 wk. Biopsy samples before and after supplementation were taken from unexposed skin and skin 6 h after 120 mJ/cm(2) UVR. The effects of supplements on markers of oxidative stress in skin and the minimal erythema dose to UVR were assessed. RESULTS: Supplementary vitamin E was bioavailable, the plasma concentration increased from 14.0 +/- 0.66 (x +/- SEM) to 18.2 +/- 0.64 mug/mL (P < 0.01), and the skin concentration increased from 0.55 +/- 0.09 to 1.6 +/- 0.19 ng/mg protein (P < 0.01). Supplementary beta-carotene increased plasma concentrations from 1 +/- 0.3 to 2.25 +/- 0.3 mug/mL (P < 0.05), but skin concentrations were undetectable. Before vitamin E supplementation, UVR increased the skin malondialdehyde concentration from 0.42 +/- 0.07 to 1.24 +/- 0.16 nmol/mg protein (P < 0.01), whereas oxidized or total glutathione increased from 9.98 +/- 0.4% to 12.0 +/- 1.0% (P < 0.05). Vitamin E supplementation significantly decreased the skin malondialdehyde concentration, but neither vitamin E nor beta-carotene significantly influenced other measures of oxidation in basal or UVR-exposed skin. CONCLUSIONS: Vitamin E or beta-carotene supplementation had no effect on skin sensitivity to UVR. Although vitamin E supplements significantly reduced the skin malondialdehyde concentration, neither supplement affected other measures of UVR-induced oxidative stress in human skin, which suggested no photoprotection of supplementation.",
+  "nutrient_classes": [
+   "carotenoid",
+   "vitamin_CE",
+   "other_micronutrient"
+  ],
+  "n_reported": 8,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "14506481",
+  "year": "2003",
+  "title": "Determinants of skin sensitivity to solar irradiation.",
+  "journal": "European journal of clinical nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Acute effects of UV irradiation include UV-induced erythema. Sunlight plays an important role in the development of skin cancer. Several predictive factors of UV-induced erythema could also be predictive for skin cancer. OBJECTIVE: Our objective was to quantitatively assess phenotypical and nutritional determinants of sensitivity to UV irradiation, as assessed by the minimal erythema dose (MED). DESIGN: We conducted a cross-sectional study among 335 volunteers. Sensitivity to UV irradiation was established through assessment of the MED. Phenotypical determinants, including skin melanin content, hair color and iris color were determined by skin reflectance spectrometry, a subjective questionnaire and an objective classification system, respectively. Furthermore, dietary exposure was measured by carotenoids, vitamin C, retinol and alpha-tocopherol in serum. RESULTS: Male subjects were found to be more sensitive to UV irradiation; that is, the MED was significantly lower compared to female subjects. Skin melanin content, which was positively associated with iris color in both sexes and with hair color in men, was the main phenotypical determinant of sensitivity to UV irradiation. No associations were found between serum carotenoids and MED in the total study group. Vitamin C was inversely associated with MED. However, associations between carotenoids concentrations and MED showed a positive trend in subjects with melanin values above and a negative trend in subjects below the median after adjustment for gender and total cholesterol. CONCLUSIONS: Skin melanin content and gender are important determinants of sensitivity to UV irradiation. No relation was found between serum carotenoids and MED in the total study group. The inverse association between vitamin C and MED was against our hypothesis. For the modifying effect of melanin on the association between carotenoids and MED, we do not have a clear biological explanation.",
+  "nutrient_classes": [
+   "carotenoid",
+   "vitamin_CE"
+  ],
+  "n_reported": 335,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "12013192",
+  "year": "2002",
+  "title": "UVB photoprotection with antioxidants: effects of oral therapy with d-alpha-tocopherol and ascorbic acid on the minimal erythema dose.",
+  "journal": "Acta dermato-venereologica",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Ultraviolet radiation absorption is responsible for the production of free radicals in damaged cells. This side effect may be neutralized using antioxidant substances. It has been reported that ascorbic acid and d-alpha-tocopherol scavenge reactive oxygen species. In a single-blind controlled clinical trial we studied 45 healthy volunteers divided into three groups. Group 1 received d-alpha-tocopherol 1,200 I.U. daily; Group 2 ascorbic acid 2 g daily and Group 3 ascorbic acid 2 g plus d-alpha-tocopherol 1,200 I.U. daily. Treatment was sustained for one week. Before and after treatment, the minimal erythema dose was determined in all participants. The results show that the median minimal erythema dose increased from 60 to 65 mJ/cm2 in Group 1 and from 50 to 70 mJ/cm2 in Group 3. No modifications were observed in Group 2. We conclude that d-alpha-tocopherol prescribed in combination with ascorbic acid produces the best photoprotective effect.",
+  "nutrient_classes": [
+   "vitamin_CE"
+  ],
+  "n_reported": 45,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "10654620",
+  "year": "2000",
+  "title": "Carotenoid supplementation reduces erythema in human skin after simulated solar radiation exposure.",
+  "journal": "Proceedings of the Society for Experimental Biology and Medicine. Society for Experimental Biology and Medicine (New York, N.Y.)",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Excessive exposure to solar radiation, especially ultraviolet A (UVA: 320-400 nm) and ultraviolet B (UVB: 290-320 nm) radiation, may induce UV-carcinogenesis and erythema in the skin. Although the protective effects of carotenoids against skin lesions are still unclear, beta-carotene has been proposed as an oral sun protectant. The purpose of this study was to determine the magnitude of the protective effects of oral alpha- and beta-carotene supplementation for 24 weeks on UVA- and UVB-induced erythema in humans. While being exposed to UVA and UVB radiation, 22 subjects (11 men and 11 women) were supplemented with natural carotenoids for 24 weeks. Each day for the first 8 weeks, subjects were given 30 mg of natural carotenoids containing 29.4 mg of beta-carotene, 0.36 mg of alpha-carotene, and traces of other carotenoids in vegetable oil. The natural carotenoid dose was progressively raised by 30-mg increments, at every 8 weeks, from 30 mg to 90 mg. Small areas (1 cm2) of the skin were exposed to increasing doses of UV light (16-42 mJ/cm2) to determine the minimal erythema dose (MED). MED was defined as a uniform pink color with well-defined borders. MED readings were obtained by visual inspection 24 hr postirradiation. Blood samples taken during supplementation were used to determine alpha- and beta-carotene serum levels and for a lipid peroxidation analysis. During natural carotenoid supplementation, the MED of solar simulator radiation increased significantly (P<0.05). After 24 weeks of supplementation, serum beta-carotene levels were increased from 0.22 microg/ml (95% CI; 0.16-0.27) to 1.72 microg/ml (95% CI;1.61-1.83). Similarly, alpha-carotene serum levels increased from 0.07 microg/ml (95% CI;0.048-0.092) to 0.36 microg/ml (95% CI; 0.32-0.40). Serum lipid peroxidation was significantly (P<0.05) inhibited in a dose-dependent manner during natural carotenoid supplementation. The present data suggest that supplementation with natural carotenoids may partially protect human skin from UVA- and UVB-induced erythema, although the magnitude of the protective effect is modest.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": 22,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "10625956",
+  "year": "1999",
+  "title": "The inhibitory effect of DL-alpha-tocopheryl ferulate in lecithin on melanogenesis.",
+  "journal": "Anticancer research",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Oral vitamin E (alpha-tocopherol) supplementation has been reported to improve facial hyperpigmentation. The compound of alpha-tocopherol and ferulic acid, also an antioxidant connected with an ester bond, alpha-tocopheryl ferulate (alpha-TF) can absorb ultraviolet (UV) radiation and thus maintain tocopherol in a stable state. Our aim was to determine whether alpha-TF can be applied to improve and prevent facial hyperpigmentation induced by UV as a whitening agent as well as an antioxidant. In this study, the effects of alpha-TF on melanogenesis were examined using cultured human melanoma cells and normal human melanocytes in vitro. alpha-TF solubilized in 0.5% lecithin inhibited melanization significantly at the concentration of 30 micrograms/ml compared with arbutin (100 micrograms/ml), kojic acid (100 micrograms/ml), ascorbic acid (600 micrograms/ml), and tranexamic acid (600 micrograms/ml). alpha-TF had no effect on the protein amounts of tyrosinase, TRP (tyrosinase related protein)-1, and TRP-2 of human melanoma cells exposed to UV radiation, but inhibited tyrosine hydroxylase activity. alpha-TF neither directly inhibited tyrosinase activity of the large granule fraction extracted from melanoma cells, nor modulated glycosylation of tyrosinase. These results suggest that alpha-TF may be a candidate for whitening agent which suppresses melanogenesis, possibly by inhibiting tyrosine hydroxylase activity in an indirect manner. Further, alpha-TF decreased the amount of 8-hydroxydeoxyguanosine produced indirectly through active oxygen species (AOS) in guinea pig skin exposed to 2 times the minimal erythema dose of UVB radiation, but did not suppress the direct formation of cyclobutane pyrimidine dimers and (6-4) photoproducts. Thus alpha-TF may reduce AOS-induced DNA damage and thereby contribute at least in part to suppressing or retarding skin cancer development.",
+  "nutrient_classes": [
+   "vitamin_CE",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "9870553",
+  "year": "1998",
+  "title": "Modulation of UV-light-induced skin inflammation by D-alpha-tocopherol and L-ascorbic acid: a clinical study using solar simulated radiation.",
+  "journal": "Free radical biology & medicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "OBJECTIVE: In this clinical trial we studied whether oral supplementation with D-alpha-tocopherol (alpha-Toc), L-ascorbic acid (Asc), or alpha-Toc combined with Asc influenced the solar simulated radiation (SSR) induced skin inflammation in healthy volunteers. METHODS: We investigated the following groups in a prospective, randomized and placebo controlled study: Group (1) alpha-Toc 2 g/day, group (2) Asc 3 g/day, group (3) alpha-Toc 2 g/day combined with Asc 3 g/day, and group (4) placebo. Before and 50 days after supplementation we analyzed alpha-Toc and Asc concentrations in keratinocytes. The dose response curve of UV erythema was determined by reflectance spectrophotometry and the minimal erythema dose (MED) by visual grading before and after supplementation. RESULTS: 50 days after supplementation alpha-Toc keratinocyte levels were increased in groups (1) and (3), Asc concentrations were elevated in groups (2) and (3), and the a/gamma-Toc ratio increased in groups (1) and (3). The dose response curve of UVR induced erythema showed a significant flattening and the MED increased from 103 +/- 29 mJ/cm2 (before supplementation) to 183 +/- 35 mJ/cm2 (after supplementation) in group (3), while there were no significant changes in groups (1) and (2) after vitamin supplementation. CONCLUSION: Alpha-Toc and Asc act synergistically in suppression of the sunburn reaction.",
+  "nutrient_classes": [
+   "vitamin_CE"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "9448204",
+  "year": "1998",
+  "title": "Protective effect against sunburn of combined systemic ascorbic acid (vitamin C) and d-alpha-tocopherol (vitamin E).",
+  "journal": "Journal of the American Academy of Dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: UV radiation causes acute adverse effects like sunburn, photosensitivity reactions, or immunologic suppression, as well as long-term sequelae like photoaging or malignant skin tumors. UV radiation induces tissues to produce reactive oxygen species, eicosanoids and cytokines. Inhibition of these mediators might reduce skin damage. Antioxidants such as ascorbic acid and d-alpha-tocopherol have been found to be photoprotective in some in vitro studies and animal experiments. OBJECTIVE: Our purpose was to assess the protective effect of systemic vitamins C and E against sunburn in human beings. METHODS: In a double-blind placebo-controlled study, each of 10 subjects took daily either 2 gm of ascorbic acid (vitamin C) combined with 1000 IU of d-alpha-tocopherol (vitamin E) or placebo. The sunburn reaction before and after 8 days of treatment was assessed by determination of the threshold UV dose for eliciting sunburn (minimal erythema dose [MED]) and by measuring the cutaneous blood flow of skin irradiated with incremental UV doses against that of nonirradiated skin. RESULTS: The median MED of those taking vitamins increased from 80 to 96.5 mJ/cm2 (p < 0.01), whereas it declined from 80 to 68.5 mJ/cm2 in the placebo group. Cutaneous blood flow changed significantly (p < 0.05) for most irradiation doses with decreases in those given vitamins and increases in the placebo group. CONCLUSION: Combined vitamins C and E reduce the sunburn reaction, which might indicate a consequent reduced risk for later sequelae of UV-induced skin damage. The increase of sunburn reactivity in the placebo group could be related to \"priming\" by the previous UV exposure.",
+  "nutrient_classes": [
+   "vitamin_CE"
+  ],
+  "n_reported": 10,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "9361129",
+  "year": "1997",
+  "title": "Topical or oral administration with an extract of Polypodium leucotomos prevents acute sunburn and psoralen-induced phototoxic reactions as well as depletion of Langerhans cells in human skin.",
+  "journal": "Photodermatology, photoimmunology & photomedicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Sunburn, immune suppression, photoaging, and skin cancers result from uncontrolled overexposure of human skin to solar ultraviolet radiation (UVR). Preventive measures, including photoprotection, are helpful and can be achieved by topical sunscreening agents. Polypodium leucotomos (PL) has been used for the treatment of inflammatory diseases and has shown some in vitro and in vivo inmunomodulating properties. Its beneficial photoprotective effects in the treatment of vitiligo and its antioxidant properties encouraged us to evaluate in vivo the potentially useful photoprotective property of natural extract of PL after topical application or oral ingestion. Twenty-one healthy volunteers [either untreated or treated with oral psoralens (8-MOP or 5-MOP)] were enrolled in this study and exposed to solar radiation for evaluation of the following clinical parameters: immediate pigment darkening (IPD), minimal erythema dose (MED), minimal melanogenic dose (MMD), and minimal phototoxic dose (MPD) before and after topical or oral administration of PL. Immunohistochemical assessment of CD1a-expressing epidermal cells were also performed. PL was found to be photoprotective after topical application as well as oral administration. PL increased UV dose required for IPD (P < 0.01), MED (P < 0.001) and MPD (P < 0.001). After oral administration of PL, MED increased 2.8 +/- 0.59 times and MPD increased 2.75 +/- 0.5 and 6.8 +/- 1.3 times depending upon the type of psoralen used. Immunohistochemical study revealed photoprotection of Langherhans cells by oral as well as topical PL. The observed photoprotective activities of oral or topical PL reveal a new avenue in examining the potentially useful field of systemic photoprotection and suggests that PL can be used as adjunct treatment and can make photochemotherapy and phototherapy possibly safe and effective when the control of cutaneous phototoxicity to PUVA or UVB is a limiting factor in such phototherapies.",
+  "nutrient_classes": [
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "7616301",
+  "year": "1995",
+  "title": "Skin lycopene is destroyed preferentially over beta-carotene during ultraviolet irradiation in humans.",
+  "journal": "The Journal of nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "This placebo-controlled study examined in healthy women the effects of ingestion of a single large dose of beta-carotene (120 mg) on the concentrations of beta-carotene and lycopene in plasma and skin, and the effects of UV light exposure on the concentrations of beta-carotene and lycopene in the skin. Ingestion of beta-carotene increased plasma beta-carotene concentration by 127%, from 0.26 +/- 0.06 (mean +/- SEM) to 0.59 +/- 0.07 mumol/L after 1 d, and the level remained elevated at 0.54 +/- 0.11 mumol/L after 5 d. beta-Carotene in skin, analyzed after 6 d, increased by 23%, from 1.41 +/- 0.74 to 1.74 +/- 0.72 nmol/g. beta-Carotene ingestion had no effect on the lycopene concentrations of plasma (0.37 +/- 0.11 mumol/L) or skin (1.60 +/- 0.62 nmol/g). A single exposure of a small area of one volar forearm to a dose of solar-simulated light (three times the individually determined minimal erythema dose) resulted in 31 to 46% reductions in skin lycopene concentration compared with an adjacent non-exposed area. The same UV dose did not result in significant changes in skin beta-carotene concentration. We conclude that a single 120-mg dose of beta-carotene increases plasma and skin beta-carotene concentrations and has no effect on plasma and skin lycopene concentrations. The amounts of lycopene in plasma and skin are comparable to or even greater than those of beta-carotene. When skin is subjected to UV light stress, more skin lycopene is destroyed compared with beta-carotene, suggesting a role of lycopene in mitigating oxidative damage in tissues.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "7640875",
+  "year": "1995",
+  "title": "Effect of beta-carotene supplementation on the human sunburn reaction.",
+  "journal": "Experimental dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Beta-carotene, a quencher of excited species such as singlet oxygen and free radicals, has been reported to protect against cutaneous photodamage, including sunburn acutely and photocarcinogenesis chronically. The present double blind placebo-controlled study examines the effect of beta-carotene supplementation on the human sunburn response and specifically on the induction of sunburn cells at the time of peak reaction intensity (24 h) after a single solar simulated light exposure 3 times the individually determined minimal erythema dose (MED). Administered orally either as a single 120 mg dose to dietarily restricted subjects or for 23 d as a daily 90 mg supplement to subjects on standard diets, beta-carotene increased plasma and skin levels of beta-carotene compared to both pretreatment levels and placebo-treated controls, but provided no clinically or histologically detectable protection against a 3 MED sunburn reaction. Thus, these data suggest that oral beta-carotene supplementation is unlikely to modify the severity of cutaneous photodamage in normal individuals to a clinically meaningful degree.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "7944506",
+  "year": "1994",
+  "title": "Evaluation of the photoprotective effect of oral vitamin E supplementation.",
+  "journal": "Archives of dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't",
+   "Research Support, U.S. Gov't, Non-P.H.S."
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND AND DESIGN: Solar-induced cutaneous damage is mediated partly via oxidative pathways. Some evidence exists for a photoprotective role of antioxidants. In a double-blind, placebo-controlled study, we examined the effect of a long-term, orally administered antioxidant against UV-induced epidermal damage. Healthy human subjects supplemented their usual diet daily with either 400 IU of oral vitamin E (alpha-tocopherol acetate) or placebo over a 6-month period. Minimal erythema dose and histologic response to threefold minimal erythema dose exposure were determined at baseline, 1 month, and 6 months. RESULTS: The minimal erythema dose did not vary substantially at the three time points within each treatment group or in the vitamin E-supplemented group vs the placebo group. The number of sunburn cells produced by a threefold minimal erythema dose exposure was also not significantly different between the two groups. Of note, however, vitamin E levels in plasma increased only modestly and in skin biopsy specimens were unchanged following 1 month and 6 months of supplementation. CONCLUSIONS: No clinical or histologic difference in the response to UVB could be detected between the placebo and vitamin E-supplemented groups. In this small study, daily ingestion of 400 IU of oral alpha-tocopherol daily does not provide meaningful photoprotection.",
+  "nutrient_classes": [
+   "vitamin_CE"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "570177",
+  "year": "1979",
+  "title": "Oral carotenoids for photohypersensitivity in patients with erythrohepatic protoporphyria, polymorphous light eruptions and lupus erythematodes discoides.",
+  "journal": "International journal of dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "beta-Carotene and canthaxanthin in a dose of 75--250 mg a day by mouth reduced the symptons of exposure to the sun in all 7 treated patients with erythrohepatic protoporphyria (EPP), in 15 of 18 with polymorphous light eruptions (PMLE) and in 3 of 4 with lupus erythematodes discoides. In the EPP group the protoporphyrin level tended to vary inversely with that of the serum carotenoids. The level of retinol-binding protein in plasma remained unchanged despite a substantial rise in the concentration of the serum carotenoids. Estimation of the minimal erythema dose for unfiltered light from a Xenon lamp in 7 patients with PMLE showed an increase in only 1 patient. Neither clinical examination nor repeated laboratory studies revealed any serious side effects of the treatment.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": 7,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "677917",
+  "year": "1978",
+  "title": "Hydroa vacciniforme.",
+  "journal": "Archives of dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Case Reports",
+   "Journal Article",
+   "Research Support, U.S. Gov't, P.H.S."
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Two patients with hydroa vacciniforme, a rare photodermatosis of unknown etiology, demonstrated distinctive scarring and vesiculobullous skin lesions on light-exposed body areas. Results of blood and urine porphyrin studies were normal, and no systemic abnormalities were noted. A small bullous lesion was produced in normal skin in case 1 with 15 times the minimal erythema dose of ultraviolet energy. The conditions of both patients improved while they were taking beta carotene orally.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "40218997",
+  "year": "2025",
+  "title": "Effects of Eight-Week Supplementation Containing Red Orange and Polypodium leucotomos Extracts on UVB-Induced Skin Responses: A Randomized Double-Blind Placebo-Controlled Trial.",
+  "journal": "Nutrients",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Background/Objectives: Oral photoprotection is gaining attention as a complementary approach to conventional sun protection. This randomized double-blind placebo-controlled study evaluated the effects of an 8-week dietary intervention with a syrup supplement containing Polypodium leucotomos extract (PLE), Red Orange Extract (ROE), and vitamins A, C, D, and E on minimal erythema dose (MED), UVB-induced erythema (\u0394a*), and pigmentation changes (\u0394MI). Methods: In total, 54 fair-skinned participants (phototypes I-III) were randomized into either the intervention (IP) or placebo group (n = 27 per group). MED, \u0394a*, and \u0394MI were assessed at baseline after 2 and 8 weeks of supplementation. Results: Throughout the intervention, MED gradually increased, while \u0394a* decreased in the IP group. While these changes were not statistically significant after 2 weeks, they reached significance after 8 weeks of intervention. By the end of the study, the IP group exhibited a significant 23.8% increase in MED (from 0.447 \u00b1 0.096 to 0.553 \u00b1 0.142 J/cm2; p < 0.05) and a 46.2% reduction in erythema intensity (from 2.40 \u00b1 0.94 to 1.29 \u00b1 1.04 au; p < 0.0001). In contrast, \u0394MI in the IP group (from 0.67 \u00b1 0.81 to 0.82 \u00b1 0.96 au) were comparable to those observed in the placebo group, with no significant differences between groups. Conclusions: These findings suggest that supplementation with PLE, ROE, and vitamins A, C, D, and E provides systemic photoprotection by enhancing UV tolerance and reducing erythema without affecting tanning response. This study supports oral supplementation as an adjunct to topical photoprotection, with prolonged use potentially yielding cumulative benefits.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": 27,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "31601842",
+  "year": "2019",
+  "title": "Pomegranate Juice and Extract Consumption Increases the Resistance to UVB-induced Erythema and Changes the Skin Microbiome in Healthy Women: a Randomized Controlled Trial.",
+  "journal": "Scientific reports",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "In vitro and animal studies have demonstrated that topical application and oral consumption of pomegranate reduces UVB-induced skin damage. We therefore investigated if oral pomegranate consumption will reduce photodamage from UVB irradiation and alter the composition of the skin microbiota\u00a0in a randomized controlled, parallel, three-arm, open label study. Seventy-four female participants (30-45 years) with Fitzpatrick skin type II-IV were randomly assigned (1:1:1) to 1000\u2009mg of pomegranate extract (PomX), 8\u2009oz of pomegranate juice (PomJ) or placebo for 12 weeks. Minimal erythema dose (MED) and melanin index were determined using a cutometer (mexameter probe). Skin microbiota was determined using 16S rRNA sequencing. The MED was significantly increased in the PomX and PomJ group compared to placebo. There was no significant difference on phylum, but on family and genus level bacterial composition of skin samples collected at baseline and after 12 week intervention showed significant differences between PomJ, PomX and placebo. Members of the Methylobacteriaceae family contain pigments absorbing UV irradiation and might contribute to UVB skin protection. However, we were not able to establish a direct correlation between increased MED and bacterial abundance. In summary daily oral pomegranate consumption may lead to enhanced protection from UV photodamage.",
+  "nutrient_classes": [
+   "polyphenol",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "28188479",
+  "year": "2017",
+  "title": "Short-term UVB irradiation significantly increases vitamin D serum concentration in obese patients: a clinical pilot study.",
+  "journal": "Endocrine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Controlled Clinical Trial",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "PURPOSE: Deficiency of vitamin D is very common in obese people and treatment by oral supplementation is not effective in all patients. This exploratory pilot study investigated the influence of different doses of short-term ultraviolet B irradiation on serum 25-hydroxyvitamin-D3 (25D) and 1,25-dihydroxyvitamin-D3 (1,25D) levels in obese compared to normal weight subjects and obese controls. METHODS: Participants with skin types II and III (Fitzpatrick skin classification) were assigned to six groups including four intervention groups receiving irradiation (three groups of obese and one group of normal weight subjects) and two control groups without treatment (obese and normal weight). Intervention groups received three sessions of whole body UVB irradiation of three different doses (cumulative doses over three sessions: 0.28, 0.70, 1.75 minimal erythema dose) within 1 week of intervention. Serum 25D and 1,25D were measured at baseline and after irradiation. Outcome differences between groups were analyzed using a linear model. RESULTS: Serum 25D levels increased significantly in obese (+23.6 and +26.7%, respectively, p\u2009=\u20090.01) and normal weight (+15.6%, p\u2009=\u20090.02) intervention groups who received medium and high doses of ultraviolet B irradiation compared to control groups (+3.5 and -4.0%, respectively, p\u2009=\u20091.0). The increase in obese patients was 51.4% greater compared to normal weight controls irradiated with equal ultraviolet B doses. Low-level ultraviolet irradiation did not result in a significant change in serum 25D (+7.0%, p\u2009=\u20090.61). We did not detect any significant differences of 1,25D between groups (p\u2009=\u20090.25). CONCLUSIONS: The current study indicates that short-term ultraviolet B irradiation increases 25D levels in obese patients.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "20861405",
+  "year": "2011",
+  "title": "Randomised controlled trial analysing supplementation with 250 versus 500 units of vitamin D3, sun exposure and surrounding factors in breastfed infants.",
+  "journal": "Archives of disease in childhood",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: The rate of non-compliance with vitamin D supplementation is as high as 45%. This is why randomised controlled trials are needed to analyse the response to low doses of vitamin D3. OBJECTIVE: (1) To compare supplementation with 250 versus 500 units of vitamin D3 and (2) to analyse sun exposure time/ultraviolet B (UVB) exposure during the first 6 weeks of life. DESIGN: 40 breastfed infants (skin photo-types I, II) were recruited in Berlin, Germany (52.5\u00b0N), during summer (n=20) and winter (n=20) and randomised into equal groups on either 250 or 500 units of vitamin D3 per day. Outcome measures were: parameters of vitamin D and bone metabolism at delivery and 6 weeks later, sun exposure time, UVB dosimetry and surrounding factors including maternal diet. RESULTS: At delivery 25-hydroxy vitamin D levels were insufficient: 68 (53-83) nmol/l in each group. 6 weeks later levels were sufficient: 139 (114-164) nmol/l on 250 units of vitamin D3 per day and 151 (126-176) nmol/l on 500 units/day. There was no seasonal variation. Daily sun exposure time was 0.4-3.5 h and higher in summer. UVB exposure was 0.01-0.08 minimal erythema dose/day. Calcium levels were within normal. CONCLUSIONS: In Berlin, Germany, supplementation with 250 units of vitamin D3 is sufficient for breastfed infants during their first 6 weeks of life in summer and winter. UVB exposure is very low throughout the year.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": 20,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "20363523",
+  "year": "2010",
+  "title": "Estimated equivalency of vitamin D production from natural sun exposure versus oral vitamin D supplementation across seasons at two US latitudes.",
+  "journal": "Journal of the American Academy of Dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Comparative Study",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: The relationship between oral vitamin D supplementation and cutaneous photosynthesis is not well understood. OBJECTIVE: We sought to provide estimates of the equivalency of vitamin D production from natural sun exposure versus oral supplementation. METHODS: Using the FastRT simulation tool, we determined sun exposure times needed to achieve serum vitamin D(3) concentrations equivalent to 400 or 1000 IU vitamin D for individuals of various Fitzpatrick skin types living in Miami, FL, and Boston, MA, during the months of January, April, July, and October. RESULTS: Peak ultraviolet B irradiation for vitamin D synthesis occurs around 12 pm Eastern Standard Time (EST). In Boston, MA, from April to October at 12 pm EST an individual with type III skin, with 25.5% of the body surface area exposed, would need to spend 3 to 8 minutes in the sun to synthesize 400 IU of vitamin D. It is difficult to synthesize vitamin D during the winter in Boston, MA. For all study months in Miami, FL, an individual with type III skin would need to spend 3 to 6 minutes at 12 pm EST to synthesize 400 IU. Vitamin D synthesis occurs faster in individuals with lighter Fitzpatrick skin types. The duration to attain 1000 IU of vitamin D is longer in all scenarios. LIMITATIONS: Results of the computer model are only approximations. In addition, calculations were made based on the assumption that (1/4) of 1 minimal erythema dose directed at (1/4) body surface area is equal to 1000 IU of oral vitamin D. CONCLUSIONS: Although it may be tempting to recommend intentional sun exposure based on our findings, it is difficult, if not impossible to titrate one's exposure. There are well-known detrimental side effects of ultraviolet irradiation. Therefore, oral supplementation remains the safest way for increasing vitamin D status.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "18417354",
+  "year": "2008",
+  "title": "Sun beds and cod liver oil as vitamin D sources.",
+  "journal": "Journal of photochemistry and photobiology. B, Biology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Controlled Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "The objective of this study was to (1) to determine the contribution of moderate sun bed exposure to serum 25(OH)D(3) levels; (2) to estimate the decay time of a high 25(OH)D(3) level obtained by sun bed exposure; and (3) to evaluate if the recommended ingestion of vitamin D is sufficient to maintain the 25(OH)D(3) concentration obtained by sun bed exposure. Ten volunteers (20-35 y.o.), skin type I and II, living in Olso, Norway were whole body exposed twice per week to the radiation of a commercial and approved sun bed (Life Sun S 100 W, Wolff System), starting with 0.5 MED (minimal erythema dose) and escalating to up to 1 MED per exposure for 4 weeks. After that, half of the volunteers were given a daily supplement of 200 IU vitamin D in the form of cod liver oil capsules, while the other half of the persons received no supplements. Erythema did not occur at any time and a slight pigmentation was seen in most of the volunteers after the sun bed exposures. Serum level of 25(OH)D(3) increased by about 40% on the average. The initial serum 25(OH)D(3) level was different among the volunteers (40-100 nmol/L). Within eight weeks after the last exposure the 25(OH)D(3) level decreased to the initial value in all volunteers irrespective of vitamin D supplementation or not.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "32072695",
+  "year": "2020",
+  "title": "Orally administered mixed carotenoids protect human skin against ultraviolet A-induced skin pigmentation: A double-blind, placebo-controlled, randomized clinical trial.",
+  "journal": "Photodermatology, photoimmunology & photomedicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Photoprotection of human skin is determined as the capacity of sunscreens to prevent ultraviolet (UV) B radiation-induced erythema and UVA radiation-induced pigmentation. It is unequivocal that, in addition to sunscreens, oral supplementation with carotenoids can protect human skin against UVB radiation-induced erythema. It is not known if this is also the case for UVA radiation-induced pigmentation. OBJECTIVE: To clinically evaluate the photoprotective effects of daily supplementation with carotenoids against UVA radiation-induced pigmentation. METHODS: In this double-blind, placebo-controlled trial, 60 subjects (Fitzpatrick types II-IV) were randomized to receive Nutrilite\u2122 Multi Carotene supplement or placebo for 12\u00a0weeks. UVB-induced minimal erythemal dose (MED), UVA-induced minimal persistent pigmentation dose (MPPD) and skin carotenoid levels were measured at baseline, 4, 8, and 12\u00a0weeks of intervention. Skin color was evaluated by expert clinical graders and by colorimetry. Carotenoid levels in the skin were measured by the Biozoom\u00ae device. RESULTS: In the intervention group, a significant increase in comparison with the placebo group was observed in (a) skin carotenoid levels, (b) UVB-induced MED, and (c) UVA-induced MPPD values obtained by colorimetry. CONCLUSION: Daily supplementation with carotenoids protects human skin against both UVB-induced erythema and UVA-induced pigmentation.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": 60,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "31518521",
+  "year": "2019",
+  "title": "Dynamics of the human skin mediator lipidome in response to dietary \u03c9-3 fatty acid supplementation.",
+  "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Nutritional supplementation with fish oil or \u03c9-3 (n-3) polyunsaturated fatty acids (PUFAs) has potential benefits for skin inflammation. Although the differential metabolism of the main n-3PUFA eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) could lead to distinct activities, there are no clinical studies comparing their relative efficacy in human skin. Following a 10-wk oral supplementation of healthy volunteers and using mass spectrometry-based lipidomics, we found that n-3PUFA mainly affected the epidermal mediator lipidome. EPA was more efficient than DHA in reducing production of arachidonic acid-derived lipids, and both n-3PUFA lowered N-acyl ethanolamines. In UV radiation-challenged skin (3 times the minimum erythemal dose), EPA attenuated the production of proinflammatory lipids, whereas DHA abrogated the migration of Langerhans cells, as assessed by immunohistochemistry. Interestingly, n-3PUFA increased the infiltration of CD4+ and CD8+ T cells but did not alter the erythemal response, either the sunburn threshold or the resolution of erythema, as assessed by spectrophotometric hemoglobin index readings. As EPA and DHA differentially impact cutaneous inflammation through changes in the network of epidermal lipids and dendritic and infiltrating immune cells, they should be considered separately when designing interventions for cutaneous disease.-Kendall, A. C., Pilkington, S. M., Murphy, S. A., Del Carratore, F., Sunarwidhi, A. L., Kiezel-Tsugunova, M., Urquhart, P., Watson, R. E. B., Breitling, R., Rhodes, L. E., Nicolaou, A. Dynamics of the human skin mediator lipidome in response to dietary \u03c9-3 fatty acid supplementation.",
+  "nutrient_classes": [
+   "omega3",
+   "omega6_pufa"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "27885783",
+  "year": "2017",
+  "title": "Protective effects of a novel nutritional and phytonutrient blend on ultraviolet radiation-induced skin damage and inflammatory response through aging defense mechanisms.",
+  "journal": "Journal of cosmetic dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: The human body relies on several aging defense mechanisms (ADMs) to limit damage induced from pro-aging stressors (aging aggressors). However, such protective mechanisms can be compromised, leading to accelerated aging. The skin provides a model to probe the effects of an oral nutritional intervention on ADMs in response to ultraviolet radiation (UVR)-induced damage. OBJECTIVE: To determine whether supplementation with a novel nutritional and phytonutrient blend could protect against UVR-induced skin damage and positively influence facial skin attributes and characteristics by bolstering ADMs. METHODS: Thirty-six healthy, nonsmoking women (40-75 years) with Fitzpatrick skin types I and II were recruited. UVR-induced erythema and the number of apoptotic cells were determined before (pre-) and after 8-week (post-) supplementation. Other clinical variables included skin carotenoid concentrations, facial skin attributes and characteristics. RESULTS: Eight-week supplementation led to protection against UVR-induced skin damage as evidenced by reductions in erythema at all three minimal erythema doses (MEDs) (9.1 to 7.4 [P = 0.10]; 15.8 to 13.6 [P = 0.02]; and 19.6 to 17.3 [P = 0.01] for one, two, and three MEDs and a reduction in the average number of apoptotic cells [11.3 to 5.3, P < 0.0001] pre- and post-supplementation, respectively). Skin carotenoid concentrations increased from 28 111 Raman intensity units to 38 472 (P < 0.0001) along with noticeable improvements in facial skin attributes and characteristics: elasticity, transepidermal water loss, radiance, texture, and overall appearance (all P < 0.05) following supplementation. CONCLUSION: Eight weeks of oral supplementation positively impacted ADMs resulting in protection against UVR-induced skin damage and improvements in facial skin attributes and characteristics.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "23351338",
+  "year": "2013",
+  "title": "Oral green tea catechin metabolites are incorporated into human skin and protect against UV radiation-induced cutaneous inflammation in association with reduced production of pro-inflammatory eicosanoid 12-hydroxyeicosatetraenoic acid.",
+  "journal": "The British journal of nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Green tea catechins (GTC) reduce UV radiation (UVR)-induced inflammation in experimental models, but human studies are scarce and their cutaneous bioavailability and mechanism of photoprotection are unknown. We aimed to examine oral GTC cutaneous uptake, ability to protect human skin against erythema induced by a UVR dose range and impact on potent cyclo-oxygenase- and lipoxygenase-produced mediators of UVR inflammation, PGE2 and 12-hydroxyeicosatetraenoic acid (12-HETE), respectively. In an open oral intervention study, sixteen healthy human subjects (phototype I/II) were given low-dose GTC (540 mg) with vitamin C (50 mg) daily for 12 weeks. Pre- and post-supplementation, the buttock skin was exposed to UVR and the resultant erythema quantified. Skin blister fluid and biopsies were taken from the unexposed and the UVR-exposed skin 24 h after a pro-inflammatory UVR challenge (three minimal erythema doses). Urine, skin tissue and fluid were analysed for catechin content and skin fluid for PGE2 and 12-HETE by liquid chromatography coupled to tandem MS. A total of fourteen completing subjects were supplement compliant (twelve female, median 42.5 years, range 29-59 years). Benzoic acid levels were increased in skin fluid post-supplementation (P= 0.03), and methylated gallic acid and several intact catechins and hydroxyphenyl-valerolactones were detected in the skin tissue and fluid. AUC analysis for UVR erythema revealed reduced response post-GTC (P= 0.037). Pre-supplementation, PGE2 and 12-HETE were UVR induced (P= 0.003, 0.0001). After GTC, UVR-induced 12-HETE reduced from mean 64 (sd 42) to 41 (sd 32) pg/\u03bcl (P= 0.01), while PGE2 was unaltered. Thus, GTC intake results in the incorporation of catechin metabolites into human skin associated with abrogated UVR-induced 12-HETE; this may contribute to protection against sunburn inflammation and potentially longer-term UVR-mediated damage.",
+  "nutrient_classes": [
+   "vitamin_CE",
+   "polyphenol"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "21525260",
+  "year": "2011",
+  "title": "Green tea polyphenols provide photoprotection, increase microcirculation, and modulate skin properties of women.",
+  "journal": "The Journal of nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Dietary constituents including polyphenols and carotenoids contribute to endogenous photoprotection and modulate skin characteristics related to structure and function of the tissue. Animal and in-vitro studies indicate that green tea polyphenols affect skin properties. In a 12-wk, double-blind, placebo-controlled study, 60 female volunteers were randomized to an intervention or control group. Participants consumed either a beverage with green tea polyphenols providing 1402 mg total catechins/d or a control beverage. Skin photoprotection, structure, and function were measured at baseline (wk 0), wk 6, and wk 12. Following exposure of the skin areas to 1.25 minimal erythemal dose of radiation from a solar simulator, UV-induced erythema decreased significantly in the intervention group by 16 and 25% after 6 and 12 wk, respectively. Skin structural characteristics that were positively affected included elasticity, roughness, scaling, density, and water homeostasis. Intake of the green tea polyphenol beverage for 12 wk increased blood flow and oxygen delivery to the skin. Likewise, in a separate, randomized, double-blind, single-dose (0.5, 1.0, and 2.0 g) study of green tea polyphenols, blood flow was maximized at 30 min after ingestion. In summary, green tea polyphenols delivered in a beverage were shown to protect skin against harmful UV radiation and helped to improve overall skin quality of women.",
+  "nutrient_classes": [
+   "carotenoid",
+   "polyphenol"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "16702322",
+  "year": "2006",
+  "title": "Long-term ingestion of high flavanol cocoa provides photoprotection against UV-induced erythema and improves skin condition in women.",
+  "journal": "The Journal of nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Dietary antioxidants contribute to endogenous photoprotection and are important for the maintenance of skin health. In the present study, 2 groups of women consumed either a high flavanol (326 mg/d) or low flavanol (27 mg/d) cocoa powder dissolved in 100 mL water for 12 wk. Epicatechin (61 mg/d) and catechin (20 mg/d) were the major flavanol monomers in the high flavanol drink, whereas the low flavanol drink contained 6.6 mg epicatechin and 1.6 mg catechin as the daily dose. Photoprotection and indicators of skin condition were assayed before and during the intervention. Following exposure of selected skin areas to 1.25 x minimal erythemal dose (MED) of radiation from a solar simulator, UV-induced erythema was significantly decreased in the high flavanol group, by 15 and 25%, after 6 and 12 wk of treatment, respectively, whereas no change occurred in the low flavanol group. The ingestion of high flavanol cocoa led to increases in blood flow of cutaneous and subcutaneous tissues, and to increases in skin density and skin hydration. Skin thickness was elevated from 1.11 +/- 0.11 mm at wk 0 to 1.24 +/- 0.13 mm at wk 12; transepidermal water loss was diminished from 8.7 +/- 3.7 to 6.3 +/- 2.2 g/(h x m2) within the same time frame. Neither of these variables was affected in the low flavanol cocoa group. Evaluation of the skin surface showed a significant decrease of skin roughness and scaling in the high flavanol cocoa group compared with those at wk 12. Dietary flavanols from cocoa contribute to endogenous photoprotection, improve dermal blood circulation, and affect cosmetically relevant skin surface and hydration variables.",
+  "nutrient_classes": [
+   "polyphenol"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "15830922",
+  "year": "2005",
+  "title": "Supplementation with tomato-based products increases lycopene, phytofluene, and phytoene levels in human serum and protects against UV-light-induced erythema.",
+  "journal": "International journal for vitamin and nutrition research. Internationale Zeitschrift fur Vitamin- und Ernahrungsforschung. Journal international de vitaminologie et de nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Carotenoids are suitable photoprotectants, and beta-carotene supplements are used for protection against ultraviolet (UV) light-induced erythema. Protective effects are also observed when carotenoids are provided with the diet. Here, we investigated the photoprotective effects of synthetic lycopene in comparison with a tomato extract (Lyc-o-Mato) and a drink containing solubilized Lyc-o-Mato (Lyc-o-Guard-Drink). With these different sources, the volunteers ingested similar amounts of lycopene (about 10 mg/day). After 12 weeks of supplementation, significant increases in lycopene serum levels and total skin carotenoids were observed in all groups. Significant increases in the serum levels of phytofluene and phytoene occurred in the Lyc-o-Mato and the Lyc-o-Guard-Drink group. At weeks 0, 4, and 12 an erythema was induced with a solar light simulator. Dorsal skin of each subject was irradiated with 1.25 minimal erythemal dose (MED). Reddening of the skin was evaluated before and 24 hours after irradiation by chromametry and expressed as positive a-values (red/green-axis). delta a-values (difference of a-value before irradiation and after 24 hours) were used as an index of erythema intensity. A decrease in the delta a-value from week 0 to week 12, indicating prevention of erythema formation, was observed in all groups. Compared to week 0, the delta a-value at week 12 was 25% lower in the synthetic lycopene group. The protective effect was more pronounced in the Lyc-o-Mato (38%) and Lyc-o-Guard-Drink (48%) groups. In the two latter groups, phytofluene and phytoene may have contributed to protection. Both of these carotenoids exhibit absorption maxima at wavelengths of UV light. Absorption of UV light protects skin from photodamage and might explain the differences observed between groups.",
+  "nutrient_classes": [
+   "carotenoid",
+   "botanical_extract"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "12239424",
+  "year": "2002",
+  "title": "Photoprotection of UV-irradiated human skin: an antioxidative combination of vitamins E and C, carotenoids, selenium and proanthocyanidins.",
+  "journal": "Skin pharmacology and applied skin physiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Endogenous antioxidants are decreased in skin and blood during UV exposure. Combined supplementation of beta-carotene, alpha-tocopherol and ascorbic acid in addition to topical sunscreens may help to lower the risk of sunburning. Acute UV erythema with sunburn reaction are the most important factors in conjunction with the cumulative life-long UV dose for inducing skin damage resulting in photoageing and precancerous and cancerous lesions. Therefore, a clinical, randomized, double-blind, parallel group, placebo-controlled study was conducted in healthy young female volunteers (skin type II) investigating the preventive, photoprotective effect of supplementation with Seresis, an antioxidative combination containing both lipid and water-soluble compounds: carotenoids (beta-carotene and lycopene), vitamins C and E, selenium and proanthocyanidins. In this study, the oral administration of Seresis appeared to be well tolerated. The preparation contains antioxidant compounds in quantities occurring at physiological levels and can therefore be used safely over a long period of time. Despite the fact that the assessment of the light sensitivity (minimal erythemal dose, chromametry) of the skin did not show any statistically significant differences between the Seresis and the placebo group, a clear statistical trend, however, could be demonstrated, i.e. Seresis was able to slow down the time of the development and grade of UVB-induced erythema. The primary efficacy parameter matrix metalloproteinases 1 (MMP-1) between treatment and placebo group following UV irradiation showed a significant difference (p < 0.05), which occurred due to the fact that after a 2-week UV irradiation, MMP-1 slightly increased (p < 0.03) in the placebo group and decreased (p < 0.044) in the treated group. The MMP-9 changes showed a clear tendency of decrease in the Seresis group (p < 1.393) and increase (p < 0.048) in the placebo group. These data emphasise that supplementation with Seresis decreases the UV-induced expression of MMP-1 and 9, which might be important in photoprotective processes. From our data, we thus finally draw the conclusion that by the combination of antioxidants, such as in the formulation of Seresis, a selective protection of the skin against irradiation can be achieved. This might be important for future recommendations for immediate suppression of the early phase of UV-induced erythema, that means pharmacological prevention of sunburn reaction as well as subsequent chronic skin damage.",
+  "nutrient_classes": [
+   "carotenoid",
+   "vitamin_CE",
+   "polyphenol",
+   "other_micronutrient"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "9536243",
+  "year": "1998",
+  "title": "Dietary fish oil as a photoprotective agent in hydroa vacciniforme.",
+  "journal": "The British journal of dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Case Reports",
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Hydroa vacciniforme is a troublesome and scarring photosensitivity disorder for which treatment is unsatisfactory. Dietary fish oil rich in omega-3 polyunsaturated fatty acids reportedly increases the resistance to ultraviolet-induced erythema and rash provocation in polymorphic light eruption. We report for the first time the response of hydroa vacciniforme to dietary fish oil. Three Caucasian boys with the condition were placed on MaxEPA, five capsules daily. Phototesting was performed at baseline and after 3 months supplementation. At baseline, low erythemal thresholds were seen to monochromated UVA at 350 and 370 nm in all three boys, while one also had a low threshold to 320 nm (UVA) and another showed a low threshold to 300 nm (UVB). Broad-band UVA provocation challenge produced typical skin lesions in all the subjects. Following fish oil, all the boys showed reduced erythemal sensitivity to UVA and one also showed reduced sensitivity to UVB. Provocation challenge revealed a reduced response in all three children. Clinically, these changes were accompanied by pronounced improvement in one child, mild improvement in the second child, but no improvement in the third. The third boy subsequently showed good clinical response to azathioprine.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "23938188",
+  "year": "2013",
+  "title": "Association between dietary intake of n-3 polyunsaturated fatty acids and severity of skin photoaging in a middle-aged Caucasian population.",
+  "journal": "Journal of dermatological science",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Observational Study"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: Intake of long-chain n-3 polyunsaturated fatty acid (PUFAs) supplementation has been reported to be associated with reduced UVB-erythemal sensitivity, but their relationship to photoaging has not been studied to date. OBJECTIVE: To investigate associations between daily n-3 PUFA intake and the severity of skin photoaging. METHODS: A cross-sectional study was conducted on 2919 subjects aged 45-60 years from the SU.VI.MAX cohort. At baseline, trained investigators graded the severity of facial skin photoaging using a validated 6-grade scale during a clinical examination. Intake of \u03b1-linolenic (ALA), eicosapentaenoic (EPA), docosapentaenoic (DPA), and docosahexaenoic acids (DHA) were evaluated by dietary source using ten 24-h dietary record questionnaires during the first 2.5 years of the follow-up period. RESULTS: After adjustment for possible confounders, severe photoaging was found to be inversely associated with higher intake of ALA in men and with higher intake of EPA in women. When considering the different food sources of ALA for men, an inverse association appeared between severe photoaging and ALA from vegetable oils, as well as with ALA from fruit and vegetables, whereas no association was observed for ALA from dairy products. In women, ALA from vegetable oils also tended to be inversely linked to photoaging. CONCLUSIONS: These findings suggest a possible benefit effect of n-3 PUFAs on skin aging. Nonetheless, further epidemiological studies are necessary to confirm our results and to gain additional insights into underlying mechanisms.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": 2919,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "15362934",
+  "year": "2004",
+  "title": "Influence of eicosapentaenoic acid, an omega-3 fatty acid, on ultraviolet-B generation of prostaglandin-E2 and proinflammatory cytokines interleukin-1 beta, tumor necrosis factor-alpha, interleukin-6 and interleukin-8 in human skin in vivo.",
+  "journal": "Photochemistry and photobiology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Dietary omega-3 polyunsaturated fatty acids (omega-3 PUFA) reduce sunburn, an acute inflammatory response, in humans. We assessed whether this may be mediated by reduced ultraviolet-B (UV-B) induction of proinflammatory mediators tumor necrosis factor-alpha (TNF-alpha), interleukin (IL)-1 beta, IL-6, IL-8 and prostaglandin (PG)E(2) in healthy skin. In a double-blind, randomized study, 28 humans received 4 g daily of 95% ethyl esters of eicosapentaenoic acid (EPA) or oleic acid (OA) orally for 3 months. Skin biopsies and suction blister fluid were taken from unexposed and UV-B-exposed skin and examined for mediator expression immunohistochemically and quantitatively by immunoassay; plasma levels were also assayed. The subjects taking EPA, but not OA, showed a significant rise in their minimal erythemal dose (MED) (data reported elsewhere). Before supplementation, irradiation with 3x MED UV-B increased blister fluid TNF-alpha, IL-6, IL-8 and PGE(2) at 16 h (all P < 0.001). No significant change occurred in baseline or UV-B-induced skin levels of cytokines after either supplement, whereas UV-B induction of PGE(2) was abolished after EPA but not OA. Immunohistochemical expression of the cytokines at baseline and after UV-B was unaltered by EPA and OA; circulating cytokine and PGE(2) levels were also unchanged. Hence, in healthy skin in vivo, there was no evidence that reduction of the sunburn response by EPA is mediated by the proinflammatory cytokines examined; abrogation of UV-B-generated PGE(2) may play a role.",
+  "nutrient_classes": [
+   "omega3"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "12771037",
+  "year": "2003",
+  "title": "Effect of eicosapentaenoic acid, an omega-3 polyunsaturated fatty acid, on UVR-related cancer risk in humans. An assessment of early genotoxic markers.",
+  "journal": "Carcinogenesis",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Comparative Study",
+   "Journal Article",
+   "Randomized Controlled Trial",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Dietary omega-3 polyunsaturated fatty acids (omega-3 PUFAs) protect against photocarcinogenesis in animals, but prospective human studies are scarce. The mechanism(s) underlying the photoprotection are uncertain, although omega-3 PUFAs may influence oxidative stress. We examined the effect of supplementation on a range of indicators of ultraviolet radiation (UVR)-induced DNA damage in humans, and assessed effect on basal and post-UVR oxidative status. In a double-blind randomized study, 42 healthy subjects took 4 g daily of purified omega-3 PUFA, eicosapentaenoic acid (EPA), or monounsaturated, oleic acid (OA), for 3 months. EPA was bioavailable; the skin content at 3 months showing an 8-fold rise from baseline, P < 0.01. No consistent pattern of alteration in basal and UVR-exposed skin content of the antioxidants glutathione, vitamins E and C or lipid peroxidation, was seen on supplementation. Sunburn sensitivity was reduced on EPA, the UVR-induced erythemal threshold rising from a mean of 36 (SD 10) mJ/cm(2) at baseline to 49 (16) mJ/cm(2) after supplementation, P < 0.01. Moreover, UVR-induced skin p53 expression, assessed immunohistochemically at 24 h post-UVR exposure, fell from a mean of 16 (SD 5) positive cells/100 epidermal cells at baseline to 8 (4) after EPA supplementation, P < 0.01. Peripheral blood lymphocytes (PBL) sampled on 3 successive days both pre- and post-supplementation, showed no change with respect to basal DNA single-strand breaks or oxidative base modification (8-oxo-dG). However, when susceptibility of PBL to ex vivo UVR was examined using the comet assay, this revealed a reduction in tail moment from 84.4 (SD 3.4) at baseline to 69.4 (3.1) after EPA, P = 0.03. No significant changes were seen in any of the above parameters following OA supplementation. Reduction in this range of early markers, i.e. sunburn, UVR-induced p53 in skin and strand breaks in PBL, indicate protection by dietary EPA against acute UVR-induced genotoxicity; longer-term supplementation might reduce skin cancer in humans.",
+  "nutrient_classes": [
+   "omega3",
+   "other_micronutrient"
+  ],
+  "n_reported": 42,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "22849563",
+  "year": "2013",
+  "title": "Benefits of oral Polypodium Leucotomos extract in MM high-risk patients.",
+  "journal": "Journal of the European Academy of Dermatology and Venereology : JEADV",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article",
+   "Research Support, N.I.H., Extramural",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": true,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND: UV radiation and the presence of melanocytic nevi are the main risk factors of sporadic melanoma (MM). Protection of skin by an oral photoprotective agent would have substantial benefits. OBJECTIVE: We investigated the possible role of an oral Polypodium leucotomos (PL) extract to improve systemic photoprotection in patients at risk of skin cancer analyzing the ability to decrease UV-induced erythema. We also studied the interaction among MC1R polymorphisms and CDKN2A status with the minimal erythematous dose (MED) and their influence in the response after oral PL. METHODS: A total of 61 patients (25 with familial and/or multiple MM, 20 with sporadic MM and 16 with atypical mole syndrome without history of MM) were exposed to varying doses of artificial UVB radiation without and after oral administration of a total dose of 1080 mg of PL. RESULTS: Oral PL treatment significantly increased the MED mean in all group patients (0.123 to 0.161 J/cm(2) , p<0.05). Although not significant, we noticed a stronger effect of PL on the MED of patients with familial MM compared to those with MM (U=273, p=0.06). Among the patients with familial MM, those exhibiting a mutated CDKN2A and/or polymorphisms in MC1R had the bigger differences in response to treatment with PL. LIMITATIONS: Reduced number of patients. No control population. CONCLUSIONS: Administration of PL leads to a significant reduction of sensitivity to UVR (p<0.05) in all patients. Dark-eye patients and patients with higher UVR sensibility (lower basal MED) would be the most benefited from oral PL treatment.",
+  "nutrient_classes": [
+   "botanical_extract"
+  ],
+  "n_reported": 61,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "12925189",
+  "year": "2003",
+  "title": "Immediate effects of UV radiation on the skin: modification by an antioxidant complex containing carotenoids.",
+  "journal": "Photodermatology, photoimmunology & photomedicine",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND/AIMS: The ultraviolet (UV) portion of sunlight is involved in the induction and development of skin cancers against which a limited photoprotection may be provided by reduced time of exposure, clothing, and sunscreen applications. The concept of an effective, safe, systemic photoprotection will circumvent many of the shortcomings. The UV-induced oxidative stress is a cause of DNA damage and a few publications have shown, in humans, minimal benefits, if any, of the oral intake of antioxidant complex, contrasting with the large literature showing beneficial effects in vitro or in animal models. METHODS: We investigated, in 25 healthy individuals, the capacity of an antioxidant complex (AOC) - vitamins (lycopene, beta-carotene, alpha-tocopherol), selenium - to reduce UV-induced damages. The AOC was administered orally, daily during 7 weeks. Before and after irradiations, before and after the intake of the product, six parameters were studied: skin color by chromametry, minimal erythemal dose and, on skin biopsies, sunburn cells (SBCs), p53 detected by immunohistochemistry, pigmentation index, and levels of lipoperoxides (thiobarbituric acid reaction). RESULTS: After the oral intake of AOC, we observed an elevation of the actinic erythema threshold (+20%, P=0.01) and a general reduction of the UV-induced erythemas, a reduction of the UV-induced p53 expression (P<0.05) and of SBCs (P<0.01), and a parallel reduction of the lipoperoxide levels (P<0.01). The pigmentation was increased (P<0.01). CONCLUSION: After the oral intake of an antioxidant complex, many parameters of the epidermal defense against UV-induced damages are significantly improved. The oral intake of AOC could provide a safe, daylong and efficient complement to photo-protective measures provided by topical and physical agents and may contribute to reduce the DNA damages leading to skin aging and skin cancers.",
+  "nutrient_classes": [
+   "carotenoid",
+   "vitamin_CE",
+   "other_micronutrient"
+  ],
+  "n_reported": 25,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "20620762",
+  "year": "2010",
+  "title": "Healing fats of the skin: the structural and immunologic roles of the omega-6 and omega-3 fatty acids.",
+  "journal": "Clinics in dermatology",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Linoleic acid (18:2omega6) and alpha-linolenic acid (18:3omega3) represent the parent fats of the two main classes of polyunsaturated fatty acids: the omega-6 (n-6) and the omega-3 (n-3) fatty acids, respectively. Linoleic acid and alpha-linolenic acid both give rise to other long-chain fatty acid derivatives, including gamma-linolenic acid and arachidonic acid (omega-6 fatty acids) and docosahexaenoic acid and eicosapentaenoic acid (omega-3 fatty acids). These fatty acids are showing promise as safe adjunctive treatments for many skin disorders, including atopic dermatitis, psoriasis, acne vulgaris, systemic lupus erythematosus, nonmelanoma skin cancer, and melanoma. Their roles are diverse and include maintenance of the stratum corneum permeability barrier, maturation and differentiation of the stratum corneum, formation and secretion of lamellar bodies, inhibition of proinflammatory eicosanoids, elevation of the sunburn threshold, inhibition of proinflammatory cytokines (tumor necrosis factor-alpha, interferon-gamma, and interleukin-12), inhibition of lipoxygenase, promotion of wound healing, and promotion of apoptosis in malignant cells, including melanoma. They fulfill these functions independently and through the modulation of peroxisome proliferator-activated receptors and Toll-like receptors.",
+  "nutrient_classes": [
+   "omega3",
+   "omega6_pufa"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "11880562",
+  "year": "2002",
+  "title": "Dietary carotenoids contribute to normal human skin color and UV photosensitivity.",
+  "journal": "The Journal of nutrition",
+  "doi": null,
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "The aim of the current study was to determine whether dietary carotenoids influence skin pigmentation and UV photosensitivity in a healthy unsupplemented panel (n = 22) of Caucasian (skin Type II) subjects. Skin spectrophotometric and tristimulus (L*a*b*) CR200 chromameter readings were made at various body sites to objectively measure skin carotenoid levels and skin color, respectively. The minimal erythemal dose (MED) was also measured to determine the intrinsic UV photosensitivity of the skin. We found that tristimulus b* values (but not L* and a* values) were consistently and closely correlated with skin carotenoid levels at a number of body sites including the back (r = 0.85, P < 0.00001), forehead (r = 0.85, P < 0.00001), inner forearm (r = 0.75, P < 0.0001) and palm of the hand (r = 0.78, P < 0.0001). Skin carotenoid levels and MED were also correlated in these subjects (r = 0.66, P < 0.001), as were tristimulus b* values and MED (r = 0.71, P < 0.0002). From these observations, we conclude that carotenoids from a normal, unsupplemented diet accumulate in the skin and confer a measurable photoprotective benefit (at least in lightly pigmented Caucasian skin), that is directly linked to their concentration in the tissue. Carotenoids also appear to contribute measurably and significantly to normal human skin color, in particular the appearance of \"yellowness\" as defined objectively by CR200 tristimulus b* values. On the basis of these findings we believe that objective measurements of skin color, in particular tristimulus b* values, may be a potentially useful means of monitoring dietary carotenoid status and assessing UV photosensitivity in Caucasian populations.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": 22,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "1542089",
+  "year": "1992",
+  "title": "Beta-carotene does not act as an optical filter in skin.",
+  "journal": "Journal of photochemistry and photobiology. B, Biology",
+  "doi": "10.1016/1011-1344(92)85019-q",
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Beta-carotene, when orally administered, only slightly increases the sunburn threshold in normal humans but effectively diminishes sunlight risk in patients suffering from erythropoietic protoporphyria. In addition, beta-carotene has been shown to inhibit UV-induced carcinogenesis in mice when administered either orally or intraperitoneally. To examine the photoprotective properties of beta-carotene, SKH-HR1 albino hairless mice received beta-carotene supplemented diets for either two or four weeks. At the end of each treatment period the skins were visibly yellow. Whole skin and epidermis from each animal were studied by forward scattering transmission spectroscopy and compared with age-matched controls. While no major optical differences were seen in the whole skin or in the epidermis, the presence of beta-carotene was optically demonstrated by weak but typical beta-carotene absorption peaks in the epidermis following the two week feeding period. The peaks were also apparent in the four week group. However, the beta-carotene peaks could not be resolved through full thickness skin. Despite the yellow appearance of the skin, the absorbance due to the carotene was insufficient to impart significant photoprotection. These results confirm previous theoretical arguments that oral beta-carotene treatment does not attain a sufficient concentration in the skin to produce a typical sunscreen effect by absorption of radiation. When beta-carotene is effective in the treatment of photosensitivity, it must produce its protectiveness through an alternative mechanism.",
+  "nutrient_classes": [
+   "carotenoid"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "19758324",
+  "year": "2010",
+  "title": "Topical calcitriol protects from UV-induced genetic damage but suppresses cutaneous immunity in humans.",
+  "journal": "Experimental dermatology",
+  "doi": "10.1111/j.1600-0625.2009.00955.x",
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Calcitriol, the biologically active form of vitamin D, has been reported to cause both suppressive and protective immune effects in mice. Its immune effects in vivo in humans are unclear. We investigated the in vivo effects of topical calcitriol on minimal erythema dose and skin immune responses in healthy volunteers. We found that calcitriol did not protect from ultraviolet (UV)-induced erythema (sunburn) when applied either 24 h before or immediately after irradiation, although it decreased the density of sunburn cells and thymine dimers seen on biopsy when applied 24 h before and again immediately after irradiation. Using the Mantoux reaction as a model of skin immunity, we found that topical calcitriol applied at high total doses reduced the Mantoux responses of nearby untreated, unirradiated skin, suggesting a para-local or systemic immunosuppressive effect not observed with lower calcitriol doses. We then measured UV-induced suppression of Mantoux reactions at vehicle-treated sites and sites treated with low-dose calcitriol, and found that calcitriol neither reduced nor enhanced UV-induced immunosuppression. Despite calcitriol reducing UV-induced DNA damage, which should protect the immune system, it has immunosuppressive effects in our model which may help to explain the efficacy of analogues such as calcipotriol in the treatment of psoriasis.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "20522274",
+  "year": "2010",
+  "title": "UK Food Standards Agency Workshop Report: an investigation of the relative contributions of diet and sunlight to vitamin D status.",
+  "journal": "The British journal of nutrition",
+  "doi": "10.1017/S0007114510002138",
+  "pmc": null,
+  "pubtypes": [
+   "Consensus Statement",
+   "Journal Article",
+   "Research Support, Non-U.S. Gov't"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "The UK Food Standards Agency (FSA) convened an international group of scientific experts to review three Agency-funded projects commissioned to provide evidence for the relative contributions of two sources, dietary vitamin D intake and skin exposure to UVB rays from sunlight, to vitamin D status. This review and other emerging evidence are intended to inform any future risk assessment undertaken by the Scientific Advisory Committee on Nutrition. Evidence was presented from randomised controlled trials to quantify the amount of vitamin D required to maintain a serum 25-hydroxy vitamin D (25OHD) concentration >25 nmol/l, a threshold that is regarded internationally as defining the risk of rickets and osteomalacia. Longitudinal evidence was also provided on summer sunlight exposure required to maintain 25OHD levels above this threshold in people living in the British Isles (latitude 51 degrees-57 degrees N). Data obtained from multi-level modelling of these longitudinal datasets showed that UVB exposure (i.e. season) was the major contributor to changes in 25OHD levels; this was a consistent finding in two Caucasian groups in the north and south of the UK, but was less apparent in the one group of British women of South Asian origin living in the south of the UK. The FSA-funded research suggested that the typical daily intake of vitamin D from food contributed less than UVB exposure to average year-round 25OHD levels in both Caucasian and Asian women. The low vitamin D status of Asian women has been acknowledged for some time, but the limited seasonal variation in Asian women is a novel finding. The Workshop also considered the dilemma of balancing the risks of vitamin D deficiency (from lack of skin exposure to sunlight in summer) and skin cancer (from excessive exposure to sunlight with concomitant sunburn and erythema). Cancer Research UK advises that individuals should stay below their personal sunburn threshold to minimise their skin cancer risk. The evidence suggests that vitamin D can be produced in summer at the latitude of the UK, with minimal risk of erythema and cell damage, by exposing the skin to sunlight for a short period at midday, when the intensity of UVB is at its daily peak. The implications of the new data were discussed in the context of dietary reference values for vitamin D for the general population aged 4-64 years. Future research suggestions included further analysis of the three FSA-funded studies as well as new research.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "25741399",
+  "year": "2015",
+  "title": "Safety and Efficacy of Oral Polypodium leucotomos Extract in Healthy Adult Subjects.",
+  "journal": "The Journal of clinical and aesthetic dermatology",
+  "doi": null,
+  "pmc": "PMC4345929",
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "OBJECTIVE: The objective of this study was to determine the safety of oral Polypodium leucotomos extract administered twice daily to healthy adults for 60 days and assess its ability to provide protection against exposure to ultraviolet radiation. DESIGN: This was a randomized, double-blind, placebo-controlled study. SETTING: A single clinical research center. PARTICIPANTS: Healthy adult men and women between 18 and 65 years of age with Fitzpatrick skin types I to IV. MEASUREMENTS: Safety assessments included a physical examination, vital signs, and clinical laboratory parameters including hematology, comprehensive metabolic panel, and prothrombin time-partial thromboplastin time were obtained at baseline and at the end of the study. Reports of adverse events were recorded. Efficacy assessments were changes in minimal erythema dose testing, ultraviolet-induced erythema intensity response, and sunburn history during the prior 60 days. RESULTS: After two months of treatment, there were no changes in any safety assessments. The subjects in the placebo group showed a greater likelihood of experiencing >1 episodes of sunburn (2 vs. 8 subjects; p=0.04) At Day 28, Polypodium leucotomos extract-treated subjects showed greater likelihood of an increased minimal erythema dose (8 vs. 1 subject; p=0.01) and greater likelihood of decreased ultraviolet-induced erythema intensity (10 subjects vs. 3 subjects; p<0.01). CONCLUSION: Polypodium leucotomos extract 240mg taken twice daily for 60 days was a safe and effective means for reducing the damaging effects of ultraviolet radiation. Based on the excellent safety profile of Polypodium leucotomos, additional studies using higher doses may be warranted.",
+  "nutrient_classes": [
+   "botanical_extract"
+  ],
+  "n_reported": 10,
+  "design": "RCT/controlled",
+  "open_access": true
+ },
+ {
+  "pmid": "2828412",
+  "year": "1988",
+  "title": "Lack of effect of exogenous calcitriol on the cutaneous production of vitamin D3.",
+  "journal": "The Journal of clinical endocrinology and metabolism",
+  "doi": "10.1210/jcem-66-2-451",
+  "pmc": null,
+  "pubtypes": [
+   "Clinical Trial",
+   "Journal Article",
+   "Randomized Controlled Trial"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "Synthesis of vitamin D3 is determined primarily by cutaneous exposure to UV light irradiation (UVR). We studied the effect of exogenous 1,25-dihydroxyvitamin D on the cutaneous synthesis of vitamin D. Eight normal subjects, all caucasian, were randomly assigned to receive 1,25-dihydroxyvitamin D (0.5 micrograms daily) or no treatment for 20 days, followed 30 days later by the other treatment for 20 days. After 5 days, each experimental group (untreated and calcitriol treated) was exposed to one minimal erythema dose of UVR (UVR amplification test). Serum vitamin D3 concentrations reached peak levels 24 h after UVR exposure, and the mean values in the untreated and calcitriol-treated subjects were similar: 13.5 +/- 0.6 (+/- SD) ng/mL (35.1 +/- 1.5 nmol/L) and 13.0 +/- 0.6 ng/mL (33.8 +/- 1.5 nmol/L), respectively (P greater than 0.1). An identical 24-h post-UVR serum vitamin D3 value [13.5 ng/mL (35.0 nmol/L)] was found in a hypoparathyroid patient taking calcitriol (1 microgram daily). Thus, the cutaneous synthesis of vitamin D3 in response to acute UVR exposure was not inhibited by the administration of 1,25-dihydroxyvitamin D orally.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "RCT/controlled",
+  "open_access": false
+ },
+ {
+  "pmid": "32460118",
+  "year": "2020",
+  "title": "Numerical estimations of the daily amount of skin-synthesized vitamin D by pre-school children in Poland.",
+  "journal": "Journal of photochemistry and photobiology. B, Biology",
+  "doi": "10.1016/j.jphotobiol.2020.111898",
+  "pmc": null,
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": true,
+  "route": "both",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "According to Polish guidelines, children need a daily dose of 600-1000 I\u00b7U. vitamin D, which could be skin-synthesized in the period May to September, after at least 15\u202fmin solar exposure between 10\u202fam and 3\u202fpm with uncovered forearms and lower legs. In Poland, doctors only prescribe oral supplementation to infants and small children up to 2\u202fyears old, rarely for the older children. Numerical estimates of the daily amount of vitamin D (expressed in I.U. vitamin D taken orally) due to the solar exposure for preschoolers have been made on the basis of an observation campaign in Warsaw, Poland. In the period from April to September, the observations of children's clothing of age 4-6\u202fyears and the measurements of UV index were carried out in the kindergarten playground and a nearby park (52.31oN, 21.06\u00b0E). It appears, that longer exposures (~45\u202fmin) are needed to gain the recommended dose. However, the estimation is burden with large uncertainties. The alternative scenario is to allow children to play outside for as long as possible without getting sunburn, i.e. until the personal erythemal threshold is reached. Then, sunscreens should be applied.",
+  "nutrient_classes": [
+   "vitamin_D"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": false
+ },
+ {
+  "pmid": "36099100",
+  "year": "2022",
+  "title": "Comparison of UVC Sensitivity and Dectin-2 Expression Between Malignant and Non-malignant Cells.",
+  "journal": "In vivo (Athens, Greece)",
+  "doi": "10.21873/invivo.12937",
+  "pmc": "PMC9463890",
+  "pubtypes": [
+   "Journal Article"
+  ],
+  "has_med_outcome": true,
+  "has_numeric_uv": false,
+  "oral": true,
+  "topical": false,
+  "route": "oral",
+  "human": true,
+  "animal_only": false,
+  "is_review": false,
+  "nutritional": true,
+  "abstract": "BACKGROUND/AIM: Rapid spread of COVID-19 resulted in the revision of the value of ultraviolet C (UVC) sterilization in working spaces. This study aimed at investigating the UVC sensitivity of eighteen malignant and nonmalignant cell lines, the protective activity of sodium ascorbate against UVC, and whether Dectin-2 is involved in UVC sensitivity. MATERIALS AND METHODS: Various cell lines were exposed to UVC for 3 min, and cell viability was determined using the MTT assay. Anti-UV activity was determined as the ratio of 50% cytotoxic concentration (determined with unirradiated cells) to 50% effective concentration (that restored half of the UV-induced loss of viability). Dectin-2 expression was quantified using flow cytometry. RESULTS: The use of culture medium rather than phosphate-buffered saline is recommended as irradiation solution, since several cells are easily detached during irradiation in phosphate-buffered saline. Oral squamous cell carcinoma cell lines showed the highest UV sensitivity, followed by neuroblastoma, glioblastoma, leukemia, melanoma, lung carcinoma cells, and normal oral and dermal fibroblasts. Human dermal fibroblasts were more resistant than melanoma cell lines; however, both expressed Dectin-2. Sodium ascorbate at micromolar concentrations eliminated the cytotoxicity of UVC in these cell lines. CONCLUSION: Normal cells are generally UVC-resistant compared to corresponding malignant cells, which have higher growth potential. Dectin-2 protein expression itself may not be determinant of UVC sensitivity.",
+  "nutrient_classes": [
+   "vitamin_CE"
+  ],
+  "n_reported": null,
+  "design": "uncontrolled/other",
+  "open_access": true
+ }
+]

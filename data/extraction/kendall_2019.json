@@ -1,0 +1,262 @@
+{
+  "family_key": "kendall_2019",
+  "family_label": "Oral EPA vs DHA, 10 weeks, head-to-head",
+  "design": "rct_parallel",
+  "research_group": "Rhodes / Nicolaou",
+  "institution": "University of Manchester",
+  "country": "United Kingdom",
+  "registry_id": null,
+  "n_randomised": null,
+  "studies": [
+    {
+      "pubmed_id": "31518521",
+      "report_role": "primary_outcome_report",
+      "title": "Dynamics of the human skin mediator lipidome in response to dietary omega-3 fatty acid supplementation",
+      "pub_year": 2019,
+      "journal": "FASEB J",
+      "doi": "10.1096/fj.201901501R",
+      "pmcid": "PMC6902719",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "epa",
+      "arm_label": "Oral EPA",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "isolated_supplement",
+        "product_name": "EPA",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 10.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "not stated in abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "31518521",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "Sunburn threshold (spectrophotometric haemoglobin index)",
+          "timepoint_label": "10 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "full text checked (PMC6902719); magnitude not reported in article",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "no change in erythemal response vs baseline or comparator",
+          "protocol_key": "ssr_hb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "explicit NULL reported without a point estimate; direction extractable, magnitude is not"
+        },
+        {
+          "reported_in_pmid": "31518521",
+          "outcome_domain": "lipid_mediator",
+          "outcome_name": "Arachidonic-acid-derived proinflammatory lipids after UVR",
+          "timepoint_label": "10 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "attenuation reported without a point estimate",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "EPA more effective than DHA at reducing AA-derived lipids",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "dha",
+      "arm_label": "Oral DHA",
+      "arm_role": "active_comparator",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "isolated_supplement",
+        "product_name": "DHA",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 10.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "DHA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "not stated in abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "31518521",
+          "outcome_domain": "immune_function",
+          "outcome_name": "Langerhans cell migration after UVR",
+          "timepoint_label": "10 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "abrogation reported without a point estimate",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "DHA abrogated LC migration; EPA did not",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "ssr_hb",
+      "source_type": "solar_simulated",
+      "erythema_scoring": "spectrophotometric_erythema_index",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": null,
+      "body_site": null
+    }
+  ],
+  "notes": "THE PIVOTAL NULL. Erythema explicitly unchanged ('did not alter the erythemal response, either the sunburn threshold or the resolution of erythema') while the epidermal lipid mediator profile and immune cell infiltration changed markedly. Erythema was scored by spectrophotometric haemoglobin index, NOT visual MED -- not poolable with the visual-MED studies without an explicit decision. FULL TEXT RETRIEVED AND CHECKED (PMC6902719, Phase 4b): the erythema magnitude is genuinely not reported in the article; the statement is qualitative and the underlying readings sit in supplementary material. Pre-supplementation MED used a geometric series of 10 doses, 8-80 mJ/cm2, upper buttock."
+}

@@ -1,0 +1,262 @@
+{
+  "family_key": "chocolate_2014",
+  "family_label": "High- vs low-flavanol chocolate 30 g/day, 12 weeks",
+  "design": "rct_parallel",
+  "research_group": null,
+  "institution": "Institute of Nutrition and Functional Foods (INAF)",
+  "country": "Canada",
+  "registry_id": null,
+  "n_randomised": null,
+  "studies": [
+    {
+      "pubmed_id": "24970388",
+      "report_role": "primary_outcome_report",
+      "title": "Chocolate flavanols and skin photoprotection: a parallel, double-blind, randomized clinical trial",
+      "pub_year": 2014,
+      "journal": "Nutr J",
+      "doi": null,
+      "pmcid": "PMC4082621",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "hfc",
+      "arm_label": "High-flavanol chocolate 30 g/day",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "whole_food",
+        "product_name": "High-flavanol chocolate, 30 g/day",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "FLAVANOL",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "24970388",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED change from baseline",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": 84.0,
+          "value_type": "mean_change_from_baseline",
+          "quantity": {
+            "value": 0.0252,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2 / Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.1099,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs low-flavanol control; no significant between-group difference",
+          "protocol_key": "nbuvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "24970388",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED change over washout",
+          "timepoint_label": "15 weeks (post-washout)",
+          "timepoint_days": 105.0,
+          "value_type": "mean_change_from_baseline",
+          "quantity": {
+            "value": -0.0248,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.1145,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "mean difference vs LFC -0.0417",
+          "protocol_key": "nbuvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "washout timepoint, not the intervention endpoint"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "lfc",
+      "arm_label": "Low-flavanol chocolate 30 g/day",
+      "arm_role": "active_comparator",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "whole_food",
+        "product_name": "Low-flavanol chocolate, 30 g/day",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "FLAVANOL",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "24970388",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED change over washout",
+          "timepoint_label": "15 weeks (post-washout)",
+          "timepoint_days": null,
+          "value_type": "mean_change_from_baseline",
+          "quantity": {
+            "value": 0.0168,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.1698,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "nbuvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "washout timepoint, not the intervention endpoint"
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "nbuvb",
+      "source_type": "narrowband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": "Durham erythema dose tester",
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": 311.0,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "NULL primary result: high-flavanol chocolate had no effect on MED at 6, 9 or 12 weeks versus low-flavanol control. Both groups increased similarly. Per-arm n not captured during extraction. Comparator is low-flavanol chocolate, not an inert placebo."
+}

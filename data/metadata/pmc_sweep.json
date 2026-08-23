@@ -1,0 +1,104 @@
+[
+  {
+    "pmid": "36099100",
+    "pmcid": "PMC9463890",
+    "year": "2022",
+    "title": "Comparison of UVC Sensitivity and Dectin-2 Expression Between Malignant and Non-malignant Cells.",
+    "design": "uncontrolled/other",
+    "numeric": false,
+    "classes": [
+      "vitamin_CE"
+    ],
+    "license": "gold"
+  },
+  {
+    "pmid": "33491323",
+    "pmcid": "PMC8451851",
+    "year": "2021",
+    "title": "Almond consumption increased UVB resistance in healthy Asian women.",
+    "design": "RCT/controlled",
+    "numeric": false,
+    "classes": [
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "license": "hybrid"
+  },
+  {
+    "pmid": "31797305",
+    "pmcid": "PMC6994571",
+    "year": "2020",
+    "title": "Prospective Evaluation of the Efficacy of a Food Supplement in Increasing Photoprotection and Improving Selective Markers Related to Skin Photo-Ageing.",
+    "design": "uncontrolled/other",
+    "numeric": false,
+    "classes": [
+      "carotenoid",
+      "polyphenol",
+      "botanical_extract",
+      "other_micronutrient"
+    ],
+    "license": "gold"
+  },
+  {
+    "pmid": "31601842",
+    "pmcid": "PMC6787198",
+    "year": "2019",
+    "title": "Pomegranate Juice and Extract Consumption Increases the Resistance to UVB-induced Erythema and Changes the Skin Microbiome in Healthy Women: a Randomized Controlled Trial.",
+    "design": "RCT/controlled",
+    "numeric": true,
+    "classes": [
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "license": "gold"
+  },
+  {
+    "pmid": "31518521",
+    "pmcid": "PMC6902719",
+    "year": "2019",
+    "title": "Dynamics of the human skin mediator lipidome in response to dietary \u03c9-3 fatty acid supplementation.",
+    "design": "uncontrolled/other",
+    "numeric": false,
+    "classes": [
+      "omega3",
+      "omega6_pufa"
+    ],
+    "license": "hybrid"
+  },
+  {
+    "pmid": "25741399",
+    "pmcid": "PMC4345929",
+    "year": "2015",
+    "title": "Safety and Efficacy of Oral Polypodium leucotomos Extract in Healthy Adult Subjects.",
+    "design": "RCT/controlled",
+    "numeric": false,
+    "classes": [
+      "botanical_extract"
+    ],
+    "license": null
+  },
+  {
+    "pmid": "22849563",
+    "pmcid": "PMC4556114",
+    "year": "2013",
+    "title": "Benefits of oral Polypodium Leucotomos extract in MM high-risk patients.",
+    "design": "uncontrolled/other",
+    "numeric": true,
+    "classes": [
+      "botanical_extract"
+    ],
+    "license": "green"
+  },
+  {
+    "pmid": "687504",
+    "pmcid": "PMC1429458",
+    "year": "1978",
+    "title": "The effects of indomethacin on arachidonic acid and prostaglandins e2 and f2alpha levels in human skin 24 h after u.v.B and u.v.C irradiation.",
+    "design": "uncontrolled/other",
+    "numeric": false,
+    "classes": [
+      "omega6_pufa"
+    ],
+    "license": "bronze"
+  }
+]

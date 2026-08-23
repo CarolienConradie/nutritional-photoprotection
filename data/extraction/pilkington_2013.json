@@ -1,0 +1,317 @@
+{
+  "family_key": "pilkington_2013",
+  "family_label": "EPA-rich n-3 PUFA 5 g/day vs control lipid, 12 weeks",
+  "design": "rct_parallel",
+  "research_group": "Rhodes / Photobiology Unit",
+  "institution": "University of Manchester",
+  "country": "United Kingdom",
+  "registry_id": null,
+  "n_randomised": 79,
+  "studies": [
+    {
+      "pubmed_id": "23364005",
+      "report_role": "primary_outcome_report",
+      "title": "Randomized controlled trial of oral omega-3 PUFA in solar-simulated radiation-induced suppression of human cutaneous immune responses",
+      "pub_year": 2013,
+      "journal": "Am J Clin Nutr",
+      "doi": "10.3945/ajcn.112.049494",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    },
+    {
+      "pubmed_id": "24311515",
+      "report_role": "companion_report",
+      "title": "Impact of EPA ingestion on COX- and LOX-mediated eicosanoid synthesis in skin with and without a pro-inflammatory UVR challenge",
+      "pub_year": 2014,
+      "journal": "Mol Nutr Food Res",
+      "doi": "10.1002/mnfr.201300405",
+      "pmcid": "PMC4377077",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    },
+    {
+      "pubmed_id": "27572109",
+      "report_role": "companion_report",
+      "title": "Effect of oral eicosapentaenoic acid on epidermal Langerhans cell numbers and PGD2 production in UVR-exposed human skin",
+      "pub_year": 2016,
+      "journal": "Exp Dermatol",
+      "doi": "10.1111/exd.13177",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "n3_5g",
+      "arm_label": "n-3 PUFA lipid 5 g/day (70% EPA, 10% DHA)",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": 40,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": "I-II",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 2,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "EPA-rich lipid 5 g/day",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 3.5,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "5 g/day lipid x 70% EPA = 3.5 g/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "DHA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 0.5,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "5 g/day lipid x 10% DHA = 0.5 g/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "23364005",
+          "outcome_domain": "immune_function",
+          "outcome_name": "Reduction in SSR photoimmunosuppression vs control (nickel CHS)",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 6.9,
+            "unit": "% absolute difference",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "ci95",
+          "dispersion_value": null,
+          "ci_low": -2.1,
+          "ci_high": 15.9,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "n-3 vs control, all SSR doses pooled; NOT statistically significant",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "23364005",
+          "outcome_domain": "immune_function",
+          "outcome_name": "Reduction in SSR photoimmunosuppression vs control at 3.8 J/cm2",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 11.0,
+            "unit": "% absolute difference",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "ci95",
+          "dispersion_value": null,
+          "ci_low": 0.5,
+          "ci_high": 21.4,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "n-3 vs control at 3.8 J/cm2 SSR",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "24311515",
+          "outcome_domain": "lipid_mediator",
+          "outcome_name": "Skin PGE2:PGE3 ratio, UVR-exposed",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": null,
+          "value_type": "ratio",
+          "quantity": {
+            "value": 12.0,
+            "unit": "ratio",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs control 54:1",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "27572109",
+          "outcome_domain": "immune_function",
+          "outcome_name": "Epidermal Langerhans cell number after UVR",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "NULL result: no between-group effect; no estimate given",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "no between-group effect of EPA",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "control_lipid",
+      "arm_label": "Control lipid 5 g/day",
+      "arm_role": "placebo_control",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": 33,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "placebo",
+        "product_name": "Control lipid",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "ssr",
+      "source_type": "solar_simulated",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "THREE publications, ONE trial. Primary outcome is photoimmunosuppression, not MED, so this trial contributes nothing to the erythema synthesis despite being the largest in the set. Included for H5 (biological response without an erythema change)."
+}

@@ -1,0 +1,295 @@
+{
+  "family_key": "almond_2021",
+  "family_label": "Almonds vs pretzels (isocaloric), 12 weeks",
+  "design": "rct_parallel",
+  "research_group": null,
+  "institution": null,
+  "country": "United States",
+  "registry_id": null,
+  "n_randomised": 39,
+  "studies": [
+    {
+      "pubmed_id": "33491323",
+      "report_role": "primary_outcome_report",
+      "title": "Almond consumption increased UVB resistance in healthy Asian women",
+      "pub_year": 2021,
+      "journal": "J Cosmet Dermatol",
+      "doi": null,
+      "pmcid": "PMC8451851",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "almond",
+      "arm_label": "One serving of almonds daily",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 18,
+      "n_analysed": 18,
+      "n_male": 0,
+      "n_female": 18,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "whole_food",
+        "product_name": "Almonds, 1.5 oz (246 kcal) daily",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase4b_fulltext_extraction",
+            "extraction_date": "2026-08-22",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "VIT_E",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "33491323",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 415.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table / Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 64.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 18,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "33491323",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": 84.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 487.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table / Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 59.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 18,
+          "p_value": 0.006,
+          "p_value_operator": "=",
+          "comparison": "+18.7 (SD 19.2)% vs baseline; pretzel arm +1.8 (SD 11.1)%",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "pretzel",
+      "arm_label": "One serving of pretzels daily (isocaloric)",
+      "arm_role": "active_comparator",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 21,
+      "n_analysed": 21,
+      "n_male": 0,
+      "n_female": 21,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "whole_food",
+        "product_name": "Pretzels, 1.8 oz (200 kcal) daily",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase4b_fulltext_extraction",
+            "extraction_date": "2026-08-22",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "TOTAL_FAT",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "33491323",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 415.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table / Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 67.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 21,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "33491323",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": 84.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 421.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table / Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 67.0,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 21,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "narrowband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": "inner arm"
+    }
+  ],
+  "notes": "Controlled with an isocaloric snack comparator and both arms fully reported. Active arm +18.7%, comparator +1.8%. Population is healthy Asian women; more skin type IV participants in the almond arm, a baseline imbalance the authors note."
+}

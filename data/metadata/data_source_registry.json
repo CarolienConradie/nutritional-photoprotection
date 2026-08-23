@@ -1,0 +1,42 @@
+[
+  {
+    "source": "PubMed (NCBI E-utilities)",
+    "access": "public API, no key required",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "role": "primary human evidence discovery",
+    "status": "harvested",
+    "records": 2111,
+    "retrieved": "2026-08-19",
+    "notes": "ESearch+ESummary+EFetch; raw payloads retained in data/raw/pubmed/"
+  },
+  {
+    "source": "NCBI GEO (gds)",
+    "access": "public API",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/",
+    "role": "molecular mechanism datasets",
+    "status": "registry built; matrices not yet downloaded",
+    "records": 130,
+    "retrieved": "2026-08-19",
+    "notes": "GSE86406 is the only human in-vivo ORAL nutrient x UV transcriptome found"
+  },
+  {
+    "source": "USDA FoodData Central",
+    "access": "public bulk CSV + API",
+    "url": "https://fdc.nal.usda.gov/download-datasets",
+    "role": "food-level nutrient composition",
+    "status": "endpoint verified HTTP 200; not yet downloaded",
+    "records": null,
+    "retrieved": "2026-08-19",
+    "notes": "FoodData_Central_csv_2025-04-24.zip reachable"
+  },
+  {
+    "source": "NHANES 2021-2023 (DR1TOT_L)",
+    "access": "public XPT download",
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DR1TOT_L.xpt",
+    "role": "population dietary context",
+    "status": "downloaded and verified",
+    "records": 8860,
+    "retrieved": "2026-08-19",
+    "notes": "All 19 target fatty-acid/antioxidant variables present incl. DR1TP182/183/204/205/226"
+  }
+]

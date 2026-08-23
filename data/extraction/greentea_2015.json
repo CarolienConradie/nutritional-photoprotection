@@ -1,0 +1,339 @@
+{
+  "family_key": "greentea_2015",
+  "family_label": "Green tea catechins + vitamin C vs placebo, 12 weeks",
+  "design": "rct_parallel",
+  "research_group": "Rhodes / Photobiology Unit",
+  "institution": "Salford Royal Hospital, Manchester",
+  "country": "United Kingdom",
+  "registry_id": "NCT01032031",
+  "n_randomised": 50,
+  "studies": [
+    {
+      "pubmed_id": "26178731",
+      "report_role": "primary_outcome_report",
+      "title": "A randomized controlled trial of green tea catechins in protection against ultraviolet radiation-induced cutaneous inflammation",
+      "pub_year": 2015,
+      "journal": "Am J Clin Nutr",
+      "doi": null,
+      "pmcid": "PMC4548173",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    },
+    {
+      "pubmed_id": "35279873",
+      "report_role": "companion_report",
+      "title": "Ultraviolet radiation-induced degradation of dermal extracellular matrix and protection by green tea catechins: a randomized controlled trial",
+      "pub_year": 2022,
+      "journal": "Br J Dermatol",
+      "doi": null,
+      "pmcid": "PMC9320810",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "gtc",
+      "arm_label": "GTC 1080 mg/day + vitamin C",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 25,
+      "n_analysed": 25,
+      "n_male": 6,
+      "n_female": 19,
+      "mean_age": 36.0,
+      "sd_age": 13.6,
+      "fitzpatrick_reported": "I-II",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 2,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "Green tea catechins 540 mg + vitamin C 50 mg, twice daily",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "CATECHIN",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 1080.0,
+              "unit": "mg/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "high",
+                "derivation_note": "540 mg twice daily = 1080 mg/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_C",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 100.0,
+              "unit": "mg/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase3b_fulltext_extraction",
+                "extraction_date": "2026-08-21",
+                "confidence": "high",
+                "derivation_note": "50 mg twice daily = 100 mg/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "26178731",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "median",
+          "quantity": {
+            "value": 28.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2 / Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "iqr",
+          "dispersion_value": null,
+          "ci_low": 12.0,
+          "ci_high": 48.0,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "active vs placebo, non-significant",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "26178731",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": 84.0,
+          "value_type": "median",
+          "quantity": {
+            "value": 28.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2 / Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "iqr",
+          "dispersion_value": null,
+          "ci_low": 20.0,
+          "ci_high": 28.0,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "active vs placebo, non-significant",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "35279873",
+          "outcome_domain": "photoaging",
+          "outcome_name": "Dermal area covered by collagen fibres, 3x MED UVR",
+          "timepoint_label": "baseline",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 46.3,
+            "unit": "% dermal area",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 9.1,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.001,
+          "p_value_operator": "<",
+          "comparison": "vs unexposed skin 51.8 (SD 8.2); UVR effect, not intervention effect",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "placebo",
+      "arm_label": "Placebo",
+      "arm_role": "placebo_control",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 25,
+      "n_analysed": 25,
+      "n_male": 7,
+      "n_female": 18,
+      "mean_age": 35.0,
+      "sd_age": 12.3,
+      "fitzpatrick_reported": "I-II",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 2,
+      "intervention": {
+        "intervention_type": "placebo",
+        "product_name": "Placebo",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 12.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase3b_fulltext_extraction",
+            "extraction_date": "2026-08-21",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "26178731",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "median",
+          "quantity": {
+            "value": 28.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2 / Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "iqr",
+          "dispersion_value": null,
+          "ci_low": 7.0,
+          "ci_high": 48.0,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "active vs placebo, non-significant",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "26178731",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "12 weeks",
+          "timepoint_days": 84.0,
+          "value_type": "median",
+          "quantity": {
+            "value": 20.0,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2 / Results",
+              "extraction_method": "manual",
+              "extractor": "phase3b_fulltext_extraction",
+              "extraction_date": "2026-08-21",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "iqr",
+          "dispersion_value": null,
+          "ci_low": 20.0,
+          "ci_high": 28.0,
+          "n_analysed": 25,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "active vs placebo, non-significant",
+          "protocol_key": "ssr",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "ssr",
+      "source_type": "solar_simulated",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": "upper buttock"
+    }
+  ],
+  "notes": "TWO publications, ONE trial (NCT01032031 confirmed in both). PMID 35279873 reports dermal extracellular matrix outcomes from the same 50 participants and uses MED only as a challenge dose, not as an outcome. Primary MED result is NULL."
+}

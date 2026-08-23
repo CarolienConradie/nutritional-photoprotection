@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# Raw downloads are NOT committed. Every one of them is re-fetchable by the
+# scripts in scripts/ and src/ingestion/, which is the point of the pipeline:
+# the repository carries the code and the derived evidence, not 98 MB of
+# third-party payloads whose licences we do not control.
+#   data/raw/pubmed   -> scripts/pubmed_search.py, pubmed_fetch_abstracts.py
+#   data/raw/geo      -> scripts/geo_search.py, run_phase5_molecular.py
+#   data/raw/fulltext -> scripts/fetch_pmc_fulltext.py
+#   data/external     -> NHANES, see docs
+# ---------------------------------------------------------------------------
+data/raw/
+data/external/
+*.xpt
+*.XPT
+*.gz
+*.pdf
+
+# Derived caches
+data/interim_screening.json
+data/corpus_screened.json
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.log

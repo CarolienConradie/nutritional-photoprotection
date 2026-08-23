@@ -1,0 +1,339 @@
+{
+  "family_key": "vitaox_2020",
+  "family_label": "VitAox Ultra multi-antioxidant supplement, open single-arm, 84 days",
+  "design": "uncontrolled_before_after",
+  "research_group": null,
+  "institution": null,
+  "country": "Spain",
+  "registry_id": null,
+  "n_randomised": 30,
+  "studies": [
+    {
+      "pubmed_id": "31797305",
+      "report_role": "primary_outcome_report",
+      "title": "Prospective Evaluation of the Efficacy of a Food Supplement in Increasing Photoprotection and Improving Selective Markers Related to Skin Photo-Ageing",
+      "pub_year": 2020,
+      "journal": "Dermatol Ther (Heidelb)",
+      "doi": null,
+      "pmcid": "PMC6994571",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "vitaox",
+      "arm_label": "VitAox Ultra",
+      "arm_role": "single_arm_baseline",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 30,
+      "n_analysed": 30,
+      "n_male": 2,
+      "n_female": 28,
+      "mean_age": 55.6,
+      "sd_age": null,
+      "fitzpatrick_reported": "I-III",
+      "fitzpatrick_min": 1,
+      "fitzpatrick_max": 3,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "VitAox Ultra",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 84.0,
+          "unit": "days",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase4b_fulltext_extraction",
+            "extraction_date": "2026-08-22",
+            "confidence": "high",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "VIT_A",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_C",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_D",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "VIT_E",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "SELENIUM",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "LYCOPENE",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "LUTEIN",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "CATECHIN",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "POLYPODIUM",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "POLYPHENOL",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Table 1",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "31797305",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 38.1,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Table 2",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 30,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "baseline reported without dispersion"
+        },
+        {
+          "reported_in_pmid": "31797305",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED percent change",
+          "timepoint_label": "84 days",
+          "timepoint_days": 84.0,
+          "value_type": "percent_change_from_baseline",
+          "quantity": {
+            "value": 8.1,
+            "unit": "%",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 30,
+          "p_value": 0.001,
+          "p_value_operator": "<",
+          "comparison": "vs baseline; +1.5% at T14, +3.0% T28, +6.1% T56",
+          "protocol_key": "uvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "uncontrolled single-arm design; ten-component intervention"
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_other_timepoint",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 20.0,
+      "body_site": "back"
+    }
+  ],
+  "notes": "OPEN, single-arm, no control. Ten active ingredients (vitamins A, C, D3, E, selenium, lycopene, lutein, green tea, Polypodium and grape extracts) — no effect can be attributed to any one. Reported +8.1% MED at day 84."
+}

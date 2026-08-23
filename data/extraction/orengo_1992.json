@@ -1,0 +1,162 @@
+{
+  "family_key": "orengo_1992",
+  "family_label": "Fish oil vs placebo, 4 weeks",
+  "design": "rct_parallel",
+  "research_group": null,
+  "institution": null,
+  "country": "United States",
+  "registry_id": null,
+  "n_randomised": 20,
+  "studies": [
+    {
+      "pubmed_id": "1417068",
+      "report_role": "primary_outcome_report",
+      "title": "Influence of fish oil supplementation on the minimal erythema dose in humans",
+      "pub_year": 1992,
+      "journal": "Arch Dermatol Res",
+      "doi": null,
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "fish_oil",
+      "arm_label": "Fish oil supplement",
+      "arm_role": "active_intervention",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "isolated_supplement",
+        "product_name": "Fish oil",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 4.0,
+          "unit": "weeks",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "not stated in abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "1417068",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "4 weeks",
+          "timepoint_days": 28.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": null,
+            "unit": null,
+            "provenance": {
+              "value_class": "not_reported",
+              "source_locator": "no point estimate given; direction only",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "none",
+          "dispersion_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs placebo",
+          "protocol_key": "uvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "no point estimate or dispersion in abstract; full text required"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "arm_key": "placebo",
+      "arm_label": "Placebo",
+      "arm_role": "placebo_control",
+      "population_type": "healthy_volunteer",
+      "n_allocated": null,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "placebo",
+        "product_name": null,
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": null,
+        "components": [],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "Dose not stated in abstract. MED reported only as 'a small but statistically significant increase' -- no point estimate, so no synthesis row can be created."
+}

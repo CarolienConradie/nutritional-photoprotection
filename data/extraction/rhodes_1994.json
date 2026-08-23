@@ -1,0 +1,286 @@
+{
+  "family_key": "rhodes_1994",
+  "family_label": "Fish oil 10 g/day, open label, 3-6 months",
+  "design": "uncontrolled_before_after",
+  "research_group": "Rhodes / Photobiology Unit",
+  "institution": "University of Manchester",
+  "country": "United Kingdom",
+  "registry_id": null,
+  "n_randomised": 15,
+  "studies": [
+    {
+      "pubmed_id": "8040603",
+      "report_role": "primary_outcome_report",
+      "title": "Dietary fish-oil supplementation in humans reduces UVB-erythemal sensitivity but increases epidermal lipid peroxidation",
+      "pub_year": 1994,
+      "journal": "J Invest Dermatol",
+      "doi": "10.1111/1523-1747.ep12392604",
+      "pmcid": null,
+      "open_access": false,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "fish_oil_10g",
+      "arm_label": "Fish oil 10 g/day",
+      "arm_role": "single_arm_baseline",
+      "population_type": "healthy_volunteer",
+      "n_allocated": 15,
+      "n_analysed": null,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "multi_component_supplement",
+        "product_name": "Fish oil 10 g/day (18% EPA, 12% DHA)",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": 6.0,
+          "unit": "months",
+          "provenance": {
+            "value_class": "reported",
+            "source_locator": "Abstract",
+            "extraction_method": "manual",
+            "extractor": "phase3_abstract_extraction",
+            "extraction_date": "2026-08-19",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "EPA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 1.8,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "10 g/day fish oil x 18% EPA = 1.8 g/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          },
+          {
+            "nutrient_code": "DHA",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": 1.2,
+              "unit": "g/day",
+              "provenance": {
+                "value_class": "derived",
+                "source_locator": "Abstract",
+                "extraction_method": "manual",
+                "extractor": "phase3_abstract_extraction",
+                "extraction_date": "2026-08-19",
+                "confidence": "medium",
+                "derivation_note": "10 g/day fish oil x 12% DHA = 1.2 g/day",
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "8040603",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 18.9,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 13.9,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs baseline",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "8040603",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "6 months",
+          "timepoint_days": 182.6,
+          "value_type": "mean",
+          "quantity": {
+            "value": 41.1,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 16.6,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs baseline",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "8040603",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "post-washout 10 weeks",
+          "timepoint_days": 252.6,
+          "value_type": "mean",
+          "quantity": {
+            "value": 23.1,
+            "unit": "mJ/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 4.9,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": "vs baseline",
+          "protocol_key": "uvb",
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": "washout timepoint; not the intervention endpoint"
+        },
+        {
+          "reported_in_pmid": "8040603",
+          "outcome_domain": "skin_fatty_acid_composition",
+          "outcome_name": "Epidermal total omega-3 (% total fatty acids)",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 24.2,
+            "unit": "% total fatty acids",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "se",
+          "dispersion_value": 3.9,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs baseline 1.8 (SEM 0.4)",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "8040603",
+          "outcome_domain": "oxidative_stress",
+          "outcome_name": "TBARS in irradiated skin",
+          "timepoint_label": "3 months",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 18.5,
+            "unit": "A532/g skin",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Abstract",
+              "extraction_method": "manual",
+              "extractor": "phase3_abstract_extraction",
+              "extraction_date": "2026-08-19",
+              "confidence": "medium",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "se",
+          "dispersion_value": 2.6,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": null,
+          "p_value": 0.01,
+          "p_value_operator": "<",
+          "comparison": "vs baseline 6.0 (SEM 0.3); INCREASED on fish oil",
+          "protocol_key": null,
+          "use_in_synthesis": false,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "No concurrent control. Reported increased epidermal lipid peroxidation (TBARS) alongside the raised MED -- reduced erythema did not mean reduced oxidative damage."
+}

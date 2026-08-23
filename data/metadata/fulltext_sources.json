@@ -1,0 +1,451 @@
+{
+  "28399620": {
+    "title": "Efficacy and safety of S-acyl glutathione 2% cream vs. placebo against UVB-induced erythema: a rando",
+    "year": "2019",
+    "nutrient_classes": [
+      "botanical_extract",
+      "other_micronutrient"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "closed",
+    "unpaywall_url": null,
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.23736/S0392-0488.17.05603-6",
+    "fetch_url": null,
+    "host": null,
+    "version": null
+  },
+  "41838346": {
+    "title": "Changes in ultraviolet a radiation-induced thymidine dimers and erythema after oral nicotinamide or ",
+    "year": "2026",
+    "nutrient_classes": [
+      "botanical_extract",
+      "other_micronutrient"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://doi.org/10.1007/s43630-026-00884-2",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": "cc-by",
+    "doi": "10.1007/s43630-026-00884-2",
+    "fetch_url": "https://doi.org/10.1007/s43630-026-00884-2",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "41182568": {
+    "title": "Changes in ultraviolet B radiation-induced DNA damage and erythema after oral nicotinamide and polyp",
+    "year": "2025",
+    "nutrient_classes": [
+      "botanical_extract",
+      "other_micronutrient"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://link.springer.com/content/pdf/10.1007/s43630-025-00807-7.pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": "cc-by",
+    "doi": "10.1007/s43630-025-00807-7",
+    "fetch_url": "https://link.springer.com/content/pdf/10.1007/s43630-025-00807-7.pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "35279873": {
+    "title": "Ultraviolet radiation-induced degradation of dermal extracellular matrix and protection by green tea",
+    "year": "2022",
+    "nutrient_classes": [
+      "vitamin_CE",
+      "polyphenol"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://doi.org/10.1111/ced.15179",
+    "pmcid": "PMC9320810",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.1111/ced.15179",
+    "fetch_url": "https://doi.org/10.1111/ced.15179",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "35037373": {
+    "title": "Avocado Consumption Increased Skin Elasticity and Firmness in Women - A Pilot Study.",
+    "year": "2022",
+    "nutrient_classes": [
+      "carotenoid",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.14717",
+    "pmcid": "PMC9786235",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by-nc",
+    "doi": "10.1111/jocd.14717",
+    "fetch_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.14717",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "33491323": {
+    "title": "Almond consumption increased UVB resistance in healthy Asian women.",
+    "year": "2021",
+    "nutrient_classes": [
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.13946",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": "cc-by-nc-nd",
+    "doi": "10.1111/jocd.13946",
+    "fetch_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jocd.13946",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "29941810": {
+    "title": "The Protective Role of Astaxanthin for UV-Induced Skin Deterioration in Healthy People-A Randomized,",
+    "year": "2018",
+    "nutrient_classes": [
+      "carotenoid"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://www.mdpi.com/2072-6643/10/7/817/pdf?version=1529917512",
+    "pmcid": "PMC6073124",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.3390/nu10070817",
+    "fetch_url": "https://www.mdpi.com/2072-6643/10/7/817/pdf?version=1529917512",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "29877227": {
+    "title": "Effects of Dietary Paprika Xanthophylls on Ultraviolet Light-Induced Skin Damage: A Double-Blind Pla",
+    "year": "2018",
+    "nutrient_classes": [
+      "carotenoid",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://www.jstage.jst.go.jp/article/jos/67/7/67_ess17265/_pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.5650/jos.ess17265",
+    "fetch_url": "https://www.jstage.jst.go.jp/article/jos/67/7/67_ess17265/_pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "29614719": {
+    "title": "A Specific Melon Concentrate Exhibits Photoprotective Effects from Antioxidant Activity in Healthy A",
+    "year": "2018",
+    "nutrient_classes": [
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://www.mdpi.com/2072-6643/10/4/437/pdf?version=1525346053",
+    "pmcid": "PMC5946222",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.3390/nu10040437",
+    "fetch_url": "https://www.mdpi.com/2072-6643/10/4/437/pdf?version=1525346053",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "26178731": {
+    "title": "A randomized controlled trial of green tea catechins in protection against ultraviolet radiation-ind",
+    "year": "2015",
+    "nutrient_classes": [
+      "vitamin_CE",
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://academic.oup.com/ajcn/article-pdf/102/3/608/23756550/ajcn107995.pdf",
+    "pmcid": "PMC4548173",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.3945/ajcn.115.107995",
+    "fetch_url": "https://academic.oup.com/ajcn/article-pdf/102/3/608/23756550/ajcn107995.pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "24970388": {
+    "title": "Chocolate flavanols and skin photoprotection: a parallel, double-blind, randomized clinical trial.",
+    "year": "2014",
+    "nutrient_classes": [
+      "polyphenol"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://nutritionj.biomedcentral.com/counter/pdf/10.1186/1475-2891-13-66",
+    "pmcid": "PMC4082621",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.1186/1475-2891-13-66",
+    "fetch_url": "https://nutritionj.biomedcentral.com/counter/pdf/10.1186/1475-2891-13-66",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "19735513": {
+    "title": "Eating chocolate can significantly protect the skin from UV light.",
+    "year": "2009",
+    "nutrient_classes": [
+      "polyphenol"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "bronze",
+    "unpaywall_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1473-2165.2009.00448.x",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1111/j.1473-2165.2009.00448.x",
+    "fetch_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1473-2165.2009.00448.x",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "12013192": {
+    "title": "UVB photoprotection with antioxidants: effects of oral therapy with d-alpha-tocopherol and ascorbic ",
+    "year": "2002",
+    "nutrient_classes": [
+      "vitamin_CE"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://doi.org/10.1080/000155502753600830",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1080/000155502753600830",
+    "fetch_url": "https://doi.org/10.1080/000155502753600830",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "9870553": {
+    "title": "Modulation of UV-light-induced skin inflammation by D-alpha-tocopherol and L-ascorbic acid: a clinic",
+    "year": "1998",
+    "nutrient_classes": [
+      "vitamin_CE"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "closed",
+    "unpaywall_url": null,
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1016/s0891-5849(98)00132-4",
+    "fetch_url": null,
+    "host": null,
+    "version": null
+  },
+  "9448204": {
+    "title": "Protective effect against sunburn of combined systemic ascorbic acid (vitamin C) and d-alpha-tocophe",
+    "year": "1998",
+    "nutrient_classes": [
+      "vitamin_CE"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "closed",
+    "unpaywall_url": null,
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1016/s0190-9622(98)70537-7",
+    "fetch_url": null,
+    "host": null,
+    "version": null
+  },
+  "9361129": {
+    "title": "Topical or oral administration with an extract of Polypodium leucotomos prevents acute sunburn and p",
+    "year": "1997",
+    "nutrient_classes": [
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "closed",
+    "unpaywall_url": null,
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1111/j.1600-0781.1997.tb00108.x",
+    "fetch_url": null,
+    "host": null,
+    "version": null
+  },
+  "40218997": {
+    "title": "Effects of Eight-Week Supplementation Containing Red Orange and Polypodium leucotomos Extracts on UV",
+    "year": "2025",
+    "nutrient_classes": [
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://www.mdpi.com/2072-6643/17/7/1240/pdf?version=1743586543",
+    "pmcid": "PMC11990338",
+    "epmc_open_access": true,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": true,
+    "license": "cc-by",
+    "doi": "10.3390/nu17071240",
+    "fetch_url": "https://www.mdpi.com/2072-6643/17/7/1240/pdf?version=1743586543",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "31601842": {
+    "title": "Pomegranate Juice and Extract Consumption Increases the Resistance to UVB-induced Erythema and Chang",
+    "year": "2019",
+    "nutrient_classes": [
+      "polyphenol",
+      "botanical_extract"
+    ],
+    "numeric_in_abstract": true,
+    "unpaywall_status": "gold",
+    "unpaywall_url": "https://www.nature.com/articles/s41598-019-50926-2.pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": "cc-by",
+    "doi": "10.1038/s41598-019-50926-2",
+    "fetch_url": "https://www.nature.com/articles/s41598-019-50926-2.pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "20861405": {
+    "title": "Randomised controlled trial analysing supplementation with 250 versus 500 units of vitamin D3, sun e",
+    "year": "2011",
+    "nutrient_classes": [
+      "vitamin_D"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "green",
+    "unpaywall_url": "https://adc.bmj.com/content/archdischild/96/1/91.full.pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1136/adc.2009.178301",
+    "fetch_url": "https://adc.bmj.com/content/archdischild/96/1/91.full.pdf",
+    "host": "repository",
+    "version": "submittedVersion"
+  },
+  "32072695": {
+    "title": "Orally administered mixed carotenoids protect human skin against ultraviolet A-induced skin pigmenta",
+    "year": "2020",
+    "nutrient_classes": [
+      "carotenoid"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "hybrid",
+    "unpaywall_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/phpp.12541",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": "cc-by-nc",
+    "doi": "10.1111/phpp.12541",
+    "fetch_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/phpp.12541",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "21525260": {
+    "title": "Green tea polyphenols provide photoprotection, increase microcirculation, and modulate skin properti",
+    "year": "2011",
+    "nutrient_classes": [
+      "carotenoid",
+      "polyphenol"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "bronze",
+    "unpaywall_url": "https://www.sciencedirect.com/science/article/pii/S0022316622029698/pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.3945/jn.110.136465",
+    "fetch_url": "https://www.sciencedirect.com/science/article/pii/S0022316622029698/pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "16702322": {
+    "title": "Long-term ingestion of high flavanol cocoa provides photoprotection against UV-induced erythema and ",
+    "year": "2006",
+    "nutrient_classes": [
+      "polyphenol"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "bronze",
+    "unpaywall_url": "https://www.sciencedirect.com/science/article/pii/S002231662208289X/pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1093/jn/136.6.1565",
+    "fetch_url": "https://www.sciencedirect.com/science/article/pii/S002231662208289X/pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  },
+  "20522274": {
+    "title": "UK Food Standards Agency Workshop Report: an investigation of the relative contributions of diet and",
+    "year": "2010",
+    "nutrient_classes": [
+      "vitamin_D"
+    ],
+    "numeric_in_abstract": false,
+    "unpaywall_status": "bronze",
+    "unpaywall_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E733B4D24ADE7A8F98B6DF9677DE90B4/S0007114510002138a.pdf/div-class-title-uk-food-standards-agency-workshop-report-an-investigation-of-the-relative-contributions-of-diet-and-sunlight-to-vitamin-d-status-div.pdf",
+    "pmcid": null,
+    "epmc_open_access": false,
+    "in_epmc_oa_subset": false,
+    "has_full_text_xml": false,
+    "license": null,
+    "doi": "10.1017/S0007114510002138",
+    "fetch_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E733B4D24ADE7A8F98B6DF9677DE90B4/S0007114510002138a.pdf/div-class-title-uk-food-standards-agency-workshop-report-an-investigation-of-the-relative-contributions-of-diet-and-sunlight-to-vitamin-d-status-div.pdf",
+    "host": "publisher",
+    "version": "publishedVersion"
+  }
+}

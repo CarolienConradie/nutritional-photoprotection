@@ -1,0 +1,168 @@
+{
+  "family_key": "polypodium_2013",
+  "family_label": "Oral Polypodium leucotomos in melanoma high-risk patients, before/after",
+  "design": "uncontrolled_before_after",
+  "research_group": null,
+  "institution": null,
+  "country": "Spain",
+  "registry_id": null,
+  "n_randomised": 61,
+  "studies": [
+    {
+      "pubmed_id": "22849563",
+      "report_role": "primary_outcome_report",
+      "title": "Benefits of oral Polypodium Leucotomos extract in MM high-risk patients",
+      "pub_year": 2013,
+      "journal": "J Eur Acad Dermatol Venereol",
+      "doi": null,
+      "pmcid": "PMC4556114",
+      "open_access": true,
+      "funding_source": null,
+      "conflicts_of_interest": null
+    }
+  ],
+  "arms": [
+    {
+      "arm_key": "ple",
+      "arm_label": "Oral Polypodium leucotomos extract",
+      "arm_role": "single_arm_baseline",
+      "population_type": "skin_cancer_history",
+      "n_allocated": 61,
+      "n_analysed": 61,
+      "n_male": null,
+      "n_female": null,
+      "mean_age": null,
+      "sd_age": null,
+      "fitzpatrick_reported": null,
+      "fitzpatrick_min": null,
+      "fitzpatrick_max": null,
+      "intervention": {
+        "intervention_type": "botanical_extract",
+        "product_name": "Polypodium leucotomos extract",
+        "manufacturer": null,
+        "delivery_format": null,
+        "duration": {
+          "value": null,
+          "unit": null,
+          "provenance": {
+            "value_class": "not_reported",
+            "source_locator": "Methods",
+            "extraction_method": "manual",
+            "extractor": "phase4b_fulltext_extraction",
+            "extraction_date": "2026-08-22",
+            "confidence": "medium",
+            "derivation_note": null,
+            "notes": null
+          }
+        },
+        "components": [
+          {
+            "nutrient_code": "POLYPODIUM",
+            "is_active_ingredient": true,
+            "daily_dose": {
+              "value": null,
+              "unit": null,
+              "provenance": {
+                "value_class": "not_reported",
+                "source_locator": "Methods",
+                "extraction_method": "manual",
+                "extractor": "phase4b_fulltext_extraction",
+                "extraction_date": "2026-08-22",
+                "confidence": "medium",
+                "derivation_note": null,
+                "notes": null
+              }
+            },
+            "notes": null
+          }
+        ],
+        "compliance_method": null,
+        "notes": null
+      },
+      "outcomes": [
+        {
+          "reported_in_pmid": "22849563",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "baseline",
+          "timepoint_days": 0.0,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.124,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.04,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 61,
+          "p_value": null,
+          "p_value_operator": "=",
+          "comparison": null,
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        },
+        {
+          "reported_in_pmid": "22849563",
+          "outcome_domain": "erythema_threshold",
+          "outcome_name": "MED",
+          "timepoint_label": "post-treatment",
+          "timepoint_days": null,
+          "value_type": "mean",
+          "quantity": {
+            "value": 0.161,
+            "unit": "J/cm2",
+            "provenance": {
+              "value_class": "reported",
+              "source_locator": "Results",
+              "extraction_method": "manual",
+              "extractor": "phase4b_fulltext_extraction",
+              "extraction_date": "2026-08-22",
+              "confidence": "high",
+              "derivation_note": null,
+              "notes": null
+            }
+          },
+          "dispersion_type": "sd",
+          "dispersion_value": 0.047,
+          "ci_low": null,
+          "ci_high": null,
+          "n_analysed": 61,
+          "p_value": 0.05,
+          "p_value_operator": "<",
+          "comparison": "vs baseline 0.123-0.124 J/cm2; no control arm",
+          "protocol_key": "uvb",
+          "use_in_synthesis": true,
+          "synthesis_exclusion_reason": null
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "uv_protocols": [
+    {
+      "protocol_key": "uvb",
+      "source_type": "broadband_uvb",
+      "erythema_scoring": "visual_med_24h",
+      "lamp_model": null,
+      "wavelength_min_nm": null,
+      "wavelength_max_nm": null,
+      "peak_wavelength_nm": null,
+      "irradiance": null,
+      "reading_time_hours": 24.0,
+      "body_site": null
+    }
+  ],
+  "notes": "Single-arm before/after in MELANOMA HIGH-RISK PATIENTS, not healthy volunteers — an indirectness concern. MED rose 0.124 -> 0.161 J/cm2 (p<0.05) with no control arm."
+}

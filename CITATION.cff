@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Nutritional Photoprotection Intelligence (NPI)"
+message: "If you use this analysis, please cite it and the underlying primary studies."
+type: software
+authors:
+  - family-names: Conradie
+    given-names: Carolien
+abstract: >-
+  An evidence synthesis examining whether dietary fatty-acid composition and
+  antioxidant intake are associated with human resistance to UV-induced erythema,
+  measured as minimal erythema dose. Combines a systematic PubMed screen, a
+  provenance-tracked extraction database, a stratified descriptive synthesis and a
+  molecular analysis of human skin UV transcriptomes.
+keywords:
+  - minimal erythema dose
+  - photoprotection
+  - evidence synthesis
+  - omega-3
+  - antioxidants
+  - reproducible research
+license: MIT
+date-released: "2026-08-23"
