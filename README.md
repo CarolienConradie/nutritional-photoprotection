@@ -2,7 +2,7 @@
 
 > What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?
 
-**Status: Phases 1–5 complete.** No application code yet.
+**Status: Phases 1–7 complete.**
 Start with [`reports/generated/PHASE1_feasibility_report.md`](reports/generated/PHASE1_feasibility_report.md).
 
 ## What this project is
@@ -302,6 +302,32 @@ induction is harder to explain away than a subtle inflammatory endpoint.
 transcriptional signature and an oral nutrient produced none. This does *not* show nutrients are
 inert — `kendall_2019` found lipid-mediator changes without an erythema change, so effects can
 exist below the threshold of both erythema and a 41-sample array.
+
+---
+
+## Phase 6 — Machine learning: a documented refusal
+
+`reports/generated/PHASE6_ml_feasibility.md`. A random forest **does** beat the mean under
+leave-one-study-out validation (R² = 0.52). Ablation shows why that is not a result: the signal
+sits in `duration_days` and `is_controlled`, which encode study design, not biology. The two
+uncontrolled fish-oil trials ran longest and reported the largest changes, so duration is a
+proxy for *which study a row came from*. The model rediscovers the Phase 4 design gradient and
+would publish `duration_days` as its top feature — read as "longer supplementation works
+better", which the data does not support. Dropping any one of 13 rows moves R² between 0.20 and
+0.64. **No predictive model is reported.**
+
+## Phase 7 — API and dashboard (minimal)
+
+A read-only FastAPI service over the evidence database, plus a single-page dashboard. Every
+number on the page is a live query, so the dashboard cannot drift from the analysis.
+
+```bash
+python3 -m uvicorn api.main:app --port 8137 --reload
+# then open http://localhost:8137
+```
+
+Endpoints: `/api/overview`, `/api/effects`, `/api/trials`, `/api/design-gradient`,
+`/api/molecular`, `/api/nutrients`.
 
 ---
 
