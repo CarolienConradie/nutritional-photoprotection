@@ -1,0 +1,54 @@
+{
+  "generated": "2026-08-23",
+  "framework": "docs/evidence_grading.md",
+  "grades": [
+    {
+      "question": "Do oral antioxidant / botanical interventions increase MED?",
+      "grade": "Limited",
+      "basis": "6 controlled between-arm estimates from 5 trials; 2 of 5 approximation-free estimates exclude zero.",
+      "downgrades": "Imprecision (most intervals span zero); risk of bias (the two significant results carry a baseline skin-type imbalance and open-label assessment respectively); small-study bias implied by the design gradient."
+    },
+    {
+      "question": "Does omega-3 supplementation increase MED?",
+      "grade": "Very limited",
+      "basis": "0 controlled between-arm effects are computable for any fatty-acid trial. The evidence is three uncontrolled before/after studies plus one controlled trial whose comparator MED is not reported.",
+      "downgrades": "Risk of bias (no concurrent control in the studies with data); indirectness (two used photosensitive patients); the largest reported effect is a confounded multi-ingredient formula."
+    },
+    {
+      "question": "Is dietary linoleic acid associated with UV sensitivity?",
+      "grade": "Insufficient evidence",
+      "basis": "0 linoleic-acid intervention components exist in the database. A dedicated search returned no human trial manipulating dietary linoleic acid with an erythema outcome.",
+      "downgrades": "Not applicable \u2014 the trials have not been done. This is not evidence of no effect."
+    },
+    {
+      "question": "Does the omega-6:omega-3 ratio affect UV tolerance?",
+      "grade": "Insufficient evidence",
+      "basis": "No trial reports the ratio in both arms; no trial varies both exposures.",
+      "downgrades": "Not applicable \u2014 untestable with existing human data."
+    },
+    {
+      "question": "Does reported MED gain depend on study design rather than nutrient?",
+      "grade": "Moderate",
+      "basis": "Median MED change falls monotonically across design strata (+70.7% uncontrolled, +15.3% controlled active arms, -1.5% control arms) and was independently rediscovered by a regressor in Phase 6.",
+      "downgrades": "Few arms per stratum; design is confounded with nutrient class and with duration in this corpus, so the gradient is consistent with, but not proof of, small-study bias."
+    },
+    {
+      "question": "Does UV produce a reproducible transcriptional response in human skin?",
+      "grade": "Strong",
+      "basis": "1,960 probes at FDR<0.05 in GSE86406, replicating in 3 independent contrasts across two further cohorts and platforms, with sunscreen and sub-erythemal controls at chance.",
+      "downgrades": "None material for this question. Note it is a mechanistic claim, not a clinical one."
+    },
+    {
+      "question": "Do oral nutrients alter the UV molecular response even without an erythema change? (H5)",
+      "grade": "Conflicting",
+      "basis": "GSE86406 shows 0 probes changed by oral vitamin D, with its canonical target gene CYP24A1 not induced; the source publication reports reduced TNF and iNOS by targeted assay. Separately, kendall_2019 reports lipid-mediator changes without an erythema change.",
+      "downgrades": "One dataset, one nutrient, one timepoint, n=41; conservative Welch tests rather than limma; array and targeted protein assays are not interchangeable."
+    },
+    {
+      "question": "Are clinical-trial nutrient exposures achievable through ordinary food?",
+      "grade": "Moderate",
+      "basis": "NHANES 2021-2023 (n=8,860): median EPA+DHA intake 0.012 g/day, 95th percentile 0.336 g/day, against trial doses of 4-5 g/day.",
+      "downgrades": "Single-day dietary recall underestimates habitual intake of episodically consumed foods such as oily fish."
+    }
+  ]
+}

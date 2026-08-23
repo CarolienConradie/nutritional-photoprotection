@@ -355,6 +355,27 @@ Endpoints: `/api/overview`, `/api/effects`, `/api/trials`, `/api/design-gradient
 
 ---
 
+## Evidence grades
+
+Every conclusion carries a grade, generated from the database against criteria in
+[`docs/evidence_grading.md`](docs/evidence_grading.md) so a grade cannot drift from its
+evidence. Full detail: `reports/generated/EVIDENCE_GRADES.md`.
+
+| Question | Grade |
+|---|---|
+| Does UV produce a reproducible transcriptional response in human skin? | **Strong** |
+| Does reported MED gain depend on study design rather than nutrient? | **Moderate** |
+| Are clinical-trial nutrient exposures achievable through ordinary food? | **Moderate** |
+| Do oral antioxidant / botanical interventions increase MED? | **Limited** |
+| Does omega-3 supplementation increase MED? | **Very limited** |
+| Do oral nutrients alter the UV molecular response without an erythema change? (H5) | **Conflicting** |
+| Is dietary linoleic acid associated with UV sensitivity? | **Insufficient evidence** |
+| Does the omega-6:omega-3 ratio affect UV tolerance? | **Insufficient evidence** |
+
+*Insufficient evidence* means the trials have not been done. It is not evidence of no effect.
+
+---
+
 ## Disclaimer
 
 This project is an analysis of scientific evidence and is **not medical advice**. Reduced erythema

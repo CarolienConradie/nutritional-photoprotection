@@ -114,6 +114,12 @@ def replication():
     return _report("phase5b_replication.json")
 
 
+@app.get("/api/grades")
+def grades():
+    """Evidence grade for every conclusion. Criteria: docs/evidence_grading.md"""
+    return _report("evidence_grades.json")
+
+
 @app.get("/api/nutrients")
 def nutrients():
     return q("""

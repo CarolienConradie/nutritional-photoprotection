@@ -61,6 +61,12 @@
      diet as a substitute for established UV protection.</div>
 </header>
 
+<h2>What the evidence supports <span class="n">every conclusion, graded</span></h2>
+<p class="lede">Grades are generated from the database against published criteria, so a grade
+   cannot drift from the evidence behind it. <em>Insufficient evidence</em> means the trials
+   have not been done — it is not evidence of no effect.</p>
+<div class="panel"><div id="grades"></div></div>
+
 <h2>Evidence base</h2>
 <p class="lede">The database counts participants per <em>trial</em>, not per publication.
    Companion papers reporting one experiment are grouped, which is what the highlighted figure
@@ -263,7 +269,24 @@ async function replication(){
     ` That makes the vitamin D null more informative: the assay demonstrably detects a real
       effect in the same tissue, and detects nothing from the nutrient.`;
 }
-Promise.all([overview(),effects(),gradient(),trials(),molecular(),replication()])
+const GRADE_COLOR={'Strong':'var(--pos)','Moderate':'var(--pos)','Limited':'var(--muted)',
+  'Very limited':'var(--warn)','Conflicting':'var(--warn)','Insufficient evidence':'var(--warn)'};
+async function grades(){
+  const d=await get('/api/grades');
+  document.getElementById('grades').innerHTML=(d.grades||[]).map(g=>`
+    <div style="padding:13px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">
+        <span style="font-weight:600;color:${GRADE_COLOR[g.grade]||'var(--ink)'};
+              font-size:13px;min-width:150px">${g.grade}</span>
+        <span style="flex:1;min-width:260px">${g.question}</span></div>
+      <div class="note" style="margin-top:6px">${g.basis}</div>
+      <div class="note" style="margin-top:3px;font-style:italic">Downgraded for: ${g.downgrades}</div>
+    </div>`).join('')
+    +`<p class="note" style="margin-top:14px">Criteria: <code>docs/evidence_grading.md</code>.
+      Minimal erythema dose is a surrogate outcome — it is not skin cancer risk, and reduced
+      erythema is not reduced DNA damage.</p>`;
+}
+Promise.all([grades(),overview(),effects(),gradient(),trials(),molecular(),replication()])
   .catch(e=>{document.querySelector('.wrap').insertAdjacentHTML('beforeend',
     `<div class="disclaimer" style="border-color:#b3261e">Failed to load: ${e.message}.
      Is PostgreSQL running and <code>npi_dev</code> populated?</div>`);});
