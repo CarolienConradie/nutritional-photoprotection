@@ -303,6 +303,30 @@ transcriptional signature and an oral nutrient produced none. This does *not* sh
 inert — `kendall_2019` found lipid-mediator changes without an erythema change, so effects can
 exist below the threshold of both erythema and a 41-sample array.
 
+### Phase 5b — does the UV signature replicate?
+
+A single dataset showing "UV moves a lot, vitamin D moves nothing" is only as good as that
+dataset. The UV half is testable against independent cohorts, and holds.
+
+| Dataset | Platform | Contrast | Same direction | ρ |
+|---|---|---|---|---|
+| GSE45493 | GPL6480 | UVB 30 mJ/cm² vs control | **79.8%** | 0.50 |
+| GSE22083 | GPL96 | 1 MED ssR vs unexposed | **75.8%** | 0.48 |
+| GSE45493 | GPL6480 | UVA1 vs control | 74.3% | 0.40 |
+| GSE22083 | GPL96 | 1 MED ssA (UVB removed) | 59.9% | 0.16 |
+| GSE22083 | GPL96 | **1 MED ssR through sunscreen** | **49.2%** | 0.00 |
+| GSE22083 | GPL96 | 0.1 MED ssR (sub-erythemal) | 46.2% | −0.02 |
+
+The 726-gene signature reproduces across two independent cohorts on two other platforms
+(binomial p = 4×10⁻⁵³), and the specificity controls behave exactly as they should:
+**sunscreen abolishes it** (49.2%, chance), and a **sub-erythemal dose produces none of it**
+(46.2%). A signature that appears with erythemal UVB, vanishes under sunscreen and vanishes
+below the erythema threshold is behaving like UV biology, not a batch effect.
+
+This does not replicate the *vitamin D* null — no second human dataset pairs an oral nutrient
+with a UV challenge and a transcriptome. But it does mean the assay demonstrably detects a real
+effect in the same tissue while detecting nothing from the nutrient.
+
 ---
 
 ## Phase 6 — Machine learning: a documented refusal

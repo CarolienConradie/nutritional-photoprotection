@@ -89,6 +89,16 @@
 <div class="grid" id="mol-stats"></div>
 <div class="panel" style="margin-top:12px"><div id="mol-genes"></div></div>
 
+<h2>Replication <span class="n">does the UV signature hold up elsewhere?</span></h2>
+<p class="lede">The UV signature from GSE86406, tested against two independent cohorts on two
+   other array platforms. Concordance is the share of signature genes moving the same way;
+   50% is chance. The sunscreen and sub-erythemal arms are the specificity controls.</p>
+<div class="panel"><table id="repl"><thead><tr>
+  <th>Dataset</th><th>Contrast</th><th class="num">n</th><th class="num">Genes</th>
+  <th class="num">Same direction</th><th class="num">&rho;</th><th></th>
+</tr></thead><tbody></tbody></table></div>
+<p class="note" id="repl-note"></p>
+
 <footer>
   <div>Generated from PostgreSQL <code>npi_dev</code>. Full method and limitations in
     <code>reports/generated/</code>. Source publications are cited by PMID throughout and
@@ -231,7 +241,29 @@ async function molecular(){
     </div>`;
 }
 
-Promise.all([overview(),effects(),gradient(),trials(),molecular()])
+async function replication(){
+  const d=await get('/api/replication'); const rows=(d.replications||[]).filter(r=>!r.insufficient);
+  document.querySelector('#repl tbody').innerHTML=rows.map(r=>{
+    const pct=r.concordance_pct, chance=pct<58;
+    const tag=chance?'<span class="tag null">at chance</span>'
+        :(pct>70?'<span class="tag sig">replicates</span>':'<span class="tag">partial</span>');
+    return `<tr><td><code>${r.dataset}</code></td>
+      <td>${r.contrast.split(': ')[1]}</td>
+      <td class="num">${r.n_a} v ${r.n_b}</td><td class="num">${r.shared_genes}</td>
+      <td class="num" style="color:${chance?'var(--muted)':'var(--pos)'}">${pct}%</td>
+      <td class="num">${r.spearman_rho}</td><td>${tag}</td></tr>`;}).join('');
+  const ss=rows.find(r=>/SUNSCREEN/.test(r.contrast));
+  document.getElementById('repl-note').innerHTML=
+    `Signature = ${d.signature_genes} genes changed by UV in GSE86406.
+     The signature reproduces at an erythemal UVB dose in both independent cohorts` +
+    (ss?`, and <strong>collapses to ${ss.concordance_pct}% — chance — when the same dose is
+     delivered through sunscreen</strong>. A signature that appears with UVB, vanishes under
+     sunscreen and vanishes below the erythema threshold is behaving like UV biology, not a
+     batch effect.`:'.') +
+    ` That makes the vitamin D null more informative: the assay demonstrably detects a real
+      effect in the same tissue, and detects nothing from the nutrient.`;
+}
+Promise.all([overview(),effects(),gradient(),trials(),molecular(),replication()])
   .catch(e=>{document.querySelector('.wrap').insertAdjacentHTML('beforeend',
     `<div class="disclaimer" style="border-color:#b3261e">Failed to load: ${e.message}.
      Is PostgreSQL running and <code>npi_dev</code> populated?</div>`);});

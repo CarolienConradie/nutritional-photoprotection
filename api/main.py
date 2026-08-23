@@ -108,6 +108,12 @@ def molecular():
             "top_up": top, "top_down": bottom}
 
 
+@app.get("/api/replication")
+def replication():
+    """Does the GSE86406 UV signature reproduce on independent cohorts and platforms?"""
+    return _report("phase5b_replication.json")
+
+
 @app.get("/api/nutrients")
 def nutrients():
     return q("""
