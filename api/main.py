@@ -133,6 +133,78 @@ def nutrients():
         GROUP BY 1,2 ORDER BY 3 DESC, 1""")
 
 
+@app.get("/api/foods")
+def foods(nutrient: str = "EPA", limit: int = 25, search: str | None = None):
+    """Top foods per 100 g for a nutrient, optionally filtered by name."""
+    return q("""
+        SELECT f.description, f.food_category, fn.nutrient_code,
+               fn.amount_per_100g, fn.unit
+        FROM ref.food_nutrients fn JOIN ref.foods f USING (fdc_id)
+        WHERE fn.nutrient_code = %s
+          AND (%s IS NULL OR f.description ILIKE '%%' || %s || '%%')
+        ORDER BY fn.amount_per_100g DESC LIMIT %s""",
+        (nutrient, search, search, min(limit, 200)))
+
+
+@app.get("/api/foods/combined")
+def foods_combined(limit: int = 20):
+    """Foods ranked by combined EPA+DHA, with the daily portion matching a 4 g/day trial dose."""
+    return q("""
+        SELECT f.description, f.food_category,
+               sum(fn.amount_per_100g) AS epa_dha_g_per_100g,
+               round(100 * 4.0 / nullif(sum(fn.amount_per_100g), 0)) AS grams_for_4g_dose
+        FROM ref.food_nutrients fn JOIN ref.foods f USING (fdc_id)
+        WHERE fn.nutrient_code IN ('EPA','DHA')
+        GROUP BY 1,2 HAVING sum(fn.amount_per_100g) > 0
+        ORDER BY 3 DESC LIMIT %s""", (min(limit, 100),))
+
+
+@app.get("/api/population")
+def population():
+    """NHANES intake percentiles beside the doses used in the trials."""
+    intake = q("""SELECT p.*, n.display_name, n.nutrient_class
+                  FROM ref.population_intake p JOIN ref.nutrients n USING (nutrient_code)
+                  ORDER BY n.nutrient_class, p.nutrient_code""")
+    doses = q("""
+        SELECT c.nutrient_code, tf.family_key, c.daily_dose_std_value AS dose,
+               c.daily_dose_std_unit AS unit
+        FROM lit.intervention_components c
+        JOIN lit.interventions i USING (intervention_id)
+        JOIN lit.study_arms a USING (arm_id)
+        JOIN lit.trial_families tf USING (trial_family_id)
+        WHERE c.daily_dose_std_value IS NOT NULL AND a.arm_role <> 'placebo_control'
+        ORDER BY c.nutrient_code, c.daily_dose_std_value DESC""")
+    return {"intake": intake, "trial_doses": doses}
+
+
+@app.get("/api/nutrient-outcomes")
+def nutrient_outcomes(cls: str | None = None):
+    """Arms grouped by nutrient class, with their MED change. Powers the nutrient pages."""
+    return q("""
+        WITH ep AS (
+          SELECT a.arm_id, tf.family_key, a.arm_key, a.arm_role, tf.design,
+                 max(o.std_value) FILTER (WHERE o.timepoint_label='baseline')  AS med_baseline,
+                 max(o.std_value) FILTER (WHERE o.timepoint_label<>'baseline') AS med_post
+          FROM lit.outcomes o
+          JOIN lit.study_arms a USING (arm_id)
+          JOIN lit.trial_families tf USING (trial_family_id)
+          WHERE o.outcome_domain='erythema_threshold' AND o.use_in_synthesis
+          GROUP BY 1,2,3,4,5)
+        SELECT ep.*, string_agg(DISTINCT c.nutrient_code, '+' ORDER BY c.nutrient_code) AS nutrients,
+               string_agg(DISTINCT n.nutrient_class, ',') AS classes,
+               CASE WHEN ep.med_baseline > 0
+                    THEN round(((ep.med_post-ep.med_baseline)/ep.med_baseline*100)::numeric,1)
+               END AS pct_change
+        FROM ep
+        LEFT JOIN lit.interventions i ON i.arm_id = ep.arm_id
+        LEFT JOIN lit.intervention_components c ON c.intervention_id = i.intervention_id
+        LEFT JOIN ref.nutrients n ON n.nutrient_code = c.nutrient_code
+        WHERE (%s IS NULL OR n.nutrient_class = %s)
+        GROUP BY ep.arm_id, ep.family_key, ep.arm_key, ep.arm_role, ep.design,
+                 ep.med_baseline, ep.med_post
+        ORDER BY pct_change DESC NULLS LAST""", (cls, cls))
+
+
 app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 
 
