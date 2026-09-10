@@ -169,19 +169,19 @@
       "synthesis": 0
     },
     {
-      "domain": "lipid_mediator",
-      "rows": 2,
-      "with_estimate": 1,
-      "synthesis": 0
-    },
-    {
       "domain": "inflammatory_mediator",
       "rows": 2,
       "with_estimate": 1,
       "synthesis": 0
     },
     {
-      "domain": "skin_fatty_acid_composition",
+      "domain": "lipid_mediator",
+      "rows": 2,
+      "with_estimate": 1,
+      "synthesis": 0
+    },
+    {
+      "domain": "dna_damage",
       "rows": 1,
       "with_estimate": 1,
       "synthesis": 0
@@ -193,13 +193,13 @@
       "synthesis": 0
     },
     {
-      "domain": "photoaging",
+      "domain": "skin_fatty_acid_composition",
       "rows": 1,
       "with_estimate": 1,
       "synthesis": 0
     },
     {
-      "domain": "dna_damage",
+      "domain": "photoaging",
       "rows": 1,
       "with_estimate": 1,
       "synthesis": 0

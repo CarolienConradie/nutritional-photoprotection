@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-21",
+  "generated": "2026-09-10",
   "source": "PostgreSQL npi_dev (lit.search_queries, lit.records, lit.screening_decisions)",
   "identification": {
     "queries_executed": 20,
@@ -15,8 +15,8 @@
       "no_nutritional_exposure": 773,
       "no_uv_outcome": 380,
       "animal_study": 58,
-      "topical_route": 17,
       "no_human_participants": 17,
+      "topical_route": 17,
       "route_unclear": 12
     }
   },

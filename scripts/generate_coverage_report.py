@@ -52,7 +52,7 @@ def main() -> int:
                                 JOIN lit.study_arms a USING (arm_id) WHERE o.use_in_synthesis""")
 
     designs = rows(cur, """SELECT design, count(*), coalesce(sum(n_randomised),0)
-                           FROM lit.trial_families GROUP BY 1 ORDER BY 2 DESC""")
+                           FROM lit.trial_families GROUP BY 1 ORDER BY 2 DESC, 1""")
     per_trial = rows(cur, """
         SELECT tf.family_key, tf.design, tf.n_randomised,
                count(DISTINCT s.study_id), count(DISTINCT a.arm_id),
@@ -77,13 +77,13 @@ def main() -> int:
         SELECT outcome_domain, count(*),
                count(*) FILTER (WHERE original_value IS NOT NULL),
                count(*) FILTER (WHERE use_in_synthesis)
-        FROM lit.outcomes GROUP BY 1 ORDER BY 2 DESC""")
+        FROM lit.outcomes GROUP BY 1 ORDER BY 2 DESC, 1""")
     excl = rows(cur, """
         SELECT synthesis_exclusion_reason, count(*) FROM lit.outcomes
         WHERE NOT use_in_synthesis AND synthesis_exclusion_reason IS NOT NULL
-        GROUP BY 1 ORDER BY 2 DESC""")
+        GROUP BY 1 ORDER BY 2 DESC, 1""")
     prov = rows(cur, """SELECT value_class, confidence, count(*)
-                        FROM lit.value_provenance GROUP BY 1,2 ORDER BY 3 DESC""")
+                        FROM lit.value_provenance GROUP BY 1,2 ORDER BY 3 DESC, 1, 2""")
     missing = rows(cur, """
         SELECT 'trial: n_randomised', count(*) FILTER (WHERE n_randomised IS NULL), count(*)
         FROM lit.trial_families

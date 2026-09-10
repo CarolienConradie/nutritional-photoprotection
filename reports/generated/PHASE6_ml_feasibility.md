@@ -1,6 +1,6 @@
 # Phase 6 — Machine Learning: why no model is reported
 
-Generated 2026-08-23 by `scripts/run_phase6_ml_feasibility.py`.
+Generated 2026-09-10 by `scripts/run_phase6_ml_feasibility.py`.
 
 The brief asks for machine learning **only if the dataset is large enough**. It is not,
 but the reason turned out to be more interesting than sample size alone, so this
@@ -39,9 +39,9 @@ Rows from one trial are correlated, so validation holds out whole trials
 |---|---|---|---|
 | mean baseline | 13 | 29.0 | -0.226 |
 | ridge | 13 | 25.1 | 0.249 |
-| random forest | 13 | 16.8 | 0.521 |
+| random forest | 13 | 16.0 | 0.537 |
 
-The random forest reaches **R² = 0.521** where predicting the training mean
+The random forest reaches **R² = 0.537** where predicting the training mean
 scores -0.226. Taken at face value that looks like a working predictive model.
 It is not. The next two sections are why.
 
@@ -49,13 +49,13 @@ It is not. The next two sections are why.
 
 | feature set | R² (random forest) | MAE |
 |---|---|---|
-| all viable features | 0.521 | 16.8 |
-| without med_baseline | 0.648 | 14.3 |
-| without is_active | 0.504 | 17.1 |
-| without design flag (is_controlled) | 0.458 | 17.5 |
-| duration_days alone | 0.442 | 18.4 |
-| is_controlled alone | 0.299 | 19.7 |
-| n_components alone | -0.082 | 25.3 |
+| all viable features | 0.537 | 16.0 |
+| without med_baseline | 0.666 | 13.6 |
+| without is_active | 0.529 | 16.2 |
+| without design flag (is_controlled) | 0.506 | 16.4 |
+| duration_days alone | 0.445 | 18.6 |
+| is_controlled alone | 0.318 | 19.2 |
+| n_components alone | -0.085 | 25.3 |
 
 Removing `med_baseline` and `is_active` **improves** performance, so neither is the
 source. The signal sits in `duration_days` and `is_controlled` — and those encode
@@ -79,7 +79,7 @@ gradient directly and with an interpretable estimate.
 ## And it is not stable
 
 Dropping any single row from the 13 available moves cross-validated R²
-between **-0.099** and **0.595** — a threefold swing from one observation.
+between **-0.132** and **0.628** — a threefold swing from one observation.
 No conclusion that moves that much under the removal of one data point should be
 reported as a finding.
 

@@ -1,6 +1,6 @@
 # Phase 4 — Stratified Descriptive Synthesis
 
-Generated 2026-08-23 by `scripts/run_phase4_synthesis.py` (pipeline `npi-effects-1.0`). Every figure is computed from the database.
+Generated 2026-09-10 by `scripts/run_phase4_synthesis.py` (pipeline `npi-effects-1.0`). Every figure is computed from the database.
 
 ## Why this is not a pooled meta-analysis
 

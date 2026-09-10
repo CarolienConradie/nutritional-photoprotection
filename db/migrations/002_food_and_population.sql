@@ -36,3 +36,11 @@ CREATE TABLE IF NOT EXISTS ref.population_intake (
 COMMENT ON TABLE ref.population_intake IS
   'NHANES intake percentiles. Single-day recall understates habitual intake of episodically
    eaten foods such as oily fish, so p95/p99 for EPA and DHA should be read as a lower bound.';
+-- The NHANES loader derives EPA_DHA per respondent before taking percentiles (summing the
+-- separate percentiles of EPA and DHA is not the percentile of their sum), then writes it to
+-- ref.population_intake -- which the foreign key above requires to exist in ref.nutrients
+-- first. It is deliberately left without an nhanes_variable: no single NHANES column reports
+-- it, which is the whole reason it is derived.
+INSERT INTO ref.nutrients (nutrient_code, display_name, nutrient_class, canonical_unit, synonyms)
+VALUES ('EPA_DHA','EPA + DHA (long-chain omega-3)','omega3_pufa','g/day',ARRAY[]::text[])
+ON CONFLICT (nutrient_code) DO NOTHING;

@@ -76,28 +76,28 @@ Counts are intervention components, so a fish-oil trial contributes both EPA and
 |---|---|---|---|
 | erythema_threshold | 45 | 40 | 31 |
 | immune_function | 4 | 2 | 0 |
-| lipid_mediator | 2 | 1 | 0 |
 | inflammatory_mediator | 2 | 1 | 0 |
-| skin_fatty_acid_composition | 1 | 1 | 0 |
-| oxidative_stress | 1 | 1 | 0 |
-| photoaging | 1 | 1 | 0 |
+| lipid_mediator | 2 | 1 | 0 |
 | dna_damage | 1 | 1 | 0 |
+| oxidative_stress | 1 | 1 | 0 |
+| skin_fatty_acid_composition | 1 | 1 | 0 |
+| photoaging | 1 | 1 | 0 |
 
 ### Why outcomes were excluded from synthesis
 
 | reason | rows |
 |---|---|
-| washout timepoint, not the intervention endpoint | 2 |
 | confounded multi-component intervention; sensitivity analysis only | 2 |
 | interim timepoint; D34 is the endpoint | 2 |
-| no point estimate or dispersion in abstract; full text required | 1 |
+| washout timepoint, not the intervention endpoint | 2 |
 | baseline reported without dispersion | 1 |
-| point estimate not extracted; second full-text pass required | 1 |
-| washout timepoint; not the intervention endpoint | 1 |
-| uncontrolled single-arm design; ten-component intervention | 1 |
+| case series n=3; no numeric threshold data | 1 |
 | control-arm values not reported in abstract; full text required for a between-arm effect size | 1 |
 | explicit NULL reported without a point estimate; direction extractable, magnitude is not | 1 |
-| case series n=3; no numeric threshold data | 1 |
+| no point estimate or dispersion in abstract; full text required | 1 |
+| point estimate not extracted; second full-text pass required | 1 |
+| uncontrolled single-arm design; ten-component intervention | 1 |
+| washout timepoint; not the intervention endpoint | 1 |
 
 ## The synthesis set in full
 

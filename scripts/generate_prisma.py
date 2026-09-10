@@ -13,7 +13,7 @@ def main() -> int:
     cur.execute("SELECT count(*) FROM lit.records")
     n_records, = cur.fetchone()
     cur.execute("""SELECT decision, reason_code, count(*) FROM lit.screening_decisions
-                   WHERE stage='title_abstract' GROUP BY 1,2""")
+                   WHERE stage='title_abstract' GROUP BY 1,2 ORDER BY 1,2""")
     inc, excl = 0, {}
     for decision, reason, n in cur.fetchall():
         if decision == "include": inc += n

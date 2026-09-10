@@ -39,6 +39,10 @@ WITH base AS (
   WHERE o.outcome_domain = 'erythema_threshold' AND o.use_in_synthesis
   GROUP BY 1,2,3,4,5,6,7,8,9,10,11,12)
 SELECT * FROM base WHERE med_baseline IS NOT NULL AND med_post IS NOT NULL
+-- Deterministic row order. The models are seeded, but a bootstrap draws against the
+-- order it is given, so without this the reported R2 depends on the database's physical
+-- row layout -- and this is the report arguing a model should not be trusted.
+ORDER BY family_key, arm_key
 """
 
 FEATURES = ["n_analysed", "fitzpatrick_min", "mean_age", "duration_days",
