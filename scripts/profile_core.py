@@ -1,6 +1,6 @@
 """Profile the core extraction candidates: nutrient class, design, sample size, open access."""
 from __future__ import annotations
-import json, re, csv, collections, pathlib
+import json, re, csv, collections
 
 core=json.load(open("data/core_candidates.json"))
 CLASSES=[("omega3",r"omega[- ]?3|\bn-3\b|eicosapentaenoic|docosahexaenoic|\bEPA\b|\bDHA\b|fish oil|alpha[- ]linolenic"),

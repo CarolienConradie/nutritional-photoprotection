@@ -3,6 +3,7 @@ import { Code, Loading, PageHead, Panel, Stat, Table, Tag, Td } from "../compone
 
 type Gene = { gene_symbol: string; log_fold_change: string; adjusted_p_value: string };
 type Mol = {
+  samples: number | null;
   contrasts: Record<string, { significant?: number; n_a?: number; n_b?: number;
                               min_adjusted_p?: number }>;
   enrichment_up: { pathway: string; genes_in_pathway?: number; hits_in_pathway?: number;
@@ -40,7 +41,7 @@ export default function Molecular() {
         <Stat value={num(uv.significant)} label={<>probes changed by <strong>UV</strong> (FDR&lt;0.05)</>} highlight />
         <Stat value={num(vd.significant)} label={<>probes changed by <strong>oral vitamin D</strong></>} />
         <Stat value={num(dose.significant)} label="probes with a vitamin D dose-response" />
-        <Stat value="41" label="samples, 3× MED site at 48 h" />
+        <Stat value={num(data.samples)} label="samples, 3× MED site at 48 h" />
       </div>
 
       <h2 className="text-lg font-semibold mt-10 mb-2">The positive control fails</h2>

@@ -24,7 +24,7 @@ warnings.filterwarnings("ignore")
 
 from src.molecular.geo_matrix import parse_series_matrix, annotate_gse86406  # noqa: E402
 from src.molecular.differential import differential_expression, dose_response  # noqa: E402
-from src.molecular.pathways import PATHWAYS, enrichment  # noqa: E402
+from src.molecular.pathways import enrichment  # noqa: E402
 
 PIPELINE = "npi-molecular-1.0"
 MATRIX = "data/raw/geo/matrices/GSE86406_series_matrix.txt.gz"
@@ -285,7 +285,7 @@ def write_report(res, c1, c2, c3, p2g):
           "## Limitations", "",
           "* One dataset, one nutrient (vitamin D), one timepoint, n=41.",
           "* Welch t-test rather than limma/eBayes; conservative, and stated as such.",
-          f"* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes; genes",
+          "* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes; genes",
           "  whose probes lack coordinates (for example `IL6`) cannot be assessed at all.",
           "* Curated pathway sets, not an unbiased genome-wide GO/KEGG screen.",
           "* GSE22083, GSE45493 and GSE85443 are registered in `mol.datasets` but **not yet",

@@ -54,9 +54,9 @@ def parse_series_matrix(path: str, accession: str) -> SeriesMatrix:
     if "Sample_description" in sample_meta:
         design["description"] = sample_meta["Sample_description"][0]
     for i, ch in enumerate(sample_meta.get("Sample_characteristics_ch1", [])):
-        labels = {re.split(r":\s*", v, 1)[0] for v in ch if ":" in v}
+        labels = {re.split(r":\s*", v, maxsplit=1)[0] for v in ch if ":" in v}
         name = labels.pop() if len(labels) == 1 else f"characteristic_{i}"
-        design[name] = [re.split(r":\s*", v, 1)[1] if ":" in v else v for v in ch]
+        design[name] = [re.split(r":\s*", v, maxsplit=1)[1] if ":" in v else v for v in ch]
 
     expr = expr.reindex(columns=[g for g in gsm if g in expr.columns])
     return SeriesMatrix(accession, expr, design.loc[expr.columns], series_meta)
@@ -76,15 +76,16 @@ def annotate_gse86406(design: pd.DataFrame) -> pd.DataFrame:
     d["treated"] = d["irradiated"] & ~t.str.contains(r"_No(?:placebo|\d+KVitD)", regex=True)
 
     def dose(x: str) -> float:
-        if "NoSSRcontrol" in x:
-            return np.nan
+        """Vitamin D dose in IU for a TREATED sample. Only ever called for those."""
         m = re.search(r"(\d+)KVitD", x)
         if not m:
             return 0.0                      # placebo arms
         return float(m.group(1)) * 1000
 
+    # Untreated arms received no vitamin D, hence 0.0; unirradiated controls were not part of
+    # the dosing design at all, hence NaN rather than a dose of zero.
     d["vitd_dose_iu"] = [dose(x) if tr else 0.0
-                         for x, tr in zip(t, d["treated"])]
+                         for x, tr in zip(t, d["treated"], strict=True)]
     d.loc[~d["irradiated"], "vitd_dose_iu"] = np.nan
 
     def group(row):

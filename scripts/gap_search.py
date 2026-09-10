@@ -1,6 +1,6 @@
 """Targeted recall checks: linoleic acid / dietary fat human UV trials, and key author groups."""
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, pathlib, datetime
+import json, sys, time, urllib.parse, urllib.request, pathlib, datetime
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
 RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.date.today().isoformat()
@@ -20,8 +20,9 @@ def eutil(ep,params):
     for a in range(4):
         try:
             with urllib.request.urlopen(f"{BASE}/{ep}.fcgi?{q}",timeout=90) as r: return r.read().decode()
-        except Exception as e:
+        except Exception as e:            # transient NCBI throttling / network
             if a==3: raise
+            print(f"  retry {a+1} ({e})", file=sys.stderr)
             time.sleep(3*(a+1))
 out={}
 for k,term in GAPS.items():

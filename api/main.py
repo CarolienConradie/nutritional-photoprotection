@@ -2,6 +2,10 @@
 
 Every endpoint is a query. Nothing is computed here that is not already in the database or
 in reports/generated/, so the dashboard cannot drift from the analysis.
+
+This service is JSON only. The dashboard is the React app in frontend/, which proxies /api
+here; serving a second, hand-written copy of the UI from this process is exactly the drift
+the module docstring above is about.
 """
 from __future__ import annotations
 
@@ -12,12 +16,9 @@ import pathlib
 import psycopg2
 import psycopg2.extras
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 
 DSN = os.environ.get("NPI_DSN", "dbname=npi_dev")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STATIC = pathlib.Path(__file__).resolve().parent / "static"
 
 app = FastAPI(title="Nutritional Photoprotection Intelligence",
               description="Read-only evidence API. Not medical advice.")
@@ -104,7 +105,8 @@ def molecular():
         FROM mol.differential_expression
         WHERE contrast='C1_irradiated_vs_unirradiated' AND adjusted_p_value < 0.05
         ORDER BY log_fold_change ASC LIMIT 8""")
-    return {"contrasts": r.get("contrasts", {}), "enrichment_up": r.get("enrichment_up", []),
+    return {"dataset": r.get("dataset"), "samples": r.get("samples"),
+            "contrasts": r.get("contrasts", {}), "enrichment_up": r.get("enrichment_up", []),
             "top_up": top, "top_down": bottom}
 
 
@@ -203,11 +205,3 @@ def nutrient_outcomes(cls: str | None = None):
         GROUP BY ep.arm_id, ep.family_key, ep.arm_key, ep.arm_role, ep.design,
                  ep.med_baseline, ep.med_post
         ORDER BY pct_change DESC NULLS LAST""", (cls, cls))
-
-
-app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
-
-
-@app.get("/")
-def index():
-    return FileResponse(str(STATIC / "index.html"))

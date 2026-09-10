@@ -22,7 +22,6 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from src.molecular.geo_matrix import parse_series_matrix, annotate_gse86406  # noqa: E402
 from src.molecular.differential import differential_expression  # noqa: E402
-from src.molecular.pathways import enrichment  # noqa: E402
 
 M = "data/raw/geo/matrices"
 FDR = 0.05

@@ -34,7 +34,15 @@ export default function MetaAnalysis() {
       : "control arm of controlled trial";
     strata[k]?.push(u.effect.value);
   });
-  const median = (a: number[]) => a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN;
+  // Must agree with summarise() in src/meta_analysis/effect_sizes.py, which averages the two
+  // middle values for an even count. Taking the upper one instead would make this table
+  // disagree with the Phase 4 report for any stratum with an even number of arms.
+  const median = (a: number[]) => {
+    if (!a.length) return NaN;
+    const s = [...a].sort((x, y) => x - y);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  };
 
   return (
     <>

@@ -17,7 +17,7 @@ export default function Population() {
   // driven by whether someone ate fish that day the difference is material.
   const combined = data.intake.find((i) => i.nutrient_code === "EPA_DHA");
   const la = data.intake.find((i) => i.nutrient_code === "LA");
-  const medEpaDha = combined ? +combined.p50 : null;
+  const medEpaDha = combined && +combined.p50 > 0 ? +combined.p50 : null;
   const p95EpaDha = combined ? +combined.p95 : null;
   const TRIAL = 4.0;
 
@@ -41,9 +41,11 @@ export default function Population() {
 
       <Panel className="mt-4">
         <p className="text-sm text-[var(--color-muted)] max-w-[82ch]">
-          The omega-3 trials used roughly <strong>{Math.round(TRIAL / (medEpaDha ?? 1))}× the
-          median habitual EPA+DHA intake</strong>, and more than the 99th percentile of the
-          population. Whatever those trials measured, they were measuring a{" "}
+          The omega-3 trials used roughly{" "}
+          <strong>{medEpaDha ? `${Math.round(TRIAL / medEpaDha)}×` : "many times"} the median
+          habitual EPA+DHA intake</strong>{combined && +combined.p99 < TRIAL
+            ? <>, and more than the 99th percentile of the population</>
+            : null}. Whatever those trials measured, they were measuring a{" "}
           <strong>pharmacological dose, not a diet</strong>. Any conclusion drawn from them
           describes a supplement regimen. By contrast linoleic acid — the nutrient the popular
           hypothesis is about — has a median intake of{" "}

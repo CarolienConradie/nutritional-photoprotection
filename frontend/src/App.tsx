@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from "react-router-dom";
+import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import Overview from "./pages/Overview";
 import Evidence from "./pages/Evidence";
 import MetaAnalysis from "./pages/MetaAnalysis";
@@ -66,6 +66,7 @@ export default function App() {
           <Route path="/foods" element={<Foods />} />
           <Route path="/population" element={<Population />} />
           <Route path="/conclusions" element={<Conclusions />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 

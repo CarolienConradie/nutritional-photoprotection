@@ -57,7 +57,6 @@ def main() -> int:
 
     coverage = {f: int(df[f].notna().sum()) for f in FEATURES}
     complete = df.dropna(subset=FEATURES)
-    usable = df.dropna(subset=["target_pct_change"])
 
     # The largest feature set that keeps a workable number of rows
     viable = [f for f in FEATURES if df[f].notna().sum() >= 0.8 * len(df)]

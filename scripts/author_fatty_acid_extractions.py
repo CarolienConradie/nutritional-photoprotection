@@ -10,7 +10,6 @@ The emitted JSON under data/extraction/ is the reviewable artifact.
 from __future__ import annotations
 
 import datetime as dt
-import json
 import pathlib
 import sys
 

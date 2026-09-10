@@ -102,7 +102,7 @@ def main() -> int:
         FROM lit.synthesis_set WHERE outcome_domain='erythema_threshold'
         ORDER BY family_key, timepoint_label""")
 
-    L = [f"# Phase 3 — Dataset Coverage and Missingness", "",
+    L = ["# Phase 3 — Dataset Coverage and Missingness", "",
          f"Generated {today} from PostgreSQL `npi_dev` by `scripts/generate_coverage_report.py`.",
          "Every number is a query result. Nothing is hand-counted.", "",
          "**Scope: the fatty-acid set (abstract-derived) plus the controlled antioxidant/botanical",

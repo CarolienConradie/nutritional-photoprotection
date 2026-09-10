@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApi, num } from "../lib/api";
 import { Loading, PageHead, Panel, Table, Td } from "../components/UI";
 
@@ -17,7 +17,15 @@ const NUTRIENTS = [
 export default function Foods() {
   const [nutrient, setNutrient] = useState("EPA");
   const [search, setSearch] = useState("");
-  const qs = `/api/foods?nutrient=${nutrient}&limit=25${search ? `&search=${encodeURIComponent(search)}` : ""}`;
+  // The query hits an ILIKE '%...%' scan over every food, and useApi clears its data on each
+  // new path, so refetching per keystroke both hammers the database and blanks the table
+  // under the reader's cursor. Settle first, then ask.
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(search), 250);
+    return () => clearTimeout(t);
+  }, [search]);
+  const qs = `/api/foods?nutrient=${nutrient}&limit=25${query ? `&search=${encodeURIComponent(query)}` : ""}`;
   const { data, error } = useApi<Food[]>(qs);
   const { data: combined } = useApi<Combined[]>("/api/foods/combined?limit=12");
 

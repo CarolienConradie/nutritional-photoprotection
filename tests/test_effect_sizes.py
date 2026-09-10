@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import pytest
 
 from src.meta_analysis.effect_sizes import (
-    EffectSize, InsufficientData, hedges_g, iqr_to_sd, mean_difference, ratio_of_means,
+    InsufficientData, hedges_g, iqr_to_sd, mean_difference, ratio_of_means,
     sem_to_sd, summarise, within_arm_percent_change,
 )
 

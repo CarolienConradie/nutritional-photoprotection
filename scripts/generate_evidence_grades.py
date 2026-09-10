@@ -43,7 +43,7 @@ def main() -> int:
         WHERE es.measure='hedges_g' AND tf.family_key IN
           ('rhodes_1994','rhodes_1995','rhodes_2003','orengo_1992','kendall_2019',
            'pilkington_2013','bend_2018','rhodes_1998')""")[0]["n"]
-    p4 = rpt("phase4_effects.json"); p5 = rpt("phase5_molecular.json")
+    p5 = rpt("phase5_molecular.json")
     p5b = rpt("phase5b_replication.json")
     uv_sig = (p5.get("contrasts", {}).get("C1_uv_effect", {}) or {}).get("significant", 0)
     vitd_sig = (p5.get("contrasts", {}).get("C2_vitamin_d_effect", {}) or {}).get("significant")
