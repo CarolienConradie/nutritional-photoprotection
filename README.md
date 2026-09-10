@@ -258,9 +258,15 @@ Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/molecul
 
 ## Reports
 
+Everything in `reports/generated/` is written by a script and can be reproduced by re-running
+it; nothing there should be edited by hand. `reports/authored/` holds the two point-in-time
+documents that were written rather than computed — a dated feasibility narrative and a
+hand-curated screening table carrying human judgement calls in its columns.
+
 | File | Contents |
 |---|---|
-| [`PHASE1_feasibility_report.md`](reports/generated/PHASE1_feasibility_report.md) | Research-data feasibility (sections A–J) |
+| [`PHASE1_feasibility_report.md`](reports/authored/PHASE1_feasibility_report.md) | Research-data feasibility (sections A–J) — *authored* |
+| [`fatty_acid_evidence_table.csv`](reports/authored/fatty_acid_evidence_table.csv) | Phase 1–2 screening table, hand-curated — *authored* |
 | [`PHASE3_coverage_report.md`](reports/generated/PHASE3_coverage_report.md) | Dataset coverage and missingness |
 | [`PHASE4_synthesis.md`](reports/generated/PHASE4_synthesis.md) | Stratified descriptive synthesis |
 | [`PHASE5_molecular.md`](reports/generated/PHASE5_molecular.md) | GSE86406 differential expression |
