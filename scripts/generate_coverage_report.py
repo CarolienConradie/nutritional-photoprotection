@@ -204,7 +204,10 @@ def main() -> int:
 
     pathlib.Path(a.out_md).write_text("\n".join(L) + "\n")
     payload = {"generated": today,
-               "scope": "fatty-acid evidence set only",
+               # Must match the scope line written into the markdown above. The queries
+               # below filter on nothing, so this describes the whole database.
+               "scope": "fatty-acid set (abstract-derived) plus the controlled "
+                        "antioxidant/botanical set (full-text derived)",
                "trials": n_trials, "publications": n_pubs, "arms": n_arms, "outcomes": n_out,
                "participants_per_trial": n_correct, "participants_per_publication": n_naive,
                "open_access_publications": n_open,
