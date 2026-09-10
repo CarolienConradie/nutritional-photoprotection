@@ -1,18 +1,70 @@
-"""Generate docs/data_dictionary.md from the live database, so it cannot drift from the schema."""
-import csv, collections, datetime, sys, pathlib
-SP = pathlib.Path(sys.argv[1]); OUT = pathlib.Path(sys.argv[2])
+"""Generate docs/data_dictionary.md from the live database, so it cannot drift from the schema.
 
-def load(name):
-    with open(SP / name) as f:
-        return list(csv.reader(f, delimiter="\t"))
+Queries the catalogue directly rather than reading a TSV dump someone made by hand: a dump
+is a snapshot, and a snapshot is the thing that drifts. Run it with no arguments after any
+migration.
+"""
+import argparse, collections, datetime, pathlib, re
 
-cols = load("columns.tsv")
-tdesc = {r[0]: r[1] for r in load("tabledesc.tsv") if len(r) > 1}
-enums = {r[0]: r[1] for r in load("enums.tsv") if len(r) > 1}
+import psycopg2
+
+SCHEMAS = ("lit", "mol", "ref")
+
+
+def flat(text: str) -> str:
+    """Collapse a catalogue comment or constraint body onto one line.
+
+    Both are rendered inline here — table comments as a one-line blockquote, constraint
+    bodies inside a code span — and neither survives an embedded newline.
+    """
+    return re.sub(r"\s+", " ", (text or "").strip())
+
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument("--dsn", default="dbname=npi_dev")
+ap.add_argument("--out", default="docs/data_dictionary.md")
+_a = ap.parse_args()
+OUT = pathlib.Path(_a.out)
+
+
+def q(sql, params=None):
+    with psycopg2.connect(_a.dsn) as conn, conn.cursor() as cur:
+        cur.execute(sql, params or ())
+        return cur.fetchall()
+
+
+# (table, column, type, NOT NULL marker, column comment) in declaration order
+cols = [list(r) for r in q("""
+    SELECT c.table_schema || '.' || c.table_name, c.column_name, c.data_type,
+           CASE WHEN c.is_nullable = 'NO' THEN 'NOT NULL' ELSE '' END,
+           coalesce(col_description(format('%%I.%%I', c.table_schema, c.table_name)::regclass,
+                                    c.ordinal_position), '')
+    FROM information_schema.columns c
+    JOIN information_schema.tables t
+      ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+     AND t.table_type = 'BASE TABLE'
+    WHERE c.table_schema = ANY(%s)
+    ORDER BY c.table_schema, c.table_name, c.ordinal_position""", (list(SCHEMAS),))]
+
+tdesc = {t: flat(d) for t, d in q("""
+    SELECT n.nspname || '.' || c.relname, obj_description(c.oid)
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relkind = 'r' AND n.nspname = ANY(%s)""", (list(SCHEMAS),)) if d}
+
+enums = dict(q("""
+    SELECT t.typname, string_agg(e.enumlabel, ', ' ORDER BY e.enumsortorder)
+    FROM pg_type t
+    JOIN pg_enum e ON e.enumtypid = t.oid
+    JOIN pg_namespace n ON n.oid = t.typnamespace
+    WHERE n.nspname = 'ref' GROUP BY 1"""))
+
 checks = collections.defaultdict(list)
-for r in load("checks.tsv"):
-    if len(r) >= 3:
-        checks[r[0]].append((r[1], r[2]))
+for table, name, defn in q("""
+    SELECT n.nspname || '.' || rel.relname, con.conname, pg_get_constraintdef(con.oid)
+    FROM pg_constraint con
+    JOIN pg_class rel ON rel.oid = con.conrelid
+    JOIN pg_namespace n ON n.oid = rel.relnamespace
+    WHERE con.contype = 'c' AND n.nspname = ANY(%s)""", (list(SCHEMAS),)):
+    checks[table].append((name, flat(defn)))
 
 by_table = collections.OrderedDict()
 for r in cols:

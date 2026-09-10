@@ -1,9 +1,9 @@
 # Data Dictionary
 
 **Generated from the live schema** by `scripts/generate_data_dictionary.py`. Do not edit by
-hand — regenerate it. Last generated 2026-08-19 from `db/schema.sql`.
+hand — regenerate it. Last generated 2026-09-10 from `db/schema.sql`.
 
-22 tables across three schemas. The authoritative definition is `db/schema.sql`;
+25 tables across three schemas. The authoritative definition is `db/schema.sql`;
 this file exists so the schema can be read without reading SQL.
 
 ## Reading this document
@@ -154,7 +154,7 @@ The core evidence dataset. Every quantitative claim the project makes traces bac
 **Validation rules:**
 
 * `outcome_ci_order` — `CHECK (((ci_low IS NULL) OR (ci_high IS NULL) OR (ci_low <= ci_high)))`
-* `outcome_disp_pairs` — `CHECK ( CASE dispersion_type     WHEN 'none'::ref.dispersion_type THEN ((dispersion_value IS NULL) AND (ci_low IS NULL) AND (ci_high IS NULL))     WHEN 'ci95'::ref.dispersion_type THEN ((ci_low IS NOT NULL) AND (ci_high IS NOT NULL))     WHEN 'range'::ref.dispersion_type THEN ((ci_low IS NOT NULL) AND (ci_high IS NOT NULL))     ELSE (dispersion_value IS NOT NULL) END)`
+* `outcome_disp_pairs` — `CHECK ( CASE dispersion_type WHEN 'none'::ref.dispersion_type THEN ((dispersion_value IS NULL) AND (ci_low IS NULL) AND (ci_high IS NULL)) WHEN 'ci95'::ref.dispersion_type THEN ((ci_low IS NOT NULL) AND (ci_high IS NOT NULL)) WHEN 'range'::ref.dispersion_type THEN ((ci_low IS NOT NULL) AND (ci_high IS NOT NULL)) WHEN 'iqr'::ref.dispersion_type THEN ((ci_low IS NOT NULL) AND (ci_high IS NOT NULL)) ELSE (dispersion_value IS NOT NULL) END)`
 * `outcome_erythema_needs_protocol` — `CHECK (((outcome_domain <> 'erythema_threshold'::ref.outcome_domain) OR (protocol_id IS NOT NULL)))`
 * `outcome_p_op` — `CHECK ((p_value_operator = ANY (ARRAY['='::text, '<'::text, '>'::text, '<='::text, '>='::text])))`
 * `outcome_p_sane` — `CHECK (((p_value IS NULL) OR ((p_value >= (0)::numeric) AND (p_value <= (1)::numeric))))`
@@ -456,6 +456,28 @@ Shared vocabularies, the unit-conversion registry, and the join keys to FoodData
 | `stage` | enum | NOT NULL |  |
 | `description` | text |  |  |
 
+### `ref.food_nutrients`
+
+| Column | Type | Constraint | Notes |
+|---|---|---|---|
+| `fdc_id` | integer | NOT NULL |  |
+| `nutrient_code` | text | NOT NULL |  |
+| `amount_per_100g` | numeric | NOT NULL |  |
+| `unit` | text | NOT NULL |  |
+
+**Validation rules:**
+
+* `food_nutrient_nonneg` — `CHECK ((amount_per_100g >= (0)::numeric))`
+
+### `ref.foods`
+
+| Column | Type | Constraint | Notes |
+|---|---|---|---|
+| `fdc_id` | integer | NOT NULL |  |
+| `description` | text | NOT NULL |  |
+| `food_category` | text |  |  |
+| `data_source` | text | NOT NULL |  |
+
 ### `ref.nutrients`
 
 > Master nutrient vocabulary. Joins the literature dataset to FoodData Central and NHANES.
@@ -469,6 +491,25 @@ Shared vocabularies, the unit-conversion registry, and the join keys to FoodData
 | `fdc_nutrient_id` | integer |  |  |
 | `nhanes_variable` | text |  |  |
 | `synonyms` | array |  |  |
+| `notes` | text |  |  |
+
+### `ref.population_intake`
+
+> NHANES intake percentiles. Single-day recall understates habitual intake of episodically eaten foods such as oily fish, so p95/p99 for EPA and DHA should be read as a lower bound.
+
+| Column | Type | Constraint | Notes |
+|---|---|---|---|
+| `survey` | text | NOT NULL |  |
+| `nutrient_code` | text | NOT NULL |  |
+| `unit` | text | NOT NULL |  |
+| `n_respondents` | integer | NOT NULL |  |
+| `mean` | numeric |  |  |
+| `p05` | numeric |  |  |
+| `p25` | numeric |  |  |
+| `p50` | numeric |  |  |
+| `p75` | numeric |  |  |
+| `p95` | numeric |  |  |
+| `p99` | numeric |  |  |
 | `notes` | text |  |  |
 
 ### `ref.unit_conversions`
