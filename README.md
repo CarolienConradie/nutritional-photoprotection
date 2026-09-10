@@ -218,6 +218,7 @@ python3 scripts/gap_search.py
 python3 scripts/consolidate_corpus.py
 python3 scripts/profile_core.py
 python3 scripts/geo_search.py
+python3 scripts/build_phase1_outputs.py   # reads the discovery JSON above
 
 # Phase 3  ingestion and extraction
 python3 src/ingestion/load_discovery.py

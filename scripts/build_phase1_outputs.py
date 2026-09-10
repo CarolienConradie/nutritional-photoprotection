@@ -1,4 +1,9 @@
-"""Emit Phase-1 registries: PRISMA counts, GEO registry, data-source registry."""
+"""Emit the Phase-1 registries: GEO series registry and data-source registry.
+
+PRISMA counts are computed here for the printed summary but written by
+scripts/generate_prisma.py, which builds them from the database rather than from the
+discovery JSON snapshots this script reads.
+"""
 from __future__ import annotations
 import json, csv, pathlib, datetime, collections
 OUT=pathlib.Path("reports/generated"); OUT.mkdir(parents=True,exist_ok=True)
