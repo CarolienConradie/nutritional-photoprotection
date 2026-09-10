@@ -51,7 +51,7 @@ def fetch(cur):
         ORDER BY tf.family_key, a.arm_key, o.timepoint_days NULLS FIRST
     """)
     cols = [d[0] for d in cur.description]
-    return [dict(zip(cols, r)) for r in cur.fetchall()]
+    return [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
 
 
 def unit_scale(row) -> float:
@@ -481,7 +481,7 @@ def make_figures(controlled, uncontrolled):
     fig, ax = plt.subplots(figsize=(10.4, 3.6))
     cs = sorted(controlled, key=lambda c: c["hedges_g"].value)
     ys = range(len(cs))
-    for y, c in zip(ys, cs):
+    for y, c in zip(ys, cs, strict=True):
         g = c["hedges_g"]
         approx = g.depends_on_approximation
         colour = "#999999" if approx else "#1f4e79"
@@ -513,7 +513,7 @@ def make_figures(controlled, uncontrolled):
              else "control arm of\ncontrolled trial")
         groups[k].append((u["effect"].value, u["family_key"]))
     fig, ax = plt.subplots(figsize=(8.6, 4.4))
-    for i, (k, vals) in enumerate(groups.items()):
+    for i, vals in enumerate(groups.values()):
         for v, lab in vals:
             ax.plot(i, v, "o", ms=9, color="#1f4e79", alpha=0.75)
             ax.annotate(lab, (i, v), textcoords="offset points", xytext=(11, -3), fontsize=7.5,

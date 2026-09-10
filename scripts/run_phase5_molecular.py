@@ -38,7 +38,7 @@ def load():
     sm = parse_series_matrix(MATRIX, "GSE86406")
     design = annotate_gse86406(sm.design)
     pm = pd.read_csv(PROBEMAP, sep="\t", dtype=str)
-    probe2gene = dict(zip(pm["probe_id"], pm["gene_by_position"]))
+    probe2gene = dict(zip(pm["probe_id"], pm["gene_by_position"], strict=True))
     return sm, design, probe2gene
 
 
@@ -137,7 +137,7 @@ def persist(dsn, c1, c2, c3, design, e):
             for name, df in (("C1_irradiated_vs_unirradiated", c1),
                              ("C2_vitaminD_vs_no_vitaminD", c2)):
                 sig = df[(df.adjusted_p_value < 0.25) & df.gene.notna()]
-                for probe, r in sig.iterrows():
+                for _, r in sig.iterrows():
                     rows.append((ds, name, r.gene, None, float(r.log2_fold_change),
                                  float(r.p_value), float(r.adjusted_p_value),
                                  float(r.base_mean), PIPELINE))
@@ -320,7 +320,7 @@ def make_figures(c1, c2, design, e, p2g):
     irr = design.index[design["irradiated"]].tolist()
     dose = design.loc[irr, "vitd_dose_iu"].astype(float)
     fig, axes = plt.subplots(1, len(genes), figsize=(12.5, 3.4), sharex=True)
-    for ax, gene in zip(axes, genes):
+    for ax, gene in zip(axes, genes, strict=True):
         pid = next((k for k, v in p2g.items() if v == gene and k in e.index), None)
         if pid is None:
             ax.set_visible(False); continue

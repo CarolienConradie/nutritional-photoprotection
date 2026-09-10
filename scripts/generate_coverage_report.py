@@ -209,12 +209,14 @@ def main() -> int:
                "participants_per_trial": n_correct, "participants_per_publication": n_naive,
                "open_access_publications": n_open,
                "synthesis_rows": n_synth, "synthesis_trials": n_synth_trials,
-               "designs": [dict(zip(("design", "trials", "participants"), d)) for d in designs],
+               "designs": [dict(zip(("design", "trials", "participants"), d, strict=True))
+                           for d in designs],
                "nutrients": [dict(zip(("nutrient", "class", "trials", "dose_reported",
-                                       "dose_missing"), n)) for n in nutrients],
-               "outcome_domains": [dict(zip(("domain", "rows", "with_estimate", "synthesis"), d))
-                                   for d in domains],
-               "missingness": [dict(zip(("field", "missing", "total"), m)) for m in missing]}
+                                       "dose_missing"), n, strict=True)) for n in nutrients],
+               "outcome_domains": [dict(zip(("domain", "rows", "with_estimate", "synthesis"), d,
+                                            strict=True)) for d in domains],
+               "missingness": [dict(zip(("field", "missing", "total"), m, strict=True))
+                               for m in missing]}
     pathlib.Path(a.out_json).write_text(json.dumps(payload, indent=2) + "\n")
 
     print("\n".join(L[:24]))

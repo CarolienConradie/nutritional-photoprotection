@@ -43,7 +43,7 @@ def signature() -> pd.DataFrame:
     ctrl = d.index[~d["irradiated"]].tolist()
     res = differential_expression(sm.expression, irr, ctrl, min_expr=4.0)
     pm = pd.read_csv(f"{M}/GPL16686_probe_map.tsv", sep="\t", dtype=str)
-    return collapse(res, dict(zip(pm["probe_id"], pm["gene_by_position"])))
+    return collapse(res, dict(zip(pm["probe_id"], pm["gene_by_position"], strict=True)))
 
 
 def contrast(acc: str, gpl: str, mask_a, mask_b, min_expr=None) -> pd.DataFrame | None:
@@ -56,7 +56,7 @@ def contrast(acc: str, gpl: str, mask_a, mask_b, min_expr=None) -> pd.DataFrame 
     res = differential_expression(e.loc[e.notna().sum(axis=1) >= 0.8 * e.shape[1]],
                                   a, b, min_expr=min_expr)
     pm = pd.read_csv(f"{M}/{gpl}_probe_map.tsv", sep="\t", dtype=str)
-    out = collapse(res, dict(zip(pm["probe_id"], pm["gene_symbol"])))
+    out = collapse(res, dict(zip(pm["probe_id"], pm["gene_symbol"], strict=True)))
     out.attrs["n_a"], out.attrs["n_b"] = len(a), len(b)
     return out
 
@@ -217,7 +217,7 @@ def make_figure(sig, frames):
         return
     fig, axes = plt.subplots(1, len(keys), figsize=(4.0 * len(keys), 4.0))
     axes = np.atleast_1d(axes)
-    for ax, k in zip(axes, keys):
+    for ax, k in zip(axes, keys, strict=True):
         rep = frames[k]
         shared = sig.index.intersection(rep.index)
         x = sig.loc[shared, "log2_fold_change"]; y = rep.loc[shared, "log2_fold_change"]
