@@ -4,6 +4,10 @@ import json, csv, pathlib, datetime, collections
 OUT=pathlib.Path("reports/generated"); OUT.mkdir(parents=True,exist_ok=True)
 META=pathlib.Path("data/metadata"); META.mkdir(parents=True,exist_ok=True)
 TODAY=datetime.date.today().isoformat()
+# When these payloads were actually fetched from each source. A provenance field, so it is a
+# constant: stamping it with today's date on every re-run would assert a retrieval that did
+# not happen. Change it only when the data is genuinely re-harvested.
+RETRIEVED="2026-08-19"
 
 qlog=json.load(open("data/metadata/pubmed_query_log.json"))
 gaps=json.load(open("data/raw/pubmed/gap_searches.json"))
@@ -39,7 +43,10 @@ prisma={"generated":TODAY,
    "q11 (reviews) returned exactly the 500-record retmax and may be truncated.",
    "Screening is rule-based on title/abstract only; full-text verification has not been performed.",
    "No effect sizes have been extracted yet. No study has been included or excluded on final criteria."]}
-json.dump(prisma,open(OUT/"prisma_phase1.json","w"),indent=2)
+# prisma_phase1.json is NOT written here. scripts/generate_prisma.py owns it, builds it from
+# lit.search_queries/records/screening_decisions rather than these JSON snapshots, and emits a
+# different shape; whichever script ran last used to win. The Phase 1 counts stay in `prisma`
+# below for the printed summary.
 
 with open(OUT/"geo_registry.csv","w",newline="") as f:
     w=csv.writer(f); w.writerow(["accession","title","organism","n_samples","assay_type","in_vivo_human_skin","uv_relevant","pubdate","url"])
@@ -50,20 +57,20 @@ with open(OUT/"geo_registry.csv","w",newline="") as f:
 
 registry=[
  {"source":"PubMed (NCBI E-utilities)","access":"public API, no key required","url":"https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
-  "role":"primary human evidence discovery","status":"harvested","records":len(corpus),"retrieved":TODAY,
+  "role":"primary human evidence discovery","status":"harvested","records":len(corpus),"retrieved":RETRIEVED,
   "notes":"ESearch+ESummary+EFetch; raw payloads retained in data/raw/pubmed/"},
  {"source":"NCBI GEO (gds)","access":"public API","url":"https://www.ncbi.nlm.nih.gov/geo/",
-  "role":"molecular mechanism datasets","status":"registry built; matrices not yet downloaded",
-  "records":sum(1 for r in geo if r['uv_relevant'] and r['human']),"retrieved":TODAY,
+  "role":"molecular mechanism datasets","status":"registry built; series matrices downloaded (data/raw/geo/matrices/)",
+  "records":sum(1 for r in geo if r['uv_relevant'] and r['human']),"retrieved":RETRIEVED,
   "notes":"GSE86406 is the only human in-vivo ORAL nutrient x UV transcriptome found"},
  {"source":"USDA FoodData Central","access":"public bulk CSV + API","url":"https://fdc.nal.usda.gov/download-datasets",
-  "role":"food-level nutrient composition","status":"endpoint verified HTTP 200; not yet downloaded","records":None,"retrieved":TODAY,
+  "role":"food-level nutrient composition","status":"downloaded and loaded into ref.foods / ref.food_nutrients","records":None,"retrieved":RETRIEVED,
   "notes":"FoodData_Central_csv_2025-04-24.zip reachable"},
  {"source":"NHANES 2021-2023 (DR1TOT_L)","access":"public XPT download","url":"https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DR1TOT_L.xpt",
-  "role":"population dietary context","status":"downloaded and verified","records":8860,"retrieved":TODAY,
+  "role":"population dietary context","status":"downloaded and verified","records":8860,"retrieved":RETRIEVED,
   "notes":"All 19 target fatty-acid/antioxidant variables present incl. DR1TP182/183/204/205/226"},
 ]
 json.dump(registry,open(META/"data_source_registry.json","w"),indent=2)
 
 print(json.dumps(prisma,indent=2))
-print("\nwrote:",OUT/"prisma_phase1.json",OUT/"geo_registry.csv",META/"data_source_registry.json")
+print("\nwrote:",OUT/"geo_registry.csv",META/"data_source_registry.json")

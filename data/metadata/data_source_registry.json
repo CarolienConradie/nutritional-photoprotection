@@ -14,7 +14,7 @@
     "access": "public API",
     "url": "https://www.ncbi.nlm.nih.gov/geo/",
     "role": "molecular mechanism datasets",
-    "status": "registry built; matrices not yet downloaded",
+    "status": "registry built; series matrices downloaded (data/raw/geo/matrices/)",
     "records": 130,
     "retrieved": "2026-08-19",
     "notes": "GSE86406 is the only human in-vivo ORAL nutrient x UV transcriptome found"
@@ -24,7 +24,7 @@
     "access": "public bulk CSV + API",
     "url": "https://fdc.nal.usda.gov/download-datasets",
     "role": "food-level nutrient composition",
-    "status": "endpoint verified HTTP 200; not yet downloaded",
+    "status": "downloaded and loaded into ref.foods / ref.food_nutrients",
     "records": null,
     "retrieved": "2026-08-19",
     "notes": "FoodData_Central_csv_2025-04-24.zip reachable"
