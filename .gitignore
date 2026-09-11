@@ -33,5 +33,13 @@ venv/
 frontend/node_modules/
 frontend/dist/
 
-# AI tool configs
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE / AI tooling
+.vscode/
+.idea/
 .claude/
