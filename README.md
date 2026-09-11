@@ -305,3 +305,7 @@ reported *increased* epidermal lipid peroxidation alongside a raised threshold. 
 dose is a surrogate for sunburn, and sunburn is not the outcome that matters clinically. Dietary
 factors are not substitutes for established UV-protection strategies, and nothing here supports
 increasing UV exposure on the basis of diet.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
