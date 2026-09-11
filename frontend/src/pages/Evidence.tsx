@@ -75,7 +75,7 @@ export default function Evidence() {
           {filtered.map((t) => (
             <tr key={t.family_key}>
               <Td><Code>{t.family_key}</Code></Td>
-              <Td className="whitespace-normal max-w-[30ch] text-[13px]">{t.family_label}</Td>
+              <Td className="whitespace-normal min-w-[24ch] max-w-[30ch] text-[13px]">{t.family_label}</Td>
               <Td>{t.design}</Td>
               <Td num>{t.n_randomised ?? "—"}</Td>
               <Td num>{t.publications}</Td>

@@ -111,7 +111,7 @@ export default function Molecular() {
                 return (
                   <tr key={i}>
                     <Td><Code>{r.dataset}</Code></Td>
-                    <Td className="whitespace-normal max-w-[28ch] text-[13px]">
+                    <Td className="whitespace-normal min-w-[20ch] max-w-[28ch] text-[13px]">
                       {r.contrast.split(": ")[1]}</Td>
                     <Td num>{r.n_a} v {r.n_b}</Td>
                     <Td num>{r.shared_genes}</Td>

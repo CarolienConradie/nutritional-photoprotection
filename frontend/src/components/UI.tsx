@@ -67,12 +67,18 @@ export function Table({ head, children }: { head: ReactNode[]; children: ReactNo
 }
 
 export const Td = ({ children, num = false, className = "" }:
-  { children?: ReactNode; num?: boolean; className?: string }) => (
-  <td className={`px-2.5 py-2 border-b border-[var(--color-line)] whitespace-nowrap
-                  ${num ? "text-right tabular font-[var(--font-mono)] text-[12.5px]" : ""} ${className}`}>
-    {children}
-  </td>
-);
+  { children?: ReactNode; num?: boolean; className?: string }) => {
+  // Cells default to one line, but a caller asking for wrapping must actually get it. With both
+  // whitespace-nowrap and whitespace-normal on the element, the stylesheet's order decides, not
+  // the class order -- and nowrap won, so max-w-* cells spilled into the next column.
+  const wrap = /(^|\s)whitespace-/.test(className) ? "" : "whitespace-nowrap";
+  return (
+    <td className={`px-2.5 py-2 border-b border-[var(--color-line)] ${wrap}
+                    ${num ? "text-right tabular font-[var(--font-mono)] text-[12.5px]" : ""} ${className}`}>
+      {children}
+    </td>
+  );
+};
 
 export const Code = ({ children }: { children: ReactNode }) => (
   <code className="font-[var(--font-mono)] text-[12.5px] px-1.5 py-[1px] rounded

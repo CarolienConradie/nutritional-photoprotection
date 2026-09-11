@@ -53,7 +53,7 @@ export default function Foods() {
           <Table head={["Food", "Category", `Per 100 g`]}>
             {data.map((f, i) => (
               <tr key={i}>
-                <Td className="whitespace-normal max-w-[44ch]">{f.description}</Td>
+                <Td className="whitespace-normal min-w-[26ch] max-w-[44ch]">{f.description}</Td>
                 <Td className="text-[var(--color-muted)] text-[12.5px]">{f.food_category ?? "—"}</Td>
                 <Td num>{num(+f.amount_per_100g, 2)} {f.unit.replace("/100g", "")}</Td>
               </tr>))}
@@ -74,7 +74,7 @@ export default function Foods() {
             <Table head={["Food", "EPA+DHA per 100 g", "Daily portion for a 4 g dose"]}>
               {combined.map((f, i) => (
                 <tr key={i}>
-                  <Td className="whitespace-normal max-w-[44ch]">{f.description}</Td>
+                  <Td className="whitespace-normal min-w-[26ch] max-w-[44ch]">{f.description}</Td>
                   <Td num>{num(+f.epa_dha_g_per_100g, 2)} g</Td>
                   <Td num>{f.grams_for_4g_dose ? `${num(+f.grams_for_4g_dose)} g` : "—"}</Td>
                 </tr>))}
