@@ -32,3 +32,6 @@ venv/
 # Frontend build artefacts and dependencies
 frontend/node_modules/
 frontend/dist/
+
+# AI tool configs
+.claude/
