@@ -82,7 +82,9 @@ export default function Overview() {
       />
 
       <h2 className="text-lg font-semibold mb-3">What the evidence shows</h2>
-      <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">
+      {/* Two columns, not auto-fit: four findings at 1400px auto-fit into 3 + 1 and strand the
+          last one on its own row. */}
+      <div className="grid gap-4 md:grid-cols-2">
         <Finding to="/synthesis" title="The better the study, the smaller the benefit"
           value={uncontrolled != null && activeArms != null
             ? `${pct(uncontrolled)} → ${pct(activeArms)}` : null}>
