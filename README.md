@@ -2,6 +2,8 @@
 
 **What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?**
 
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 An end-to-end evidence synthesis: systematic literature discovery, a provenance-tracked
 extraction database, a stratified statistical synthesis, molecular analysis of human skin UV
 transcriptomes, and a nine-page dashboard — with every conclusion graded for how much it is
