@@ -16,11 +16,11 @@ export default function Overview() {
       <PageHead
         title="Can what you eat change how your skin responds to UV?"
         lede={<>This project asks whether dietary fatty acids and antioxidants affect human
-          resistance to UV-induced erythema, measured as <strong>minimal erythema dose (MED)</strong>
+          resistance to UV-induced erythema, measured as <strong>minimal erythema dose (MED)</strong>{" "}
           — the smallest UV dose producing visible redness. It does not assume an answer. Every
           figure here is a live query against the evidence database.</>}
         note={<><strong>Not medical advice.</strong> Reduced erythema does not mean absence of
-          UV-induced cellular or DNA damage — one included trial reported <em>increased</em>
+          UV-induced cellular or DNA damage — one included trial reported <em>increased</em>{" "}
           epidermal lipid peroxidation alongside a raised threshold. Nothing here supports
           treating diet as a substitute for established UV protection.</>}
       />
