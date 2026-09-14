@@ -1,6 +1,6 @@
 # Nutritional Photoprotection Intelligence
 
-**What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?**
+Evidence synthesis on nutrition and resistance to UV-induced skin damage — what the human evidence actually says.
 
 [![CI](https://github.com/CarolienConradie/nutritional-photoprotection/actions/workflows/ci.yml/badge.svg)](https://github.com/CarolienConradie/nutritional-photoprotection/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
