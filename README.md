@@ -193,7 +193,7 @@ so a reader can see which genes drive each enrichment.
 
 ## Installation
 
-Requires Python 3.12+, PostgreSQL 14+, Node 20+.
+Requires Python 3.12+, PostgreSQL 14+, Node 22+.
 
 ```bash
 git clone https://github.com/CarolienConradie/nutritional-photoprotection.git
