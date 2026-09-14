@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The schema tests insert into a real database inside a transaction that is
+    # rolled back, so they need Postgres with the schema applied — but no data.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: npi_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: npi_test
+      NPI_TEST_DSN: host=localhost user=postgres password=postgres dbname=npi_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - run: pip install -r requirements.txt
+        name: Install
+
+      - name: Apply schema
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f db/schema.sql
+          psql -v ON_ERROR_STOP=1 -q -f db/seed_reference.sql
+          for m in db/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$m"; done
+
+      - run: python -m pytest tests -q
+        name: Test
+
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run lint
+        name: Lint
+
+      # `build` runs `tsc -b` before `vite build`, so a type error fails here.
+      - run: npm run build
+        name: Typecheck + build

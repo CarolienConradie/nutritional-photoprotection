@@ -2,6 +2,7 @@
 
 **What does the human evidence actually say about nutrition and resistance to UV-induced skin damage?**
 
+[![CI](https://github.com/CarolienConradie/nutritional-photoprotection/actions/workflows/ci.yml/badge.svg)](https://github.com/CarolienConradie/nutritional-photoprotection/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 An end-to-end evidence synthesis: systematic literature discovery, a provenance-tracked
@@ -291,6 +292,8 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 * **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the
   data after a hand-written conclusion went stale when new evidence arrived.
 * **Verified end-to-end** from an empty database.
+* **CI on every push** (`.github/workflows/ci.yml`): pytest against a fresh Postgres with only
+  the schema applied, plus the dashboard's oxlint and type-checked build.
 
 ## Citation
 
