@@ -198,8 +198,7 @@ Requires Python 3.12+, PostgreSQL 14+, Node 20+.
 ```bash
 git clone https://github.com/CarolienConradie/nutritional-photoprotection.git
 cd nutritional-photoprotection
-pip install pandas numpy scipy statsmodels scikit-learn psycopg2-binary pydantic \
-            fastapi uvicorn matplotlib pytest
+pip install -r requirements.txt
 createdb npi_dev
 psql -d npi_dev -f db/schema.sql
 psql -d npi_dev -f db/seed_reference.sql

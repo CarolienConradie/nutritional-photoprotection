@@ -1,0 +1,12 @@
+# Analysis pipeline, API and tests (Python 3.12+). Unpinned: the pipeline is
+# re-run from the scripts, and the committed reports record the results.
+pandas
+numpy
+scipy
+scikit-learn
+psycopg2-binary
+pydantic
+fastapi
+uvicorn
+matplotlib
+pytest
