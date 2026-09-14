@@ -124,7 +124,7 @@ flowchart LR
   end
   DB[(PostgreSQL<br/>lit · mol · ref)]
   subgraph Outputs
-    R[reports/generated<br/>7 reports + figures]; A[FastAPI]; F[React dashboard]
+    R[reports/generated<br/>6 reports + JSON + figures]; A[FastAPI]; F[React dashboard]
   end
   P & W --> I; G --> MO; U & N --> I
   I --> DB; X --> DB
@@ -246,7 +246,7 @@ python3 scripts/generate_coverage_report.py
 python3 scripts/generate_evidence_grades.py
 python3 scripts/generate_data_dictionary.py
 
-pytest tests -q      # 100 tests
+pytest tests -q      # 100 tests (one skips until the discovery corpus is loaded)
 ```
 
 ## Running the dashboard
@@ -257,7 +257,7 @@ npm --prefix frontend install && npm --prefix frontend run dev   # UI on :5183
 ```
 
 Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/molecular`,
-`/replication`, `/grades`, `/foods`, `/population`, `/nutrient-outcomes`, `/nutrients`.
+`/replication`, `/grades`, `/foods`, `/foods/combined`, `/population`, `/nutrient-outcomes`, `/nutrients`.
 
 ## Reports
 
@@ -292,8 +292,8 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 * **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the
   data after a hand-written conclusion went stale when new evidence arrived.
 * **Verified end-to-end** from an empty database.
-* **CI on every push** (`.github/workflows/ci.yml`): pytest against a fresh Postgres with only
-  the schema applied, plus the dashboard's oxlint and type-checked build.
+* **CI on every push** (`.github/workflows/ci.yml`): pytest against a fresh Postgres 17 with the
+  schema, reference seed and migrations applied, plus the dashboard's oxlint and type-checked build.
 
 ## Citation
 
