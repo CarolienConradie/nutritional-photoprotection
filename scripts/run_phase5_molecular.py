@@ -39,7 +39,35 @@ def load():
     design = annotate_gse86406(sm.design)
     pm = pd.read_csv(PROBEMAP, sep="\t", dtype=str)
     probe2gene = dict(zip(pm["probe_id"], pm["gene_by_position"], strict=True))
-    return sm, design, probe2gene
+    # Counted from the platform annotation rather than hardcoded into the report text.
+    coverage = {"probes_annotated": int(len(pm)),
+                "probes_with_position": int(pm["gene_by_position"].notna().sum())}
+    return sm, design, probe2gene, coverage
+
+
+def _replication_status() -> str:
+    """Describe replication from Phase 5b's own output, so this cannot go stale.
+
+    This report analyses GSE86406 alone; replication on independent cohorts is Phase 5b's
+    job. Stating that as a fixed limitation once left PHASE5_molecular.md claiming
+    GSE22083 and GSE45493 were "not yet analysed" on the same day PHASE5b_replication.md
+    analysed both of them.
+    """
+    p = pathlib.Path("reports/generated/phase5b_replication.json")
+    if not p.exists():
+        return ("This report analyses GSE86406 alone. Replication on independent cohorts and "
+                "platforms is the subject of Phase 5b, which has not been run yet.")
+    reps = json.loads(p.read_text()).get("replications", [])
+    done = sorted({r["dataset"] for r in reps if not r.get("insufficient")})
+    names = [f"`{d}`" for d in done]
+    listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return ("This report analyses GSE86406 alone. The UV signature is replicated against "
+            + listed
+            + f" in [`PHASE5b_replication.md`](PHASE5b_replication.md) ({len(reps)} contrasts); "
+              "other registered series in `mol.datasets` remain unanalysed."
+            if done else
+            "This report analyses GSE86406 alone, and Phase 5b found no usable replication "
+            "contrast in the other registered series.")
 
 
 def add_genes(df, probe2gene):
@@ -53,7 +81,7 @@ def main() -> int:
     ap.add_argument("--dsn", default="dbname=npi_dev")
     a = ap.parse_args()
 
-    sm, design, p2g = load()
+    sm, design, p2g, coverage = load()
     e = sm.expression
     grp = lambda n: design.index[design["group"] == n].tolist()
     ctrl = grp("unirradiated_control")
@@ -78,6 +106,7 @@ def main() -> int:
         "generated": datetime.date.today().isoformat(), "pipeline": PIPELINE,
         "dataset": "GSE86406", "samples": int(e.shape[1]), "probes_total": int(e.shape[0]),
         "probes_tested": int(len(c1)), "fdr_threshold": FDR, "min_log2_expression": MIN_EXPR,
+        **coverage,
         "groups": {k: int(v) for k, v in design["group"].value_counts().items()},
         "contrasts": {
             "C1_uv_effect": {"n_a": len(irradiated), "n_b": len(ctrl),
@@ -283,14 +312,16 @@ def write_report(res, c1, c2, c3, p2g):
           "changes without an erythema change, so nutrient effects can exist below the threshold",
           "of both erythema and a 41-sample array.", "",
           "## Limitations", "",
-          "* One dataset, one nutrient (vitamin D), one timepoint, n=41.",
+          f"* One dataset, one nutrient (vitamin D), one timepoint, n={res['samples']}.",
           "* Welch t-test rather than limma/eBayes; conservative, and stated as such.",
-          "* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes; genes",
-          "  whose probes lack coordinates (for example `IL6`) cannot be assessed at all.",
+          f"* Probe-to-gene assignment by genomic overlap covers {res['probes_with_position']:,} "
+          f"of {res['probes_annotated']:,} probes on the platform; genes whose probes lack",
+          "  coordinates (for example `IL6`) cannot be assessed at all.",
           "* Curated pathway sets, not an unbiased genome-wide GO/KEGG screen.",
-          "* GSE22083, GSE45493 and GSE85443 are registered in `mol.datasets` but **not yet",
-          "  analysed**; they would allow the UV signature to be replicated on independent",
-          "  cohorts and platforms.", ""]
+          # Derived, not asserted: this bullet once claimed GSE22083 and GSE45493 were "not yet
+          # analysed" while PHASE5b_replication.md -- generated the same day -- analysed both and
+          # concluded the signature replicates.
+          "* " + _replication_status(), ""]
     pathlib.Path("reports/generated/PHASE5_molecular.md").write_text("\n".join(L) + "\n")
 
 
