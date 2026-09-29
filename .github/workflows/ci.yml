@@ -57,6 +57,15 @@ jobs:
           psql -v ON_ERROR_STOP=1 -q -f db/seed_reference.sql
           for m in db/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$m"; done
 
+      # The real corpus is fetched from NCBI and not committed, so without a stand-in the
+      # PRISMA-arithmetic and data-invariant tests skipped or had nothing to check. These
+      # fixtures are the shape of the real data, small enough to read, and carry the cases
+      # that matter: a truncated query, a companion publication, a figure-digitised value.
+      - name: Load test fixtures
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f db/fixture_discovery.sql
+          psql -v ON_ERROR_STOP=1 -q -f db/fixture_phase1_trials.sql
+
       - run: python -m pytest tests -q
         name: Test
 
