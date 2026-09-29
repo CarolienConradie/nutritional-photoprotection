@@ -77,6 +77,30 @@ def load_queries(cur, retrieved_at: dt.datetime) -> dict[str, str]:
     return {r[0]: r[1] for r in rows}
 
 
+def prune_absent_records(cur, pubmed_ids: set[str]) -> int:
+    """Delete discovery records that are no longer in the corpus. Returns the count.
+
+    Without this the loader only ever grew: a corpus that shrank between runs left the
+    superseded records in place, and because the PRISMA flow is a SQL query over
+    lit.records, every identification and screening count was inflated by rows no
+    current query had returned.
+
+    Records adopted by the extraction layer are never pruned -- lit.studies.record_id has
+    no ON DELETE, so extracted evidence deliberately outranks the discovery corpus.
+    lit.search_results and lit.screening_decisions cascade.
+    """
+    cur.execute("""
+        DELETE FROM lit.records r
+         WHERE r.pubmed_id IS NOT NULL
+           AND NOT (r.pubmed_id = ANY(%s))
+           AND NOT EXISTS (SELECT 1 FROM lit.studies s WHERE s.record_id = r.record_id)
+    """, (list(pubmed_ids),))
+    removed = cur.rowcount
+    if removed:
+        log.warning("pruned %d record(s) no longer in the discovery corpus", removed)
+    return removed
+
+
 def load_records(cur, abstracts: dict) -> dict[str, int]:
     """Insert retrieved records. Returns {pubmed_id: record_id}."""
     rows = []
@@ -214,6 +238,8 @@ def main(argv=None) -> int:
 
             load_queries(cur, retrieved_at)
             record_ids = load_records(cur, abstracts)
+            if prune_absent_records(cur, set(abstracts)):
+                record_ids = {p: r for p, r in record_ids.items() if p in abstracts}
             load_search_results(cur, record_ids)
             counts = load_screening(cur, record_ids)
             if not args.skip_geo:
