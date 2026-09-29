@@ -122,6 +122,31 @@ def test_negative_sd_is_refused():
         mean_difference(m1=10, sd1=-2, n1=10, m2=8, sd2=2, n2=10)
 
 
+@pytest.mark.parametrize("n1,n2", [(2, 1), (1, 2)])
+def test_hedges_g_refuses_the_degenerate_total_of_three(n1, n2):
+    """At n1+n2 == 3 the correction factor J = 1 - 3/(4*3-9) is exactly zero.
+
+    Computing g anyway multiplies a real difference by zero and reports g = 0.0 with
+    SE = 0.0 and a CI of (0.0, 0.0) -- a fabricated certainty of no effect, which is
+    the single worst answer this module could give. It must refuse instead.
+    """
+    with pytest.raises(InsufficientData):
+        hedges_g(m1=50, sd1=10, n1=n1, m2=30, sd2=10, n2=n2)
+
+
+def test_hedges_correction_is_always_strictly_positive():
+    """No accepted input may produce J <= 0, whatever the arm sizes."""
+    for n1 in range(1, 12):
+        for n2 in range(1, 12):
+            try:
+                e = hedges_g(m1=50, sd1=10, n1=n1, m2=30, sd2=10, n2=n2)
+            except InsufficientData:
+                continue
+            j = e.assumptions["hedges_correction_j"]
+            assert j > 0, f"J={j} for n1={n1}, n2={n2}"
+            assert e.standard_error > 0, f"SE={e.standard_error} for n1={n1}, n2={n2}"
+
+
 # ------------------------------------------------------------------ uncontrolled description
 
 def test_within_arm_change_has_no_standard_error():
