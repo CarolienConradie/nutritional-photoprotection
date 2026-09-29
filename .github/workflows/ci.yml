@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  # Every branch, not just main: a feature branch that cannot run CI is a branch whose
+  # tests you find out about after merging. Concurrency below cancels superseded runs, so
+  # this costs one run per push rather than one per commit.
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
