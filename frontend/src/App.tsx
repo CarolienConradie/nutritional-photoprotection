@@ -1,4 +1,5 @@
-import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import Overview from "./pages/Overview";
 import Evidence from "./pages/Evidence";
 import MetaAnalysis from "./pages/MetaAnalysis";
@@ -21,8 +22,17 @@ const NAV = [
 ] as const;
 
 export default function App() {
+  // Keying the boundary on the path clears a caught error when the reader navigates away,
+  // so one broken page does not wedge the whole dashboard until a reload.
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen">
+      <a href="#main"
+         className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:m-2 focus:px-3
+                    focus:py-2 focus:rounded focus:bg-[var(--color-panel)]
+                    focus:outline-2 focus:outline-[var(--color-accent)]">
+        Skip to content
+      </a>
       <header className="border-b border-[var(--color-line)] bg-[var(--color-panel)]">
         <div className="max-w-[1140px] mx-auto px-6 pt-6 pb-0">
           <div className="flex items-baseline justify-between flex-wrap gap-2">
@@ -55,19 +65,21 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-[1140px] mx-auto px-6 py-8">
-        <Routes>
-          <Route path="/" element={<Overview />} />
-          <Route path="/evidence" element={<Evidence />} />
-          <Route path="/synthesis" element={<MetaAnalysis />} />
-          <Route path="/fatty-acids" element={<Nutrients kind="fatty" />} />
-          <Route path="/antioxidants" element={<Nutrients kind="antioxidant" />} />
-          <Route path="/molecular" element={<Molecular />} />
-          <Route path="/foods" element={<Foods />} />
-          <Route path="/population" element={<Population />} />
-          <Route path="/conclusions" element={<Conclusions />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+      <main id="main" className="max-w-[1140px] mx-auto px-6 py-8">
+        <ErrorBoundary key={pathname}>
+          <Routes>
+            <Route path="/" element={<Overview />} />
+            <Route path="/evidence" element={<Evidence />} />
+            <Route path="/synthesis" element={<MetaAnalysis />} />
+            <Route path="/fatty-acids" element={<Nutrients kind="fatty" />} />
+            <Route path="/antioxidants" element={<Nutrients kind="antioxidant" />} />
+            <Route path="/molecular" element={<Molecular />} />
+            <Route path="/foods" element={<Foods />} />
+            <Route path="/population" element={<Population />} />
+            <Route path="/conclusions" element={<Conclusions />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
 
       <footer className="border-t border-[var(--color-line)] mt-16">
