@@ -1,12 +1,20 @@
-# Analysis pipeline, API and tests (Python 3.12+). Unpinned: the pipeline is
-# re-run from the scripts, and the committed reports record the results.
-pandas
-numpy
-scipy
-scikit-learn
-psycopg2-binary
-pydantic
-fastapi
-uvicorn
-matplotlib
-pytest
+# Analysis pipeline, API and tests (Python 3.12+).
+#
+# PINNED DELIBERATELY. The committed reports in reports/generated/ record numeric
+# results, and those results move with the library versions that produced them: an
+# unpinned scikit-learn changed the Phase 6 random-forest R2 from 0.537 to 0.539
+# between two runs on identical data. A report that cannot be reproduced is not a
+# report. Bump these on purpose, then re-run the pipeline and commit the new numbers.
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+psycopg2-binary==2.9.13
+pydantic==2.13.5
+fastapi==0.141.1
+uvicorn==0.54.0
+matplotlib==3.11.2
+pytest==9.1.1
+
+# HTML rendering for CC-licensed full text (scripts/fetch_cc_fulltext.py).
+beautifulsoup4==4.15.0
