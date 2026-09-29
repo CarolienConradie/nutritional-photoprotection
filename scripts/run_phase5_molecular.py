@@ -45,6 +45,33 @@ def load():
     return sm, design, probe2gene, coverage
 
 
+# The vitamin D positive control. CYP24A1 is the canonical readout that circulating
+# vitamin D reached the tissue, so its C2 result is the single most load-bearing number in
+# this report -- and at FDR 0.609 it never passed the 0.25 persistence filter below, which
+# is why the dashboard could only show it by hardcoding it.
+POSITIVE_CONTROL_GENES = ["CYP24A1", "VDR", "TNF", "NOS2", "PTGS2", "CDKN1A"]
+
+
+def positive_control(c1, c2, p2g) -> list[dict]:
+    """One row per control gene, with its UV and vitamin-D result. Computed once, then
+    shared by the report table, the report prose and the API."""
+    out = []
+    for gene in POSITIVE_CONTROL_GENES:
+        pid = next((k for k, v in p2g.items() if v == gene and k in c1.index), None)
+        if pid is None:
+            out.append({"gene": gene, "probe_id": None})
+            continue
+        a, b = c1.loc[pid], c2.loc[pid]
+        out.append({
+            "gene": gene, "probe_id": str(pid),
+            "c1_log2_fold_change": float(a.log2_fold_change),
+            "c1_adjusted_p": float(a.adjusted_p_value),
+            "c2_log2_fold_change": float(b.log2_fold_change),
+            "c2_adjusted_p": float(b.adjusted_p_value),
+        })
+    return out
+
+
 def _replication_status() -> str:
     """Describe replication from Phase 5b's own output, so this cannot go stale.
 
@@ -121,6 +148,7 @@ def main() -> int:
                                  "min_adjusted_p": float(c3.adjusted_p_value.min())},
         },
         "enrichment_up": enr_up, "enrichment_down": enr_down,
+        "positive_control": positive_control(c1, c2, p2g),
     }
     pathlib.Path("reports/generated/phase5_molecular.json").write_text(
         json.dumps(results, indent=2, default=str) + "\n")
@@ -165,7 +193,12 @@ def persist(dsn, c1, c2, c3, design, e):
             rows = []
             for name, df in (("C1_irradiated_vs_unirradiated", c1),
                              ("C2_vitaminD_vs_no_vitaminD", c2)):
-                sig = df[(df.adjusted_p_value < 0.25) & df.gene.notna()]
+                # Keep anything near significance, plus the positive-control genes whatever
+                # their FDR. Filtering on FDR < 0.25 alone stored nothing at all from C2 --
+                # its smallest adjusted p is 0.38 -- so the null result that the whole
+                # vitamin D argument rests on was absent from the database it is served from.
+                keep = ((df.adjusted_p_value < 0.25) | df.gene.isin(POSITIVE_CONTROL_GENES))
+                sig = df[keep & df.gene.notna()]
                 for _, r in sig.iterrows():
                     rows.append((ds, name, r.gene, None, float(r.log2_fold_change),
                                  float(r.p_value), float(r.adjusted_p_value),
@@ -265,19 +298,20 @@ def write_report(res, c1, c2, c3, p2g):
           f"{C['C3_dose_response']['significant']} probes at FDR < {FDR}, smallest adjusted "
           f"p-value {C['C3_dose_response']['min_adjusted_p']:.2f}.", "",
           "### The positive control fails", ""]
-    check = []
-    for gene in ["CYP24A1", "VDR", "TNF", "NOS2", "PTGS2", "CDKN1A"]:
-        pid = next((k for k, v in p2g.items() if v == gene and k in c1.index), None)
-        if pid is None:
-            check.append((f"`{gene}`", "—", "—", "—", "—")); continue
-        a, b = c1.loc[pid], c2.loc[pid]
-        check.append((f"`{gene}`", f"{a.log2_fold_change:+.2f}", f"{a.adjusted_p_value:.3f}",
-                      f"{b.log2_fold_change:+.2f}", f"{b.adjusted_p_value:.3f}"))
+    pc = {r["gene"]: r for r in res["positive_control"]}
+    check = [(f"`{r['gene']}`", "—", "—", "—", "—") if r.get("probe_id") is None else
+             (f"`{r['gene']}`", f"{r['c1_log2_fold_change']:+.2f}", f"{r['c1_adjusted_p']:.3f}",
+              f"{r['c2_log2_fold_change']:+.2f}", f"{r['c2_adjusted_p']:.3f}")
+             for r in res["positive_control"]]
     L += _md(["gene", "C1 UV log2FC", "C1 FDR", "C2 vitamin D log2FC", "C2 FDR"], check)
+    cyp = pc["CYP24A1"]
     L += ["",
           "`CYP24A1` is the most reliably vitamin-D-inducible gene in the genome — it is the",
           "canonical readout that circulating vitamin D has reached a tissue and engaged its",
-          "receptor. Here it moves **+0.24 log2 (FDR 0.61)**: no induction. `VDR` itself is",
+          # Read from the same computation as the table above. These two figures were string
+          # literals sitting directly beneath the table that produced them.
+          f"receptor. Here it moves **{cyp['c2_log2_fold_change']:+.2f} log2 "
+          f"(FDR {cyp['c2_adjusted_p']:.2f})**: no induction. `VDR` itself is",
           "flat. Whatever a single oral dose of up to 200,000 IU did in this trial, it did not",
           "produce a detectable transcriptional vitamin D response in skin at 48 hours.", "",
           "The trial's own reported findings — reduced `TNF` and `NOS2` (iNOS) — are **not",

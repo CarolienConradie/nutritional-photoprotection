@@ -9,26 +9,46 @@ the module docstring above is about.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import pathlib
+from typing import Annotated
 
 import psycopg2
 import psycopg2.extras
+import psycopg2.pool
 from fastapi import FastAPI, HTTPException, Query
 
 DSN = os.environ.get("NPI_DSN", "dbname=npi_dev")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
+# One pool for the process. `with psycopg2.connect(...)` commits the transaction but does
+# NOT close the connection -- conn.closed stays 0 -- so the previous code opened a fresh
+# backend on every query and left it to the garbage collector, twice per request on the
+# endpoints that run two queries.
+_pool = psycopg2.pool.ThreadedConnectionPool(minconn=1, maxconn=8, dsn=DSN)
+
+
+@contextlib.asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    _pool.closeall()
+
+
 app = FastAPI(title="Nutritional Photoprotection Intelligence",
-              description="Read-only evidence API. Not medical advice.")
+              description="Read-only evidence API. Not medical advice.",
+              lifespan=lifespan)
 
 
 def q(sql: str, params=None) -> list[dict]:
-    with psycopg2.connect(DSN) as conn:
-        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+    conn = _pool.getconn()
+    try:
+        with conn, conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute(sql, params or ())
             return [dict(r) for r in cur.fetchall()]
+    finally:
+        _pool.putconn(conn)
 
 
 def _report(name: str) -> dict:
@@ -118,6 +138,9 @@ def molecular():
         ORDER BY log_fold_change ASC LIMIT 8""")
     return {"dataset": r.get("dataset"), "samples": r.get("samples"),
             "contrasts": r.get("contrasts", {}), "enrichment_up": r.get("enrichment_up", []),
+            # The vitamin D positive control. Served so the dashboard can state CYP24A1's
+            # result rather than carrying it as a hardcoded sentence.
+            "positive_control": r.get("positive_control", []),
             "top_up": top, "top_down": bottom}
 
 
@@ -148,7 +171,7 @@ def nutrients():
 
 @app.get("/api/foods")
 def foods(nutrient: str = "EPA",
-          limit: int = Query(25, ge=1, le=200),
+          limit: Annotated[int, Query(ge=1, le=200)] = 25,
           search: str | None = None):
     """Top foods per 100 g for a nutrient, optionally filtered by name."""
     return q("""
@@ -162,7 +185,7 @@ def foods(nutrient: str = "EPA",
 
 
 @app.get("/api/foods/combined")
-def foods_combined(limit: int = Query(20, ge=1, le=100)):
+def foods_combined(limit: Annotated[int, Query(ge=1, le=100)] = 20):
     """Foods ranked by combined EPA+DHA, with the daily portion matching a 4 g/day trial dose."""
     return q("""
         SELECT f.description, f.food_category,
