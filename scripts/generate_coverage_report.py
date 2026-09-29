@@ -5,6 +5,7 @@ Nothing here is hand-counted. Every figure is a query against npi_dev.
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime
 import json
 import pathlib
@@ -168,8 +169,27 @@ def main() -> int:
 
     L += ["## Provenance of extracted values", ""]
     L += md_table(["value class", "confidence", "fields"], prov)
+    # Describe the table that was just printed rather than asserting a fixed claim about
+    # it. A hardcoded sentence here once read "No value is high confidence" while the
+    # table directly above it listed 52 of them.
+    by_conf = collections.Counter()
+    by_class = collections.Counter()
+    for value_class, confidence, n in prov:
+        by_conf[confidence] += n
+        by_class[value_class] += n
+    total = sum(by_conf.values())
+    high = by_conf.get("high", 0)
+    figure = by_class.get("digitised_from_figure", 0)
+    high_classes = sorted(c for c, f, n in prov if f == "high")
     L += ["",
-          "No value is high confidence: every figure is abstract-derived pending full text.", ""]
+          f"{total} fields carry provenance: "
+          + ", ".join(f"{n} {c}" for c, n in by_conf.most_common()) + ". "
+          + (f"The {high} high-confidence fields are all "
+             + " or ".join(f"`{c}`" for c in high_classes) + " values. "
+             if high else "No value is high confidence. ")
+          + (f"{figure} were digitised from a figure; the schema forbids those from being "
+             "high confidence." if figure else
+             "No value was digitised from a figure, so that cap is not yet exercised."), ""]
 
     L += ["## Missingness", ""]
     L += md_table(["field", "missing", "total", "% missing"],
