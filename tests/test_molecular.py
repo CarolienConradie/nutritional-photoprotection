@@ -3,7 +3,9 @@
 The design-decoding test matters most: GSE86406's sample titles are actively misleading, and
 reading them wrongly would invert the project's main mechanistic contrast.
 """
-import sys, pathlib
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import numpy as np
@@ -13,7 +15,6 @@ import pytest
 from src.molecular.differential import benjamini_hochberg, differential_expression, dose_response
 from src.molecular.geo_matrix import annotate_gse86406
 from src.molecular.pathways import PATHWAYS, enrichment
-
 
 # ------------------------------------------------------------------ multiple testing
 
@@ -148,7 +149,7 @@ def test_dose_is_parsed_and_placebo_is_zero():
 # ------------------------------------------------------------------ pathway enrichment
 
 def test_enrichment_finds_a_planted_signal():
-    bg = set(f"G{i}" for i in range(1000)) | PATHWAYS["DNA damage and repair"]
+    bg = {f"G{i}" for i in range(1000)} | PATHWAYS["DNA damage and repair"]
     hits = set(PATHWAYS["DNA damage and repair"])
     res = {r["pathway"]: r for r in enrichment(hits, bg)}
     dna = res["DNA damage and repair"]
@@ -157,7 +158,7 @@ def test_enrichment_finds_a_planted_signal():
 
 
 def test_enrichment_is_null_for_unrelated_hits():
-    bg = set(f"G{i}" for i in range(1000)) | PATHWAYS["DNA damage and repair"]
+    bg = {f"G{i}" for i in range(1000)} | PATHWAYS["DNA damage and repair"]
     hits = {f"G{i}" for i in range(50)}
     res = {r["pathway"]: r for r in enrichment(hits, bg)}
     assert res["DNA damage and repair"]["p_value"] > 0.2

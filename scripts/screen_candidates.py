@@ -4,7 +4,11 @@ Produces a tiered triage so a human reviewer only reads plausible records.
 Every decision stores the matched evidence terms so it is auditable.
 """
 from __future__ import annotations
-import json, re, pathlib, collections
+
+import collections
+import json
+import pathlib
+import re
 
 RAW = pathlib.Path("data/raw/pubmed")
 abstracts = json.load(open(RAW / "abstracts.json"))
@@ -38,7 +42,7 @@ for pmid, rec in abstracts.items():
     mesh = " ".join(m or "" for m in rec["mesh"])
     ptypes = " ".join(rec["pubtypes"])
 
-    def hits(r, s=text): return sorted(set(m.group(0).lower() for m in r.finditer(s)))
+    def hits(r, s=text): return sorted({m.group(0).lower() for m in r.finditer(s)})
 
     h = {
         "med": hits(MED_RX), "erythema": hits(ERY_RX), "uv": hits(UV_RX),

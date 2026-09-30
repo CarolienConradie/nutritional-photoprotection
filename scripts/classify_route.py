@@ -1,6 +1,9 @@
 """Separate oral/dietary exposure from topical application, and index by nutrient class."""
 from __future__ import annotations
-import json, re, collections
+
+import collections
+import json
+import re
 
 rows = json.load(open("data/interim_screening.json"))
 ORAL = re.compile(r"\boral(ly)?\b|ingest|dietary|\bdiet\b|supplementat|consum|capsule|\bfed\b|feeding|"

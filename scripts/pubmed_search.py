@@ -5,12 +5,19 @@ ESearch/ESummary payloads under data/raw/pubmed/, and emits a deduplicated
 candidate register.
 """
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, pathlib, sys, datetime
+
+import datetime
+import json
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 RAW = pathlib.Path("data/raw/pubmed")
 RAW.mkdir(parents=True, exist_ok=True)
-TODAY = datetime.date.today().isoformat()
+TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
 TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
 
 QUERIES = {

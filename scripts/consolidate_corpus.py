@@ -1,11 +1,19 @@
 """Merge gap-search PMIDs into the corpus, fetch missing abstracts, and quantify the
 subset with an ORAL nutritional exposure AND a reported MED/erythemal-threshold outcome."""
 from __future__ import annotations
-import json, re, time, urllib.parse, urllib.request, pathlib, datetime
+
+import datetime
+import json
+import pathlib
+import re
+import time
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
-RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.date.today().isoformat()
+RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 abstracts=json.load(open(RAW/"abstracts.json"))
 gaps=json.load(open(RAW/"gap_searches.json"))

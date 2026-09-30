@@ -13,15 +13,21 @@ blocking or removing UVB should attenuate it.
 """
 from __future__ import annotations
 
-import argparse, datetime, json, pathlib, sys, warnings
+import argparse
+import datetime
+import json
+import pathlib
+import sys
+import warnings
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from src.molecular.geo_matrix import parse_series_matrix, annotate_gse86406  # noqa: E402
 from src.molecular.differential import differential_expression  # noqa: E402
+from src.molecular.geo_matrix import annotate_gse86406, parse_series_matrix  # noqa: E402
 
 M = "data/raw/geo/matrices"
 FDR = 0.05
@@ -64,13 +70,13 @@ def contrast(acc: str, gpl: str, mask_a, mask_b, min_expr=None) -> pd.DataFrame 
 def concordance(sig: pd.DataFrame, rep: pd.DataFrame, label: str) -> dict:
     shared = sig.index.intersection(rep.index)
     if len(shared) < 20:
-        return {"contrast": label, "shared_genes": int(len(shared)), "insufficient": True}
+        return {"contrast": label, "shared_genes": len(shared), "insufficient": True}
     s, r = sig.loc[shared, "log2_fold_change"], rep.loc[shared, "log2_fold_change"]
     same = int((np.sign(s) == np.sign(r)).sum())
     rho, p_rho = stats.spearmanr(s, r)
     p_bin = stats.binomtest(same, len(shared), 0.5, alternative="greater").pvalue
     return {"contrast": label, "n_a": rep.attrs.get("n_a"), "n_b": rep.attrs.get("n_b"),
-            "shared_genes": int(len(shared)),
+            "shared_genes": len(shared),
             "concordant_direction": same,
             "concordance_pct": round(100 * same / len(shared), 1),
             "spearman_rho": round(float(rho), 3),
@@ -119,8 +125,8 @@ def main() -> int:
         print(f"  {c['contrast']:52s} shared={c['shared_genes']:4d} "
               f"concordant={c.get('concordance_pct')}%  rho={c.get('spearman_rho')}")
 
-    payload = {"generated": datetime.date.today().isoformat(),
-               "signature_genes": int(len(sig)),
+    payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
+               "signature_genes": len(sig),
                "signature_source": "GSE86406 C1 (irradiated vs unirradiated)",
                "replications": results}
     pathlib.Path("reports/generated/phase5b_replication.json").write_text(

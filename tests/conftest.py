@@ -1,6 +1,7 @@
 import os
-import pytest
+
 import psycopg2
+import pytest
 
 DSN = os.environ.get("NPI_TEST_DSN", "dbname=npi_dev")
 

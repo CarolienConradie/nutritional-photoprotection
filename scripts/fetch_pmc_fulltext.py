@@ -4,7 +4,14 @@ Uses the official API rather than scraping publisher sites. Articles outside the
 Access subset return metadata only; those are reported as unavailable rather than guessed at.
 """
 from __future__ import annotations
-import datetime, json, pathlib, time, urllib.parse, urllib.request, sys
+
+import datetime
+import json
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -47,7 +54,7 @@ def xml_to_text(xml: str) -> tuple[str, bool]:
     # tables carry the MED numbers, so keep them
     for tw in root.iter("table-wrap"):
         lab = tw.findtext("label") or "TABLE"
-        cap = " ".join((tw.find("caption").itertext() if tw.find("caption") is not None else []))
+        cap = " ".join(tw.find("caption").itertext() if tw.find("caption") is not None else [])
         rows = []
         for tr in tw.iter("tr"):
             cells = [" ".join(c.itertext()).strip() for c in tr]
@@ -73,12 +80,13 @@ def main() -> int:
             manifest[pmid] = {"source": "pmc_efetch", "pmcid": v["pmcid"],
                               "license": v.get("license"), "doi": v.get("doi"),
                               "text_path": str(path), "chars": n, "has_body": has_body,
-                              "retrieved": datetime.date.today().isoformat()}
+                              "retrieved": datetime.datetime.now(datetime.UTC).date().isoformat()}
             flag = "FULL" if has_body and n > 5000 else "META"
             if flag == "FULL":
                 got += 1
             print(f"  {flag} {pmid}  {n:>7,} chars  {v['title'][:52]}")
-        except Exception as e:
+        # Network (OSError) or XML that EFetch returned truncated (ParseError/ValueError).
+        except (OSError, ValueError, ET.ParseError) as e:
             print(f"  FAIL {pmid}  {str(e)[:70]}")
         time.sleep(0.5)
     MANIFEST.write_text(json.dumps(manifest, indent=2))

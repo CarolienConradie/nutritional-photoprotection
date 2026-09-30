@@ -9,8 +9,8 @@ whether or not the discovery corpus happens to be loaded: the "corpus" passed to
 is always the records already present plus the ones the test just made, so only the record
 a test deliberately withholds is ever absent.
 """
-import sys
 import pathlib
+import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 

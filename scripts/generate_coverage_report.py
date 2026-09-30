@@ -9,6 +9,7 @@ import collections
 import datetime
 import json
 import pathlib
+
 import psycopg2
 
 
@@ -38,7 +39,7 @@ def main() -> int:
     ap.add_argument("--out-json", default="reports/generated/coverage_phase3.json")
     a = ap.parse_args()
     cur = psycopg2.connect(a.dsn).cursor()
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(datetime.UTC).date().isoformat()
 
     n_trials = q1(cur, "SELECT count(*) FROM lit.trial_families")
     n_pubs = q1(cur, "SELECT count(*) FROM lit.studies WHERE trial_family_id IS NOT NULL")

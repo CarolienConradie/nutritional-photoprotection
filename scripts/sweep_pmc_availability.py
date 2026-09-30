@@ -4,7 +4,12 @@ Phase 3b only checked the 23 controlled non-fatty-acid targets. This sweeps all 
 retrievable full text is missed because of an upstream filter.
 """
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, pathlib
+
+import json
+import pathlib
+import time
+import urllib.parse
+import urllib.request
 
 CONV = "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/"
 core = json.load(open("data/core_candidates.json"))

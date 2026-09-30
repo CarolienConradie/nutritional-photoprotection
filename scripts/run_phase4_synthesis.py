@@ -14,15 +14,28 @@ What this script does instead:
 """
 from __future__ import annotations
 
-import argparse, datetime, json, math, pathlib, sys
+import argparse
+import datetime
+import json
+import math
+import pathlib
+import sys
 from collections import defaultdict
 
 import psycopg2
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from src.meta_analysis.effect_sizes import (  # noqa: E402
-    PIPELINE_VERSION, EffectSize, InsufficientData, hedges_g, iqr_to_sd, mean_difference,
-    ratio_of_means, sem_to_sd, summarise, within_arm_percent_change,
+from src.meta_analysis.effect_sizes import (
+    PIPELINE_VERSION,
+    EffectSize,
+    InsufficientData,
+    hedges_g,
+    iqr_to_sd,
+    mean_difference,
+    ratio_of_means,
+    sem_to_sd,
+    summarise,
+    within_arm_percent_change,
 )
 
 FIG = pathlib.Path("reports/figures"); FIG.mkdir(parents=True, exist_ok=True)
@@ -237,7 +250,7 @@ def main() -> int:
                   [], json.dumps(e.assumptions), PIPELINE_VERSION))
     conn.commit()
 
-    payload = {"generated": datetime.date.today().isoformat(),
+    payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
                "pipeline_version": PIPELINE_VERSION,
                "controlled": [{k: (v.__dict__ if isinstance(v, EffectSize) else v)
                                for k, v in c.items()} for c in controlled],
@@ -275,7 +288,7 @@ def _md(headers, rows_):
 
 
 def write_report(controlled, uncontrolled):
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(datetime.UTC).date().isoformat()
     L = ["# Phase 4 — Stratified Descriptive Synthesis", "",
          f"Generated {today} by `scripts/run_phase4_synthesis.py` (pipeline "
          f"`{PIPELINE_VERSION}`). Every figure is computed from the database.", "",
@@ -428,7 +441,7 @@ def write_report(controlled, uncontrolled):
           "support a confident claim in either direction.**", "",
           "More precisely:", "",
           f"* {len(controlled)} controlled between-arm comparisons are computable, from "
-          f"{len(set(c['family_key'] for c in controlled))} trials. All point the same way "
+          f"{len({c['family_key'] for c in controlled})} trials. All point the same way "
           "(higher MED on the active arm).",
           f"* {len(strong)} of {len(clean)} approximation-free estimates reach conventional "
           "significance, and each has a specific design caveat: a baseline skin-type imbalance in",

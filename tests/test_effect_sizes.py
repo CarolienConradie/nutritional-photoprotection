@@ -4,19 +4,27 @@ A silent arithmetic error here would propagate into every conclusion the project
 each formula is verified against a worked example rather than against itself.
 """
 import math
-import sys, pathlib
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import pytest
 
 from src.meta_analysis.effect_sizes import (
-    InsufficientData, hedges_g, iqr_to_sd, mean_difference, ratio_of_means,
-    sem_to_sd, summarise, within_arm_percent_change,
+    InsufficientData,
+    hedges_g,
+    iqr_to_sd,
+    mean_difference,
+    ratio_of_means,
+    sem_to_sd,
+    summarise,
+    within_arm_percent_change,
 )
 
 # Worked example used throughout: two balanced arms, equal SD.
 #   arm 1: mean 10, SD 2, n 20      arm 2: mean 8, SD 2, n 20
-A = dict(m1=10.0, sd1=2.0, n1=20, m2=8.0, sd2=2.0, n2=20)
+A = {"m1": 10.0, "sd1": 2.0, "n1": 20, "m2": 8.0, "sd2": 2.0, "n2": 20}
 
 
 def test_mean_difference_matches_hand_calculation():
@@ -64,7 +72,7 @@ def test_effects_agree_in_direction():
 
 
 def test_no_difference_gives_zero_effect():
-    B = dict(m1=8.0, sd1=2.0, n1=20, m2=8.0, sd2=2.0, n2=20)
+    B = {"m1": 8.0, "sd1": 2.0, "n1": 20, "m2": 8.0, "sd2": 2.0, "n2": 20}
     assert mean_difference(**B).value == pytest.approx(0.0)
     assert hedges_g(**B).value == pytest.approx(0.0)
     assert ratio_of_means(**B).value == pytest.approx(0.0)

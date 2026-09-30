@@ -1,12 +1,19 @@
 """Fetch abstracts + MeSH + publication types for every candidate PMID."""
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, pathlib, sys, datetime
+
+import datetime
+import json
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
 RAW = pathlib.Path("data/raw/pubmed")
-TODAY = datetime.date.today().isoformat()
+TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
 
 pmids = [r["pmid"] for r in json.load(open(RAW / "candidate_register.json"))]
 print(f"fetching {len(pmids)} abstracts", file=sys.stderr)

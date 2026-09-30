@@ -1,0 +1,9 @@
+# Checks only -- not needed to run the pipeline or the API.
+#
+# Pinned for the same reason as requirements.txt: a linter that changes its mind between
+# runs turns CI into a coin toss. Configuration for both lives in pyproject.toml.
+ruff==0.16.9
+mypy==2.3.1
+
+# Coverage reporting for `pytest --cov`.
+pytest-cov==7.1.0

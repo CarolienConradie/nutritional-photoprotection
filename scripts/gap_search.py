@@ -1,9 +1,17 @@
 """Targeted recall checks: linoleic acid / dietary fat human UV trials, and key author groups."""
 from __future__ import annotations
-import json, sys, time, urllib.parse, urllib.request, pathlib, datetime
+
+import datetime
+import json
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
-RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.date.today().isoformat()
+RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 GAPS={
  "g01_linoleic_human_uv":'(linoleic[tiab] OR "omega-6"[tiab] OR "n-6"[tiab] OR "seed oil*"[tiab] OR "safflower"[tiab] OR "sunflower oil"[tiab] OR "corn oil"[tiab] OR "soybean oil"[tiab]) AND (erythema[tiab] OR sunburn[tiab] OR "minimal erythema"[tiab]) AND humans[mh]',

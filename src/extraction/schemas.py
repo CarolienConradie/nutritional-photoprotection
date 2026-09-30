@@ -21,7 +21,6 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-
 # --------------------------------------------------------------------------- vocabularies
 # These mirror the PostgreSQL ENUM types in db/schema.sql. They are duplicated rather than
 # reflected so that extraction can run offline, against a JSON file, with no database.
@@ -134,7 +133,10 @@ class ValueType(str, Enum):
     percent_change_from_baseline = "percent_change_from_baseline"
     geometric_mean = "geometric_mean"
     proportion = "proportion"
-    count = "count"
+    # Shadows str.count on this str-backed Enum. The literal "count" is the value stored in
+    # ref.value_type, so renaming the member would mean a database migration for a typing
+    # nicety; nothing here ever calls .count() on a ValueType.
+    count = "count"  # type: ignore[assignment]
     ratio = "ratio"
 
 
@@ -180,7 +182,7 @@ class Provenance(BaseModel):
     notes: str | None = None
 
     @model_validator(mode="after")
-    def _check(self) -> "Provenance":
+    def _check(self) -> Provenance:
         if self.value_class not in (ValueClass.reported, ValueClass.not_reported):
             if not self.derivation_note:
                 raise ValueError(
@@ -202,7 +204,7 @@ class Quantity(BaseModel):
     provenance: Provenance
 
     @model_validator(mode="after")
-    def _check(self) -> "Quantity":
+    def _check(self) -> Quantity:
         if self.value is not None and self.unit is None:
             raise ValueError("a value must carry its original unit")
         if self.value is None and self.provenance.value_class is not ValueClass.not_reported:
@@ -243,7 +245,7 @@ class InterventionExtraction(BaseModel):
         return self.n_active_components > 1
 
     @model_validator(mode="after")
-    def _check(self) -> "InterventionExtraction":
+    def _check(self) -> InterventionExtraction:
         if self.intervention_type is InterventionType.isolated_supplement and self.n_active_components > 1:
             raise ValueError(
                 f"intervention_type='isolated_supplement' but {self.n_active_components} active "
@@ -273,7 +275,7 @@ class UvProtocolExtraction(BaseModel):
     body_site: str | None = None
 
     @model_validator(mode="after")
-    def _check(self) -> "UvProtocolExtraction":
+    def _check(self) -> UvProtocolExtraction:
         lo, hi = self.wavelength_min_nm, self.wavelength_max_nm
         if lo is not None and hi is not None and lo > hi:
             raise ValueError(f"wavelength_min_nm ({lo}) exceeds wavelength_max_nm ({hi})")
@@ -306,7 +308,7 @@ class OutcomeExtraction(BaseModel):
     synthesis_exclusion_reason: str | None = None
 
     @model_validator(mode="after")
-    def _check(self) -> "OutcomeExtraction":
+    def _check(self) -> OutcomeExtraction:
         if self.outcome_domain is OutcomeDomain.erythema_threshold and not self.protocol_key:
             raise ValueError(
                 "an erythema_threshold outcome must reference a uv protocol; MED is not "
@@ -362,13 +364,13 @@ class ArmExtraction(BaseModel):
     notes: str | None = None
 
     @model_validator(mode="after")
-    def _check(self) -> "ArmExtraction":
+    def _check(self) -> ArmExtraction:
         if self.n_allocated is not None and self.n_analysed is not None:
             if self.n_analysed > self.n_allocated:
                 raise ValueError(
                     f"n_analysed ({self.n_analysed}) exceeds n_allocated ({self.n_allocated})"
                 )
-        if None not in (self.n_male, self.n_female, self.n_allocated):
+        if self.n_male is not None and self.n_female is not None and self.n_allocated is not None:
             if self.n_male + self.n_female > self.n_allocated:
                 raise ValueError("n_male + n_female exceeds n_allocated")
         if self.fitzpatrick_min is not None and self.fitzpatrick_max is not None:
@@ -446,7 +448,7 @@ class TrialFamilyExtraction(BaseModel):
     notes: str | None = None
 
     @model_validator(mode="after")
-    def _check(self) -> "TrialFamilyExtraction":
+    def _check(self) -> TrialFamilyExtraction:
         primaries = [s for s in self.studies if s.report_role is ReportRole.primary_outcome_report]
         if len(primaries) != 1:
             raise ValueError(

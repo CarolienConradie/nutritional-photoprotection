@@ -4,7 +4,15 @@ Phase 1 recorded PMC status only. Unpaywall also covers publisher OA, author man
 repository deposits, so the true accessible fraction may be higher than 2/70.
 """
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, pathlib, collections, sys
+
+import collections
+import json
+import pathlib
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 
 EMAIL = "you@example.com"
 OUT = pathlib.Path("data/metadata/oa_availability.json")
@@ -16,7 +24,8 @@ def unpaywall(doi):
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         return {"_error": f"HTTP {e.code}"}
-    except Exception as e:
+    # URLError subclasses OSError; a malformed body raises JSONDecodeError, a ValueError.
+    except (OSError, ValueError) as e:
         return {"_error": str(e)}
 
 core = json.load(open("data/core_candidates.json"))
@@ -29,7 +38,6 @@ for r in fa:
 
 # Backfill DOIs from the raw EFetch XML. The first 1,423 abstracts were fetched before DOI
 # parsing was added, so abstracts.json carries no DOI for them.
-import xml.etree.ElementTree as ET
 missing = {p for p, d in targets.items() if not d}
 if missing:
     for x in sorted(pathlib.Path("data/raw/pubmed").glob("abstracts*.xml")):

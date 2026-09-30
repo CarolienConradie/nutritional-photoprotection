@@ -13,7 +13,13 @@ Molecular results are stored in schema `mol` and never pooled with the clinical 
 """
 from __future__ import annotations
 
-import argparse, datetime, json, pathlib, sys, warnings
+import argparse
+import datetime
+import json
+import pathlib
+import sys
+import warnings
+
 import numpy as np
 import pandas as pd
 import psycopg2
@@ -22,8 +28,8 @@ from psycopg2.extras import execute_values
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 warnings.filterwarnings("ignore")
 
-from src.molecular.geo_matrix import parse_series_matrix, annotate_gse86406  # noqa: E402
 from src.molecular.differential import differential_expression, dose_response  # noqa: E402
+from src.molecular.geo_matrix import annotate_gse86406, parse_series_matrix  # noqa: E402
 from src.molecular.pathways import enrichment  # noqa: E402
 
 PIPELINE = "npi-molecular-1.0"
@@ -40,7 +46,7 @@ def load():
     pm = pd.read_csv(PROBEMAP, sep="\t", dtype=str)
     probe2gene = dict(zip(pm["probe_id"], pm["gene_by_position"], strict=True))
     # Counted from the platform annotation rather than hardcoded into the report text.
-    coverage = {"probes_annotated": int(len(pm)),
+    coverage = {"probes_annotated": len(pm),
                 "probes_with_position": int(pm["gene_by_position"].notna().sum())}
     return sm, design, probe2gene, coverage
 
@@ -121,7 +127,7 @@ def main() -> int:
     doses = design.loc[irradiated, "vitd_dose_iu"].to_numpy(dtype=float)
     c3 = add_genes(dose_response(e, irradiated, doses, min_expr=MIN_EXPR), p2g)
 
-    background = {g for g in c1["gene"].dropna().unique()}
+    background = set(c1["gene"].dropna().unique())
     up = {r.gene for _, r in c1[(c1.adjusted_p_value < FDR) & (c1.log2_fold_change > 0)].iterrows()
           if r.gene}
     down = {r.gene for _, r in c1[(c1.adjusted_p_value < FDR) & (c1.log2_fold_change < 0)].iterrows()
@@ -130,9 +136,9 @@ def main() -> int:
     enr_down = enrichment(down, background)
 
     results = {
-        "generated": datetime.date.today().isoformat(), "pipeline": PIPELINE,
+        "generated": datetime.datetime.now(datetime.UTC).date().isoformat(), "pipeline": PIPELINE,
         "dataset": "GSE86406", "samples": int(e.shape[1]), "probes_total": int(e.shape[0]),
-        "probes_tested": int(len(c1)), "fdr_threshold": FDR, "min_log2_expression": MIN_EXPR,
+        "probes_tested": len(c1), "fdr_threshold": FDR, "min_log2_expression": MIN_EXPR,
         **coverage,
         "groups": {k: int(v) for k, v in design["group"].value_counts().items()},
         "contrasts": {

@@ -5,7 +5,15 @@ RefSeq nuccore titles carry the symbol in parentheses, e.g.
 cached so the annotation runs once.
 """
 from __future__ import annotations
-import json, pathlib, re, sys, time, urllib.parse, urllib.request
+
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 import pandas as pd
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"

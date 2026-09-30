@@ -5,7 +5,14 @@ read on a publisher site, no reuse licence) is NOT, so those are flagged for man
 rather than automated retrieval.
 """
 from __future__ import annotations
-import json, re, time, urllib.parse, urllib.request, pathlib, collections
+
+import collections
+import json
+import pathlib
+import re
+import time
+import urllib.parse
+import urllib.request
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 OUT = pathlib.Path("data/metadata/fulltext_sources.json")
@@ -32,7 +39,8 @@ def epmc(pmid):
         with urllib.request.urlopen(f"{EPMC}/search?{q}", timeout=40) as f:
             res = json.loads(f.read().decode())["resultList"]["result"]
             return res[0] if res else {}
-    except Exception as e:
+    # Network (OSError), malformed JSON (ValueError), or a payload missing resultList.
+    except (OSError, ValueError, KeyError) as e:
         return {"_error": str(e)}
 
 out = {}

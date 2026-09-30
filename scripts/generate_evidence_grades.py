@@ -5,7 +5,11 @@ grade cannot silently drift from the evidence. Criteria: docs/evidence_grading.m
 """
 from __future__ import annotations
 
-import argparse, datetime, json, pathlib
+import argparse
+import datetime
+import json
+import pathlib
+
 import psycopg2
 import psycopg2.extras
 
@@ -126,7 +130,7 @@ def main() -> int:
                       "consumed foods such as oily fish.",
     })
 
-    payload = {"generated": datetime.date.today().isoformat(),
+    payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
                "framework": "docs/evidence_grading.md", "grades": G}
     (GEN / "evidence_grades.json").write_text(json.dumps(payload, indent=2) + "\n")
 

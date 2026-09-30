@@ -9,7 +9,6 @@ is rolled back, so results do not depend on which evidence is currently loaded.
 import psycopg2
 import pytest
 
-
 # ---------------------------------------------------------------- trial_families
 
 def test_companion_publications_do_not_inflate_participant_count(cur, trial):

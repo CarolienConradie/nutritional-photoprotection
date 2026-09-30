@@ -16,7 +16,7 @@ import pathlib
 import sys
 
 import psycopg2
-from psycopg2.extras import execute_values, Json
+from psycopg2.extras import Json, execute_values
 
 log = logging.getLogger("npi.ingest")
 
@@ -226,7 +226,7 @@ def main(argv=None) -> int:
 
     abstracts = _load(DATA / "raw" / "pubmed" / "abstracts.json")
     retrieved_at = dt.datetime.fromisoformat(
-        next(iter(abstracts.values()))["retrieval_date"]).replace(tzinfo=dt.timezone.utc)
+        next(iter(abstracts.values()))["retrieval_date"]).replace(tzinfo=dt.UTC)
 
     conn = connect(args.dsn)
     try:

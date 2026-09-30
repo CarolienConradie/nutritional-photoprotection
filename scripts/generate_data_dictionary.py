@@ -4,7 +4,11 @@ Queries the catalogue directly rather than reading a TSV dump someone made by ha
 is a snapshot, and a snapshot is the thing that drifts. Run it with no arguments after any
 migration.
 """
-import argparse, collections, datetime, pathlib, re
+import argparse
+import collections
+import datetime
+import pathlib
+import re
 
 import psycopg2
 
@@ -89,7 +93,7 @@ lines = [
     "# Data Dictionary",
     "",
     "**Generated from the live schema** by `scripts/generate_data_dictionary.py`. Do not edit by",
-    f"hand — regenerate it. Last generated {datetime.date.today().isoformat()} from `db/schema.sql`.",
+    f"hand — regenerate it. Last generated {datetime.datetime.now(datetime.UTC).date().isoformat()} from `db/schema.sql`.",
     "",
     f"{len(by_table)} tables across three schemas. The authoritative definition is `db/schema.sql`;",
     "this file exists so the schema can be read without reading SQL.",

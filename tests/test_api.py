@@ -7,8 +7,8 @@ These run against whatever database NPI_TEST_DSN points at. They assert shape an
 never particular evidence values, so they pass on an empty schema and on a populated one.
 """
 import os
-import sys
 import pathlib
+import sys
 
 import pytest
 
@@ -18,9 +18,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 os.environ.setdefault("NPI_DSN", os.environ.get("NPI_TEST_DSN", "dbname=npi_dev"))
 os.environ["NPI_DSN"] = os.environ.get("NPI_TEST_DSN", os.environ["NPI_DSN"])
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 
-from api.main import app  # noqa: E402
+from api.main import app
 
 client = TestClient(app)
 

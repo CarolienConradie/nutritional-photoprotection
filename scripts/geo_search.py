@@ -1,10 +1,19 @@
 """Discover and inspect GEO series relevant to human skin UV response."""
 from __future__ import annotations
-import json, sys, time, urllib.parse, urllib.request, pathlib, datetime, re
+
+import datetime
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
 RAW=pathlib.Path("data/raw/geo"); RAW.mkdir(parents=True,exist_ok=True)
-TODAY=datetime.date.today().isoformat()
+TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 QUERIES={
  "geo01_uv_skin_human":'(ultraviolet[All Fields] OR "UVB"[All Fields] OR "UVA"[All Fields] OR "solar simulated"[All Fields]) AND skin[All Fields] AND "Homo sapiens"[Organism] AND ("expression profiling by array"[DataSet Type] OR "expression profiling by high throughput sequencing"[DataSet Type])',
@@ -61,4 +70,4 @@ prio.sort(key=lambda r:(not r["in_vivo_skin"], -(r["n_samples"] or 0)))
 print(f"\nTotal GSE found: {len(scored)} | human+UV relevant: {len(prio)}\n")
 print("=== HUMAN + UV-RELEVANT GEO SERIES (in-vivo first) ===")
 for r in prio[:45]:
-    print(f"{r['accession']:10s} n={str(r['n_samples']):>4s} {'INVIVO' if r['in_vivo_skin'] else '      '} {r['pubdate'][:10]:10s} {r['title'][:92]}")
+    print(f"{r['accession']:10s} n={r['n_samples']!s:>4s} {'INVIVO' if r['in_vivo_skin'] else '      '} {r['pubdate'][:10]:10s} {r['title'][:92]}")

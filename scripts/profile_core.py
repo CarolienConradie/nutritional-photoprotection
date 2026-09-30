@@ -1,6 +1,10 @@
 """Profile the core extraction candidates: nutrient class, design, sample size, open access."""
 from __future__ import annotations
-import json, re, csv, collections
+
+import collections
+import csv
+import json
+import re
 
 core=json.load(open("data/core_candidates.json"))
 CLASSES=[("omega3",r"omega[- ]?3|\bn-3\b|eicosapentaenoic|docosahexaenoic|\bEPA\b|\bDHA\b|fish oil|alpha[- ]linolenic"),
@@ -43,6 +47,6 @@ print("\nBY NUTRIENT CLASS (studies may appear in >1):")
 c=collections.Counter(x for r in rows for x in r["nutrient_classes"])
 for k,v in c.most_common(): print(f"  {k:22s} {v:3d}")
 print(f"  {'(unclassified)':22s} {sum(1 for r in rows if not r['nutrient_classes']):3d}")
-print("\nBY DECADE:"); 
+print("\nBY DECADE:")
 d=collections.Counter((int(r['year'])//10*10) for r in rows if r['year'].isdigit())
 for k,v in sorted(d.items()): print(f"  {k}s {v}")

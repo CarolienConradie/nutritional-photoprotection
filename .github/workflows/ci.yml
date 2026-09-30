@@ -49,8 +49,15 @@ jobs:
           python-version-file: .python-version
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
         name: Install
+
+      # The Python side had no lint or type gate at all, while the dashboard had both.
+      - run: ruff check .
+        name: Lint
+
+      - run: mypy
+        name: Typecheck
 
       - name: Apply schema
         run: |

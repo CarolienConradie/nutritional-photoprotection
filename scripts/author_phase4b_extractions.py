@@ -5,15 +5,36 @@ the set of computable between-arm effects. Two are uncontrolled before/after des
 extend the design-gradient analysis.
 """
 from __future__ import annotations
-import datetime as dt, pathlib, sys
+
+import datetime as dt
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from src.extraction.schemas import (  # noqa: E402
-    ArmExtraction, ArmRole, Confidence, DispersionType, ErythemaScoring, ExtractionMethod,
-    InterventionComponent, InterventionExtraction, InterventionType, OutcomeDomain,
-    OutcomeExtraction, PopulationType, Provenance, Quantity, ReportRole, StudyDesign,
-    StudyReference, TrialFamilyExtraction, UvProtocolExtraction, ValueClass, ValueType,
+from src.extraction.schemas import (
+    ArmExtraction,
+    ArmRole,
+    Confidence,
+    DispersionType,
+    ErythemaScoring,
+    ExtractionMethod,
+    InterventionComponent,
+    InterventionExtraction,
+    InterventionType,
+    OutcomeDomain,
+    OutcomeExtraction,
+    PopulationType,
+    Provenance,
+    Quantity,
+    ReportRole,
+    StudyDesign,
+    StudyReference,
+    TrialFamilyExtraction,
+    UvProtocolExtraction,
     UvSourceType,
+    ValueClass,
+    ValueType,
 )
 
 OUT = pathlib.Path("data/extraction")
@@ -41,7 +62,7 @@ def med(pmid, tp, days, val, sd, n, protocol="uvb", synth=True, p=None, cmp_=Non
         outcome_name="MED", timepoint_label=tp, timepoint_days=days, value_type=ValueType.mean,
         quantity=Q(val, "mJ/cm2", "Table / Results"), dispersion_type=DispersionType.sd,
         dispersion_value=sd, n_analysed=n, protocol_key=protocol, p_value=p,
-        p_value_operator="=" if p else "=", use_in_synthesis=synth, comparison=cmp_)
+        p_value_operator="=", use_in_synthesis=synth, comparison=cmp_)
 
 
 T: list[TrialFamilyExtraction] = []
