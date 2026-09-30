@@ -177,6 +177,16 @@ def main() -> int:
                 if sd1 is None or sd2 is None or not n1 or not n2:
                     continue
                 assum = {**as1, **as2, "comparator_arm": ck}
+                # A multi-arm trial with one control produces correlated effects: the same
+                # control participants stand behind each comparison, so the estimates are
+                # not independent and their reference n is counted more than once.
+                # pomegranate_2019 is the live case -- one placebo arm of 25 serving both
+                # pom_extract and pom_juice. Nothing pools these effects, so this does not
+                # bias a summary estimate, but anything that later counts participants or
+                # weights estimates has to know.
+                if len(active) > 1:
+                    assum["shared_comparator_arm"] = True
+                    assum["comparator_shared_with_n_active_arms"] = len(active)
                 try:
                     g = hedges_g(float(ep_a["std_value"]), sd1, n1,
                                  float(ep_c["std_value"]), sd2, n2, assumptions=assum)
@@ -333,6 +343,23 @@ def write_report(controlled, uncontrolled):
               "conversion, not a finding.**", ""]
     else:
         L += ["None.", ""]
+
+    # Multi-arm trials with a single control produce correlated estimates. Stated because
+    # the effect count and the reference participant totals both read as if independent.
+    shared = [c for c in controlled if c["hedges_g"].assumptions.get("shared_comparator_arm")]
+    if shared:
+        L += ["### Shared comparator arms", ""]
+        by_family: dict[str, list[str]] = {}
+        for c in shared:
+            by_family.setdefault(f"{c['family_key']} / {c['comparator_arm']}", []).append(
+                c["active_arm"])
+        L += _md(["trial / comparator", "active arms compared against it"],
+                 [(k, ", ".join(f"`{a}`" for a in v)) for k, v in sorted(by_family.items())])
+        L += ["",
+              "Each of these comparisons is against the **same control participants**, so the "
+              "estimates are correlated and the control arm's n is counted once per "
+              "comparison. Nothing here pools them, so no summary estimate is biased, but "
+              "the effect count below is not a count of independent experiments.", ""]
 
     L += ["### Sensitivity: dropping every approximation-dependent estimate", ""]
     clean = [c for c in controlled if not c["hedges_g"].depends_on_approximation]
