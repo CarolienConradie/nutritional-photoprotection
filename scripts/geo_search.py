@@ -10,8 +10,10 @@ import time
 import urllib.parse
 import urllib.request
 
+from _ncbi import request_interval, tool_params
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
+TOOL=tool_params(); PAUSE=request_interval()
 RAW=pathlib.Path("data/raw/geo"); RAW.mkdir(parents=True,exist_ok=True)
 TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
@@ -38,7 +40,7 @@ for k,term in QUERIES.items():
     ids=res["esearchresult"]["idlist"]; n=int(res["esearchresult"]["count"])
     (RAW/f"{k}.esearch.json").write_text(json.dumps({"query":term,"retrieved":TODAY,"result":res},indent=2))
     print(f"{k}: {n} hits, {len(ids)} retrieved")
-    time.sleep(0.4)
+    time.sleep(PAUSE)
     for i in range(0,len(ids),100):
         s=json.loads(eutil("esummary",{"db":"gds","id":",".join(ids[i:i+100]),"retmode":"json"}))
         (RAW/f"{k}.esummary.{i}.json").write_text(json.dumps(s,indent=2))
@@ -53,7 +55,7 @@ for k,term in QUERIES.items():
                 "url":f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={acc}",
                 "found_by":[],"retrieval_date":TODAY})
             rec["found_by"].append(k)
-        time.sleep(0.4)
+        time.sleep(PAUSE)
 
 UVRX=re.compile(r"\bUV[ABC]?\b|ultraviolet|solar[- ]simulat|sunburn|photoag|erythema",re.I)
 HUMAN=lambda r: "Homo sapiens" in (r["taxon"] or "")

@@ -14,7 +14,9 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-EMAIL = "you@example.com"
+from _ncbi import CONTACT_EMAIL
+
+EMAIL = CONTACT_EMAIL
 OUT = pathlib.Path("data/metadata/oa_availability.json")
 
 def unpaywall(doi):

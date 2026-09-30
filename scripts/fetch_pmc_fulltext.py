@@ -22,8 +22,12 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from _ncbi import request_interval, tool_params
+
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
+
+TOOL = tool_params()
+PAUSE = request_interval()
 RAW = pathlib.Path("data/raw/fulltext"); RAW.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path("data/metadata/fulltext_sources.json")
 MANIFEST = pathlib.Path("data/metadata/fulltext_manifest.json")
@@ -135,7 +139,7 @@ def main() -> int:
         # Network (OSError) or XML that EFetch returned truncated (ParseError/ValueError).
         except (OSError, ValueError, ET.ParseError) as e:
             print(f"  FAIL {pmid}  {str(e)[:70]}")
-        time.sleep(0.5)
+        time.sleep(PAUSE)
     MANIFEST.write_text(json.dumps(manifest, indent=2))
     print(f"\nfull bodies retrieved: {got}/{len(targets)}")
     return 0

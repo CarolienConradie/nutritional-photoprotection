@@ -17,10 +17,13 @@ import sys
 import time
 import urllib.request
 
+from _ncbi import user_agent
+
 RAW = pathlib.Path("data/raw/fulltext"); RAW.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path("data/metadata/fulltext_sources.json")
 MANIFEST = pathlib.Path("data/metadata/fulltext_manifest.json")
-UA = "NPI-research-bot/0.1 (systematic review; you@example.com)"
+
+UA = user_agent()
 
 
 def fetch(url: str) -> tuple[bytes, str]:

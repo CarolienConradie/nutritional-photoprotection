@@ -10,8 +10,12 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from _ncbi import request_interval, tool_params
+
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
+
+TOOL = tool_params()
+PAUSE = request_interval()
 RAW = pathlib.Path("data/raw/pubmed")
 TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
 
@@ -53,7 +57,7 @@ for i in range(0, len(pmids), 200):
             "retrieval_date": TODAY,
         }
     print(f"  {i+len(chunk)}/{len(pmids)}", file=sys.stderr)
-    time.sleep(0.5)
+    time.sleep(PAUSE)
 
 json.dump(records, open(RAW / "abstracts.json", "w"), indent=1)
 print(f"abstracts captured: {sum(1 for r in records.values() if r['abstract'])}/{len(records)}")

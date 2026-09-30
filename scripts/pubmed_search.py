@@ -14,11 +14,15 @@ import time
 import urllib.parse
 import urllib.request
 
+from _ncbi import request_interval, tool_params
+
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 RAW = pathlib.Path("data/raw/pubmed")
 RAW.mkdir(parents=True, exist_ok=True)
 TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
-TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
+
+TOOL = tool_params()
+PAUSE = request_interval()
 
 QUERIES = {
  "q01_med_omega3": '"minimal erythema dose"[tiab] AND (omega-3[tiab] OR n-3[tiab] OR EPA[tiab] OR DHA[tiab] OR "fish oil"[tiab] OR eicosapentaenoic[tiab] OR docosahexaenoic[tiab])',
@@ -51,14 +55,47 @@ def eutil(endpoint: str, params: dict) -> str:
 register: dict[str, dict] = {}
 summary_rows = []
 
+PAGE = 500          # ESearch's practical retmax per request
+MAX_IDS = 5000      # a query returning more than this is too broad to be a recall check
+
+
+def esearch_all(term: str) -> tuple[list[str], int, dict]:
+    """Every matching PMID, paging with retstart rather than stopping at the first retmax.
+
+    A single retmax=500 request silently capped recall: q11_reviews matched 512 records and
+    kept 500, and the gap search's g08 matched 506 and kept 300 -- 41% of the hits for a
+    query whose whole purpose was checking recall. The cap was disclosed in the PRISMA
+    output but never lifted.
+    """
+    ids: list[str] = []
+    first: dict = {}
+    while True:
+        res = json.loads(eutil("esearch", {"db": "pubmed", "term": term, "retmax": PAGE,
+                                           "retstart": len(ids), "retmode": "json"}))
+        result = res.get("esearchresult", {})
+        if "ERROR" in result or "idlist" not in result:
+            raise RuntimeError(f"ESearch returned no idlist for {term!r}: "
+                               f"{result.get('ERROR', result)}")
+        first = first or res
+        page = result["idlist"]
+        ids.extend(page)
+        total = int(result["count"])
+        if len(ids) >= total or not page or len(ids) >= MAX_IDS:
+            if len(ids) < total:
+                print(f"  WARNING: stopped at {len(ids)} of {total} hits (MAX_IDS)",
+                      file=sys.stderr)
+            return ids, total, first
+        time.sleep(PAUSE)
+
+
 for key, term in QUERIES.items():
     print(f"[{key}] searching...", file=sys.stderr)
-    res = json.loads(eutil("esearch", {"db": "pubmed", "term": term, "retmax": 500, "retmode": "json"}))
-    ids = res["esearchresult"]["idlist"]
-    count = int(res["esearchresult"]["count"])
-    (RAW / f"{key}.esearch.json").write_text(json.dumps({"query": term, "retrieved": TODAY, "result": res}, indent=2))
+    ids, count, res = esearch_all(term)
+    (RAW / f"{key}.esearch.json").write_text(json.dumps(
+        {"query": term, "retrieved": TODAY, "retrieved_ids": len(ids), "total_hits": count,
+         "idlist": ids, "result": res}, indent=2))
     summary_rows.append({"query_id": key, "term": term, "total_hits": count, "retrieved_ids": len(ids)})
-    time.sleep(0.4)
+    time.sleep(PAUSE)
 
     for i in range(0, len(ids), 200):
         chunk = ids[i:i+200]
@@ -81,7 +118,7 @@ for key, term in QUERIES.items():
                 "retrieval_date": TODAY,
             })
             rec["found_by"].append(key)
-        time.sleep(0.4)
+        time.sleep(PAUSE)
 
 json.dump(summary_rows, open("data/metadata/pubmed_query_log.json", "w"), indent=2)
 json.dump(list(register.values()), open("data/raw/pubmed/candidate_register.json", "w"), indent=2)

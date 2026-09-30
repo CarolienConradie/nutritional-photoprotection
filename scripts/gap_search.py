@@ -9,8 +9,10 @@ import time
 import urllib.parse
 import urllib.request
 
+from _ncbi import request_interval, tool_params
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
+TOOL=tool_params(); PAUSE=request_interval()
 RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 GAPS={
@@ -32,12 +34,34 @@ def eutil(ep,params):
             if a==3: raise
             print(f"  retry {a+1} ({e})", file=sys.stderr)
             time.sleep(3*(a+1))
+PAGE=500; MAX_IDS=5000
+
+def esearch_all(term):
+    """Every matching PMID, paging with retstart. g08_nutrient_med_broad matched 506 and
+    kept 300 under the old retmax=300 cap -- 41% of the hits discarded by a query whose
+    only job was to check that the main search had not missed anything."""
+    ids=[]; first=None
+    while True:
+        res=json.loads(eutil("esearch",{"db":"pubmed","term":term,"retmax":PAGE,
+                                        "retstart":len(ids),"retmode":"json"}))
+        r=res.get("esearchresult",{})
+        if "idlist" not in r:
+            raise RuntimeError(f"ESearch returned no idlist for {term!r}: {r.get('ERROR', r)}")
+        first=first or res
+        ids.extend(r["idlist"]); total=int(r["count"])
+        if len(ids)>=total or not r["idlist"] or len(ids)>=MAX_IDS:
+            if len(ids)<total:
+                print(f"  WARNING: stopped at {len(ids)} of {total} hits (MAX_IDS)",file=sys.stderr)
+            return ids,total,first
+        time.sleep(PAUSE)
+
 out={}
 for k,term in GAPS.items():
-    res=json.loads(eutil("esearch",{"db":"pubmed","term":term,"retmax":300,"retmode":"json"}))
-    ids=res["esearchresult"]["idlist"]; n=int(res["esearchresult"]["count"])
-    (RAW/f"{k}.esearch.json").write_text(json.dumps({"query":term,"retrieved":TODAY,"result":res},indent=2))
-    time.sleep(0.4)
+    ids,n,res=esearch_all(term)
+    (RAW/f"{k}.esearch.json").write_text(json.dumps(
+        {"query":term,"retrieved":TODAY,"retrieved_ids":len(ids),"total_hits":n,
+         "idlist":ids,"result":res},indent=2))
+    time.sleep(PAUSE)
     docs=[]
     for i in range(0,len(ids),200):
         s=json.loads(eutil("esummary",{"db":"pubmed","id":",".join(ids[i:i+200]),"retmode":"json"}))
@@ -46,7 +70,7 @@ for k,term in GAPS.items():
             if d: docs.append({"pmid":p,"year":(d.get("pubdate") or "")[:4],"title":d.get("title",""),
                                "pubtypes":d.get("pubtype",[]),
                                "doi":next((a["value"] for a in d.get("articleids",[]) if a["idtype"]=="doi"),None)})
-        time.sleep(0.4)
+        time.sleep(PAUSE)
     out[k]={"term":term,"count":n,"docs":docs}
     print(f"\n### {k}  (total hits {n})")
     for d in sorted(docs,key=lambda x:-int(x["year"] or 0))[:40]:

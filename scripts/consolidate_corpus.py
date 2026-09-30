@@ -11,8 +11,10 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from _ncbi import request_interval, tool_params
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
+TOOL=tool_params(); PAUSE=request_interval()
 RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 abstracts=json.load(open(RAW/"abstracts.json"))
@@ -44,7 +46,7 @@ for i in range(0,len(new),200):
             "doi":next((e.text for e in art.iter("ArticleId") if e.get("IdType")=="doi"),None),
             "pmc":next((e.text for e in art.iter("ArticleId") if e.get("IdType")=="pmc"),None),
             "retrieval_date":TODAY}
-    time.sleep(0.5)
+    time.sleep(PAUSE)
 json.dump(abstracts,open(RAW/"abstracts.json","w"),indent=1)
 print(f"corpus size: {len(abstracts)}")
 
