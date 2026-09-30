@@ -8,6 +8,7 @@ import argparse
 import collections
 import datetime
 import json
+import os
 import pathlib
 
 import psycopg2
@@ -34,7 +35,7 @@ def md_table(headers, data, aligns=None):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     ap.add_argument("--out-md", default="reports/generated/PHASE3_coverage_report.md")
     ap.add_argument("--out-json", default="reports/generated/coverage_phase3.json")
     a = ap.parse_args()

@@ -55,6 +55,10 @@ CREATE TYPE ref.value_class AS ENUM (
     'not_reported'           -- explicitly absent in the source
 );
 
+-- NOTE ON ORDERING: PostgreSQL orders an enum by declaration order, so on this type
+-- 'high' < 'medium' < 'low'. ORDER BY confidence therefore sorts most-confident first,
+-- and `confidence > 'medium'` means LESS confident, not more. Nothing currently sorts or
+-- compares on this column; anything that starts to should say which it means.
 CREATE TYPE ref.confidence AS ENUM ('high', 'medium', 'low');
 
 CREATE TYPE ref.extraction_method AS ENUM (

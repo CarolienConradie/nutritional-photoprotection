@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import pathlib
 import sys
 import warnings
@@ -56,7 +57,7 @@ FEATURES = ["n_analysed", "fitzpatrick_min", "mean_age", "duration_days",
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn)
     df = pd.read_sql(QUERY, conn); conn.close()

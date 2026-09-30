@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import pathlib
 import sys
 import warnings
@@ -111,7 +112,7 @@ def add_genes(df, probe2gene):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
 
     sm, design, p2g, coverage = load()

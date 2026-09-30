@@ -18,6 +18,7 @@ import argparse
 import datetime
 import json
 import math
+import os
 import pathlib
 import sys
 from collections import defaultdict
@@ -140,7 +141,7 @@ def baseline(rows):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn); conn.autocommit = False
     cur = conn.cursor()

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import pathlib
 import sys
 
@@ -143,7 +144,7 @@ def load_nhanes(cur) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args(argv)
     conn = psycopg2.connect(a.dsn); conn.autocommit = False
     try:

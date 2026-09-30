@@ -4,13 +4,14 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import pathlib
 
 import psycopg2
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     ap.add_argument("--out", default="reports/generated/prisma_phase1.json")
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn); cur = conn.cursor()

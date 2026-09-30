@@ -7,6 +7,7 @@ migration.
 import argparse
 import collections
 import datetime
+import os
 import pathlib
 import re
 
@@ -24,7 +25,7 @@ def flat(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").strip())
 
 ap = argparse.ArgumentParser(description=__doc__)
-ap.add_argument("--dsn", default="dbname=npi_dev")
+ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
 ap.add_argument("--out", default="docs/data_dictionary.md")
 _a = ap.parse_args()
 OUT = pathlib.Path(_a.out)
