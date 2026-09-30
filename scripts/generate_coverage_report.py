@@ -7,10 +7,10 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
-import json
 import os
 import pathlib
 
+import _report_json as report_json
 import psycopg2
 
 
@@ -242,7 +242,7 @@ def main() -> int:
                                             strict=True)) for d in domains],
                "missingness": [dict(zip(("field", "missing", "total"), m, strict=True))
                                for m in missing]}
-    pathlib.Path(a.out_json).write_text(json.dumps(payload, indent=2) + "\n")
+    pathlib.Path(a.out_json).write_text(report_json.dumps(payload))
 
     print("\n".join(L[:24]))
     print(f"\nwrote {a.out_md} and {a.out_json}")

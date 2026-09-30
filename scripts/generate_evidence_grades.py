@@ -11,6 +11,7 @@ import json
 import os
 import pathlib
 
+import _report_json as report_json
 import psycopg2
 import psycopg2.extras
 
@@ -133,7 +134,7 @@ def main() -> int:
 
     payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
                "framework": "docs/evidence_grading.md", "grades": G}
-    (GEN / "evidence_grades.json").write_text(json.dumps(payload, indent=2) + "\n")
+    (GEN / "evidence_grades.json").write_text(report_json.dumps(payload))
 
     order = ["Strong", "Moderate", "Limited", "Very limited", "Conflicting",
              "Insufficient evidence"]

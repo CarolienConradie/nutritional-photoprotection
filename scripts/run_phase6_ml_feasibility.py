@@ -22,6 +22,7 @@ import psycopg2
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
+import _report_json as report_json  # noqa: E402
 from sklearn.dummy import DummyRegressor  # noqa: E402
 from sklearn.ensemble import RandomForestRegressor  # noqa: E402
 from sklearn.linear_model import Ridge  # noqa: E402
@@ -146,7 +147,7 @@ def main() -> int:
                                         for k, v in design_means.iterrows()}
 
     pathlib.Path("reports/generated/phase6_ml_feasibility.json").write_text(
-        json.dumps(results, indent=2) + "\n")
+        report_json.dumps(results))
 
     rf = headline["random forest"]; dm = headline["mean baseline"]
     jk = results["stability_jackknife_r2"]

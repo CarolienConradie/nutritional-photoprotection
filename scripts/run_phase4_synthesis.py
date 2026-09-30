@@ -23,6 +23,7 @@ import pathlib
 import sys
 from collections import defaultdict
 
+import _report_json as report_json
 import psycopg2
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -268,7 +269,7 @@ def main() -> int:
                "uncontrolled": [{**{k: v for k, v in u.items() if k != "effect"},
                                  "effect": u["effect"].__dict__} for u in uncontrolled]}
     pathlib.Path("reports/generated/phase4_effects.json").write_text(
-        json.dumps(payload, indent=2, default=str) + "\n")
+        report_json.dumps(payload, default=str))
 
     write_report(controlled, uncontrolled)
     make_figures(controlled, uncontrolled)

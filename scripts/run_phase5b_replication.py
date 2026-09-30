@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import datetime
-import json
 import pathlib
 import sys
 import warnings
@@ -26,6 +25,8 @@ from scipy import stats
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import _report_json as report_json  # noqa: E402
+
 from src.molecular.differential import differential_expression  # noqa: E402
 from src.molecular.geo_matrix import annotate_gse86406, parse_series_matrix  # noqa: E402
 
@@ -130,7 +131,7 @@ def main() -> int:
                "signature_source": "GSE86406 C1 (irradiated vs unirradiated)",
                "replications": results}
     pathlib.Path("reports/generated/phase5b_replication.json").write_text(
-        json.dumps(payload, indent=2) + "\n")
+        report_json.dumps(payload))
 
     write_report(payload, sig, frames)
     make_figure(sig, frames)

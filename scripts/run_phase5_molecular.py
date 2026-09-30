@@ -29,6 +29,8 @@ from psycopg2.extras import execute_values
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 warnings.filterwarnings("ignore")
 
+import _report_json as report_json  # noqa: E402
+
 from src.molecular.differential import differential_expression, dose_response  # noqa: E402
 from src.molecular.geo_matrix import annotate_gse86406, parse_series_matrix  # noqa: E402
 from src.molecular.pathways import enrichment  # noqa: E402
@@ -158,7 +160,7 @@ def main() -> int:
         "positive_control": positive_control(c1, c2, p2g),
     }
     pathlib.Path("reports/generated/phase5_molecular.json").write_text(
-        json.dumps(results, indent=2, default=str) + "\n")
+        report_json.dumps(results, default=str))
 
     persist(a.dsn, c1, c2, c3, design, e)
     write_report(results, c1, c2, c3, p2g)
