@@ -164,8 +164,15 @@ def load_screening(cur, record_ids: dict[str, int]) -> dict[str, int]:
     """Record one rule-based title/abstract decision per record, with its evidence."""
     corpus = _load(DATA / "corpus_screened.json")
     core = {r["pmid"] for r in _load(DATA / "core_candidates.json")}
+    # Evidence terms come from the corpus itself, which consolidate_corpus.py screens in
+    # full. data/interim_screening.json is written two steps earlier, before the gap-search
+    # records are merged, so taking evidence from it left a third of the decisions with no
+    # terms at all. It is still consulted as a fallback for anything the corpus lacks.
     screened = _load(DATA / "interim_screening.json")
     evidence = {r["pmid"]: r.get("evidence_terms", {}) for r in screened}
+    for r in corpus:
+        if r.get("evidence_terms"):
+            evidence[r["pmid"]] = r["evidence_terms"]
 
     rows, counts = [], {"include": 0}
     for r in corpus:

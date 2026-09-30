@@ -181,6 +181,29 @@ def test_truncated_query_is_detected_automatically(cur):
     assert cur.fetchone()[0] is False
 
 
+def test_positive_screening_decisions_cite_their_evidence(cur):
+    """A decision made because something matched must record what matched.
+
+    evidence_terms records the strings that triggered a decision, so an inclusion or an
+    exclusion for a positive finding -- it is a review, it is an animal study, the route is
+    topical -- has something to cite. Exclusions for an absence (no human participants, no
+    nutritional exposure) legitimately cite nothing, and some of those records carry no
+    abstract at all, so they are exempt.
+
+    This once failed silently for a third of the corpus: evidence_terms was read from
+    data/interim_screening.json, written before the gap-search records were merged in, so
+    695 of 2,128 decisions landed with '{}'.
+    """
+    cur.execute("""
+        SELECT count(*) FROM lit.screening_decisions
+         WHERE stage = 'title_abstract'
+           AND evidence_terms = '{}'::jsonb
+           AND (decision = 'include'
+                OR reason_code IN ('review_article', 'animal_study', 'topical_route'))
+    """)
+    assert cur.fetchone()[0] == 0
+
+
 def test_prisma_balances(cur):
     """Includes plus exclusions must account for every screened record."""
     cur.execute("""SELECT count(*) FILTER (WHERE decision='include'),
