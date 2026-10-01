@@ -122,7 +122,7 @@
     "has_body": false,
     "retrieved": "2026-08-22",
     "license": null,
-    "licence_check": "no Creative Commons licence in the article's permissions block"
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "31797305": {
     "source": "pmc_efetch",
@@ -150,17 +150,16 @@
     "has_body": false,
     "retrieved": "2026-08-22",
     "license": null,
-    "licence_check": "no Creative Commons licence in the article's permissions block"
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "22849563": {
     "source": "pmc_efetch",
     "pmcid": "PMC4556114",
-    "text_path": "data/raw/fulltext/22849563.txt",
-    "chars": 37133,
-    "has_body": true,
-    "retrieved": "2026-08-22",
+    "chars": 0,
+    "has_body": false,
+    "retrieved": "2026-10-01",
     "license": null,
-    "licence_check": "no Creative Commons licence in the article's permissions block"
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "687504": {
     "source": "pmc_efetch",
@@ -170,6 +169,6 @@
     "has_body": false,
     "retrieved": "2026-08-22",
     "license": null,
-    "licence_check": "no Creative Commons licence in the article's permissions block"
+    "skipped": "no Creative Commons licence in the article's permissions block"
   }
 }
