@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  # Every branch, not just main: a feature branch that cannot run CI is a branch whose
+  # tests you find out about after merging. Concurrency below cancels superseded runs, so
+  # this costs one run per push rather than one per commit.
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -41,21 +42,37 @@ jobs:
       PGDATABASE: npi_test
       NPI_TEST_DSN: host=localhost user=postgres password=postgres dbname=npi_test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version-file: .python-version
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
         name: Install
+
+      # The Python side had no lint or type gate at all, while the dashboard had both.
+      - run: ruff check .
+        name: Lint
+
+      - run: mypy
+        name: Typecheck
 
       - name: Apply schema
         run: |
           psql -v ON_ERROR_STOP=1 -q -f db/schema.sql
           psql -v ON_ERROR_STOP=1 -q -f db/seed_reference.sql
           for m in db/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$m"; done
+
+      # The real corpus is fetched from NCBI and not committed, so without a stand-in the
+      # PRISMA-arithmetic and data-invariant tests skipped or had nothing to check. These
+      # fixtures are the shape of the real data, small enough to read, and carry the cases
+      # that matter: a truncated query, a companion publication, a figure-digitised value.
+      - name: Load test fixtures
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f db/fixture_discovery.sql
+          psql -v ON_ERROR_STOP=1 -q -f db/fixture_phase1_trials.sql
 
       - run: python -m pytest tests -q
         name: Test
@@ -68,9 +85,9 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm

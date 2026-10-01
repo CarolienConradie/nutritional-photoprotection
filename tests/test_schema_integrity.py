@@ -9,7 +9,6 @@ is rolled back, so results do not depend on which evidence is currently loaded.
 import psycopg2
 import pytest
 
-
 # ---------------------------------------------------------------- trial_families
 
 def test_companion_publications_do_not_inflate_participant_count(cur, trial):
@@ -180,6 +179,70 @@ def test_truncated_query_is_detected_automatically(cur):
                    (query_id, source, query_string, executed_at, total_hits, retrieved)
                    VALUES ('t_full','pubmed','x',now(),7,7) RETURNING truncated""")
     assert cur.fetchone()[0] is False
+
+
+def test_every_stored_number_carries_provenance(cur):
+    """No numeric outcome may exist without a value_provenance row.
+
+    schema.sql states this as an invariant -- "every single field carries a row in
+    value_provenance classifying it" -- but no DDL enforces it and none can: the link is
+    polymorphic (entity_table text, entity_id bigint) with no foreign key, so PostgreSQL
+    cannot check it. The Pydantic contract in src/extraction/schemas.py makes Quantity
+    impossible to build without Provenance, which is the real guard; this test is what
+    catches anything that writes to the database around it, including psql by hand.
+    """
+    cur.execute("""
+        SELECT count(*) FROM lit.outcomes o
+         WHERE (o.original_value IS NOT NULL OR o.std_value IS NOT NULL)
+           AND NOT EXISTS (SELECT 1 FROM lit.value_provenance vp
+                            WHERE vp.entity_table = 'lit.outcomes'
+                              AND vp.entity_id = o.outcome_id)
+    """)
+    assert cur.fetchone()[0] == 0
+
+
+def test_no_provenance_row_points_at_a_vanished_outcome(cur):
+    """The same missing foreign key lets provenance outlive what it describes."""
+    cur.execute("""
+        SELECT count(*) FROM lit.value_provenance vp
+         WHERE vp.entity_table = 'lit.outcomes'
+           AND NOT EXISTS (SELECT 1 FROM lit.outcomes o WHERE o.outcome_id = vp.entity_id)
+    """)
+    assert cur.fetchone()[0] == 0
+
+
+def test_effect_sizes_reference_outcomes_that_exist(cur):
+    """input_outcome_ids is a bigint[], so it has no referential integrity either."""
+    cur.execute("""
+        SELECT count(*) FROM lit.effect_sizes es
+         WHERE EXISTS (SELECT 1 FROM unnest(es.input_outcome_ids) i
+                        WHERE NOT EXISTS (SELECT 1 FROM lit.outcomes o
+                                           WHERE o.outcome_id = i))
+    """)
+    assert cur.fetchone()[0] == 0
+
+
+def test_positive_screening_decisions_cite_their_evidence(cur):
+    """A decision made because something matched must record what matched.
+
+    evidence_terms records the strings that triggered a decision, so an inclusion or an
+    exclusion for a positive finding -- it is a review, it is an animal study, the route is
+    topical -- has something to cite. Exclusions for an absence (no human participants, no
+    nutritional exposure) legitimately cite nothing, and some of those records carry no
+    abstract at all, so they are exempt.
+
+    This once failed silently for a third of the corpus: evidence_terms was read from
+    data/interim_screening.json, written before the gap-search records were merged in, so
+    695 of 2,128 decisions landed with '{}'.
+    """
+    cur.execute("""
+        SELECT count(*) FROM lit.screening_decisions
+         WHERE stage = 'title_abstract'
+           AND evidence_terms = '{}'::jsonb
+           AND (decision = 'include'
+                OR reason_code IN ('review_article', 'animal_study', 'topical_route'))
+    """)
+    assert cur.fetchone()[0] == 0
 
 
 def test_prisma_balances(cur):

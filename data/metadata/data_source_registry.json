@@ -5,7 +5,7 @@
     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
     "role": "primary human evidence discovery",
     "status": "harvested",
-    "records": 2111,
+    "records": 2117,
     "retrieved": "2026-08-19",
     "notes": "ESearch+ESummary+EFetch; raw payloads retained in data/raw/pubmed/"
   },
@@ -15,7 +15,7 @@
     "url": "https://www.ncbi.nlm.nih.gov/geo/",
     "role": "molecular mechanism datasets",
     "status": "registry built; series matrices downloaded (data/raw/geo/matrices/)",
-    "records": 130,
+    "records": 133,
     "retrieved": "2026-08-19",
     "notes": "GSE86406 is the only human in-vivo ORAL nutrient x UV transcriptome found"
   },

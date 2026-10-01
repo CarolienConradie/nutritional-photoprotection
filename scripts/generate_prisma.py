@@ -1,15 +1,25 @@
 """Generate the PRISMA flow from the database, which is now the source of truth."""
 from __future__ import annotations
-import argparse, datetime, json, pathlib, psycopg2
+
+import argparse
+import datetime
+import json
+import os
+import pathlib
+
+import psycopg2
+
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     ap.add_argument("--out", default="reports/generated/prisma_phase1.json")
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn); cur = conn.cursor()
 
-    cur.execute("SELECT count(*), count(*) FILTER (WHERE truncated), sum(total_hits) FROM lit.search_queries")
-    n_q, n_trunc, hits = cur.fetchone()
+    # The truncated queries are listed individually below, so only the count and the hit
+    # total are needed here.
+    cur.execute("SELECT count(*), sum(total_hits) FROM lit.search_queries")
+    n_q, hits = cur.fetchone()
     cur.execute("SELECT count(*) FROM lit.records")
     n_records, = cur.fetchone()
     cur.execute("""SELECT decision, reason_code, count(*) FROM lit.screening_decisions
@@ -24,7 +34,7 @@ def main() -> int:
     n_geo, = cur.fetchone()
 
     prisma = {
-        "generated": datetime.date.today().isoformat(),
+        "generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
         "source": "PostgreSQL npi_dev (lit.search_queries, lit.records, lit.screening_decisions)",
         "identification": {"queries_executed": n_q,
                            "total_query_hits_reported_by_source": int(hits),

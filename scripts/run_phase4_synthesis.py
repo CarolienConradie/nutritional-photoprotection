@@ -14,15 +14,30 @@ What this script does instead:
 """
 from __future__ import annotations
 
-import argparse, datetime, json, math, pathlib, sys
+import argparse
+import datetime
+import json
+import math
+import os
+import pathlib
+import sys
 from collections import defaultdict
 
+import _report_json as report_json
 import psycopg2
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from src.meta_analysis.effect_sizes import (  # noqa: E402
-    PIPELINE_VERSION, EffectSize, InsufficientData, hedges_g, iqr_to_sd, mean_difference,
-    ratio_of_means, sem_to_sd, summarise, within_arm_percent_change,
+from src.meta_analysis.effect_sizes import (
+    PIPELINE_VERSION,
+    EffectSize,
+    InsufficientData,
+    hedges_g,
+    iqr_to_sd,
+    mean_difference,
+    ratio_of_means,
+    sem_to_sd,
+    summarise,
+    within_arm_percent_change,
 )
 
 FIG = pathlib.Path("reports/figures"); FIG.mkdir(parents=True, exist_ok=True)
@@ -127,7 +142,7 @@ def baseline(rows):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn); conn.autocommit = False
     cur = conn.cursor()
@@ -163,6 +178,16 @@ def main() -> int:
                 if sd1 is None or sd2 is None or not n1 or not n2:
                     continue
                 assum = {**as1, **as2, "comparator_arm": ck}
+                # A multi-arm trial with one control produces correlated effects: the same
+                # control participants stand behind each comparison, so the estimates are
+                # not independent and their reference n is counted more than once.
+                # pomegranate_2019 is the live case -- one placebo arm of 25 serving both
+                # pom_extract and pom_juice. Nothing pools these effects, so this does not
+                # bias a summary estimate, but anything that later counts participants or
+                # weights estimates has to know.
+                if len(active) > 1:
+                    assum["shared_comparator_arm"] = True
+                    assum["comparator_shared_with_n_active_arms"] = len(active)
                 try:
                     g = hedges_g(float(ep_a["std_value"]), sd1, n1,
                                  float(ep_c["std_value"]), sd2, n2, assumptions=assum)
@@ -237,14 +262,14 @@ def main() -> int:
                   [], json.dumps(e.assumptions), PIPELINE_VERSION))
     conn.commit()
 
-    payload = {"generated": datetime.date.today().isoformat(),
+    payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
                "pipeline_version": PIPELINE_VERSION,
                "controlled": [{k: (v.__dict__ if isinstance(v, EffectSize) else v)
                                for k, v in c.items()} for c in controlled],
                "uncontrolled": [{**{k: v for k, v in u.items() if k != "effect"},
                                  "effect": u["effect"].__dict__} for u in uncontrolled]}
     pathlib.Path("reports/generated/phase4_effects.json").write_text(
-        json.dumps(payload, indent=2, default=str) + "\n")
+        report_json.dumps(payload, default=str))
 
     write_report(controlled, uncontrolled)
     make_figures(controlled, uncontrolled)
@@ -275,7 +300,7 @@ def _md(headers, rows_):
 
 
 def write_report(controlled, uncontrolled):
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(datetime.UTC).date().isoformat()
     L = ["# Phase 4 — Stratified Descriptive Synthesis", "",
          f"Generated {today} by `scripts/run_phase4_synthesis.py` (pipeline "
          f"`{PIPELINE_VERSION}`). Every figure is computed from the database.", "",
@@ -319,6 +344,23 @@ def write_report(controlled, uncontrolled):
               "conversion, not a finding.**", ""]
     else:
         L += ["None.", ""]
+
+    # Multi-arm trials with a single control produce correlated estimates. Stated because
+    # the effect count and the reference participant totals both read as if independent.
+    shared = [c for c in controlled if c["hedges_g"].assumptions.get("shared_comparator_arm")]
+    if shared:
+        L += ["### Shared comparator arms", ""]
+        by_family: dict[str, list[str]] = {}
+        for c in shared:
+            by_family.setdefault(f"{c['family_key']} / {c['comparator_arm']}", []).append(
+                c["active_arm"])
+        L += _md(["trial / comparator", "active arms compared against it"],
+                 [(k, ", ".join(f"`{a}`" for a in v)) for k, v in sorted(by_family.items())])
+        L += ["",
+              "Each of these comparisons is against the **same control participants**, so the "
+              "estimates are correlated and the control arm's n is counted once per "
+              "comparison. Nothing here pools them, so no summary estimate is biased, but "
+              "the effect count below is not a count of independent experiments.", ""]
 
     L += ["### Sensitivity: dropping every approximation-dependent estimate", ""]
     clean = [c for c in controlled if not c["hedges_g"].depends_on_approximation]
@@ -428,7 +470,7 @@ def write_report(controlled, uncontrolled):
           "support a confident claim in either direction.**", "",
           "More precisely:", "",
           f"* {len(controlled)} controlled between-arm comparisons are computable, from "
-          f"{len(set(c['family_key'] for c in controlled))} trials. All point the same way "
+          f"{len({c['family_key'] for c in controlled})} trials. All point the same way "
           "(higher MED on the active arm).",
           f"* {len(strong)} of {len(clean)} approximation-free estimates reach conventional "
           "significance, and each has a specific design caveat: a baseline skin-type imbalance in",

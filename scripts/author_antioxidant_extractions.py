@@ -6,14 +6,35 @@ values carry source_locator references to Results sections and tables, and confi
 'high' where a number was read directly from a table.
 """
 from __future__ import annotations
-import datetime as dt, pathlib, sys
+
+import datetime as dt
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from src.extraction.schemas import (  # noqa: E402
-    ArmExtraction, ArmRole, Confidence, DispersionType, ErythemaScoring, ExtractionMethod,
-    InterventionComponent, InterventionExtraction, InterventionType, OutcomeDomain,
-    OutcomeExtraction, PopulationType, Provenance, Quantity, ReportRole, StudyDesign,
-    StudyReference, TrialFamilyExtraction, UvProtocolExtraction, UvSourceType, ValueClass,
+from src.extraction.schemas import (
+    ArmExtraction,
+    ArmRole,
+    Confidence,
+    DispersionType,
+    ErythemaScoring,
+    ExtractionMethod,
+    InterventionComponent,
+    InterventionExtraction,
+    InterventionType,
+    OutcomeDomain,
+    OutcomeExtraction,
+    PopulationType,
+    Provenance,
+    Quantity,
+    ReportRole,
+    StudyDesign,
+    StudyReference,
+    TrialFamilyExtraction,
+    UvProtocolExtraction,
+    UvSourceType,
+    ValueClass,
     ValueType,
 )
 
@@ -414,7 +435,7 @@ def main() -> int:
     print(f"{'family_key':20s} {'pubs':>4s} {'arms':>4s} {'n':>4s} {'synth':>5s}  confounded")
     for t in T:
         print(f"{t.family_key:20s} {len(t.studies):4d} {len(t.arms):4d} "
-              f"{str(t.n_randomised or '-'):>4s} {len(t.synthesis_outcomes()):5d}  {t.is_confounded}")
+              f"{t.n_randomised or '-'!s:>4s} {len(t.synthesis_outcomes()):5d}  {t.is_confounded}")
     return 0
 
 

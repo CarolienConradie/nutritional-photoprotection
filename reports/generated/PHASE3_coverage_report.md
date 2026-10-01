@@ -1,6 +1,6 @@
 # Phase 3 — Dataset Coverage and Missingness
 
-Generated 2026-09-10 from PostgreSQL `npi_dev` by `scripts/generate_coverage_report.py`.
+Generated 2026-10-01 from PostgreSQL `npi_dev` by `scripts/generate_coverage_report.py`.
 Every number is a query result. Nothing is hand-counted.
 
 **Scope: the fatty-acid set (abstract-derived) plus the controlled antioxidant/botanical
@@ -182,7 +182,7 @@ the comparator arm of the same trial.
 | derived | high | 2 |
 | imputed | medium | 1 |
 
-No value is high confidence: every figure is abstract-derived pending full text.
+133 fields carry provenance: 81 medium, 52 high. The 52 high-confidence fields are all `derived` or `reported` values. No value was digitised from a figure, so that cap is not yet exercised.
 
 ## Missingness
 

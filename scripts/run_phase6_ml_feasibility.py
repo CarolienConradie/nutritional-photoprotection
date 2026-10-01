@@ -7,7 +7,14 @@ leave-one-study-out validation.
 """
 from __future__ import annotations
 
-import argparse, datetime, json, pathlib, sys, warnings
+import argparse
+import datetime
+import json
+import os
+import pathlib
+import sys
+import warnings
+
 import numpy as np
 import pandas as pd
 import psycopg2
@@ -15,6 +22,7 @@ import psycopg2
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
+import _report_json as report_json  # noqa: E402
 from sklearn.dummy import DummyRegressor  # noqa: E402
 from sklearn.ensemble import RandomForestRegressor  # noqa: E402
 from sklearn.linear_model import Ridge  # noqa: E402
@@ -50,7 +58,7 @@ FEATURES = ["n_analysed", "fitzpatrick_min", "mean_age", "duration_days",
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
     conn = psycopg2.connect(a.dsn)
     df = pd.read_sql(QUERY, conn); conn.close()
@@ -67,13 +75,13 @@ def main() -> int:
     sub = df.dropna(subset=viable + ["target_pct_change"])
 
     results = {
-        "generated": datetime.date.today().isoformat(),
-        "rows_with_paired_med": int(len(df)),
+        "generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
+        "rows_with_paired_med": len(df),
         "independent_trials": int(df.family_key.nunique()),
         "feature_coverage": coverage,
-        "complete_cases_all_features": int(len(complete)),
+        "complete_cases_all_features": len(complete),
         "viable_features": viable,
-        "rows_with_viable_features": int(len(sub)),
+        "rows_with_viable_features": len(sub),
         "events_per_variable": round(len(sub) / max(len(viable), 1), 2),
     }
 
@@ -92,7 +100,7 @@ def main() -> int:
             m.fit(X[tr], y[tr]); P.extend(m.predict(X[te])); A.extend(y[te])
         P, A = np.array(P), np.array(A)
         ss, st = np.sum((A - P) ** 2), np.sum((A - A.mean()) ** 2)
-        return {"n": int(len(sub2)), "predictions": int(len(P)),
+        return {"n": len(sub2), "predictions": len(P),
                 "mae": round(float(np.mean(np.abs(P - A))), 1),
                 "r2": round(float(1 - ss / st), 3) if st else None}
 
@@ -133,13 +141,13 @@ def main() -> int:
         if len(A) > 2:
             jack.append(float(1 - np.sum((A - P) ** 2) / np.sum((A - A.mean()) ** 2)))
     results["stability_jackknife_r2"] = {"min": round(min(jack), 3), "max": round(max(jack), 3),
-                                         "n_rows": int(len(y))}
+                                         "n_rows": len(y)}
     design_means = df.groupby("design")["target_pct_change"].agg(["count", "mean"]).round(1)
     results["mean_change_by_design"] = {k: {"n": int(v["count"]), "mean_pct": float(v["mean"])}
                                         for k, v in design_means.iterrows()}
 
     pathlib.Path("reports/generated/phase6_ml_feasibility.json").write_text(
-        json.dumps(results, indent=2) + "\n")
+        report_json.dumps(results))
 
     rf = headline["random forest"]; dm = headline["mean baseline"]
     jk = results["stability_jackknife_r2"]

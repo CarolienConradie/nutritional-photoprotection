@@ -14,7 +14,9 @@ const TONE: Record<string, string> = {
 
 export default function Conclusions() {
   const { data, error } = useApi<{ grades: Grade[]; framework: string }>("/api/grades");
-  if (!data) return <Loading error={error} />;
+  // Check the field, not just the envelope: an object that arrives without `grades` used to
+  // pass a `!data` guard and then crash on .map().
+  if (!data?.grades) return <Loading error={error} />;
   return (
     <>
       <PageHead title="Conclusions"

@@ -51,14 +51,18 @@ export function Tag({ children, tone = "neutral" }:
   );
 }
 
-export function Table({ head, children }: { head: ReactNode[]; children: ReactNode }) {
+export function Table({ head, children, caption }:
+  { head: ReactNode[]; children: ReactNode; caption?: string }) {
   return (
     <table className="w-full text-[13.5px] border-collapse">
+      {caption && <caption className="sr-only">{caption}</caption>}
       <thead>
+        {/* scope="col" so a screen reader announces the column heading with each cell. */}
         <tr>{head.map((h, i) => (
-          <th key={i} className="text-left px-2.5 py-2 border-b border-[var(--color-line)]
-                                 text-[11px] uppercase tracking-wider font-semibold
-                                 text-[var(--color-muted)] whitespace-nowrap">{h}</th>
+          <th key={i} scope="col"
+              className="text-left px-2.5 py-2 border-b border-[var(--color-line)]
+                         text-[11px] uppercase tracking-wider font-semibold
+                         text-[var(--color-muted)] whitespace-nowrap">{h}</th>
         ))}</tr>
       </thead>
       <tbody>{children}</tbody>
@@ -86,19 +90,23 @@ export const Code = ({ children }: { children: ReactNode }) => (
 );
 
 export function Loading({ error }: { error?: string | null }) {
+  // role="alert" / role="status" so a screen reader is told about the failure or the wait
+  // instead of being left on a silently empty page.
   if (error) return (
-    <Panel><div className="text-[var(--color-warn)] text-sm">
+    <Panel><div role="alert" className="text-[var(--color-warn)] text-sm">
       Could not load: {error}. Is the API running on :8137 and <Code>npi_dev</Code> populated?
     </div></Panel>
   );
-  return <div className="text-[var(--color-muted)] text-sm py-8">Loading…</div>;
+  return (
+    <div role="status" className="text-[var(--color-muted)] text-sm py-8">Loading…</div>
+  );
 }
 
 /** A reusable forest plot. Used for both effect sizes and percent changes. */
-export function Forest({ rows, xLabel, zero = 0 }: {
+export function Forest({ rows, xLabel, zero = 0, label }: {
   rows: { label: string; value: number; lo?: number; hi?: number; sub?: string; muted?: boolean;
           dashed?: boolean }[];
-  xLabel: string; zero?: number;
+  xLabel: string; zero?: number; label?: string;
 }) {
   if (!rows.length) return <div className="text-[var(--color-muted)] text-sm">No data.</div>;
   const W = 860, rowH = 38, pad = { l: 250, r: 30, t: 16, b: 40 };
@@ -106,10 +114,18 @@ export function Forest({ rows, xLabel, zero = 0 }: {
   const lo = Math.min(zero, ...rows.map((r) => r.lo ?? r.value));
   const hi = Math.max(...rows.map((r) => r.hi ?? r.value));
   const x = (v: number) => pad.l + ((v - lo) / (hi - lo || 1)) * (W - pad.l - pad.r);
+  const title = label ?? `Forest plot of ${xLabel}`;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxWidth: W }}>
+    <>
+    {/* role="img" plus a <title> so the chart has an accessible name; without one a screen
+        reader meets an unlabelled graphic. The equivalent numbers follow in a table below. */}
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxWidth: W }}
+         role="img" aria-label={title}>
+      <title>{title}</title>
+      {/* The zero line decides whether an interval excludes no effect, which is the entire
+          point of the chart, so it uses ink rather than the 1.3:1 border token. */}
       <line x1={x(zero)} x2={x(zero)} y1={pad.t - 6} y2={H - pad.b + 6}
-            stroke="var(--color-line)" strokeWidth={1.5} />
+            stroke="var(--color-ink)" strokeWidth={1.5} strokeOpacity={0.55} />
       {rows.map((r, i) => {
         const y = pad.t + i * rowH + rowH / 2;
         const col = r.muted ? "var(--color-muted)" : "var(--color-accent)";
@@ -137,5 +153,28 @@ export function Forest({ rows, xLabel, zero = 0 }: {
       <text x={(pad.l + W - pad.r) / 2} y={H - 2} textAnchor="middle" fontSize={11.5}
             fill="var(--color-muted)">{xLabel}</text>
     </svg>
+    {/* The same values as a table, reachable by screen reader and keyboard. An SVG <title>
+        inside a <g> gives a mouse tooltip but is not dependably announced. */}
+    <details className="mt-2">
+      <summary className="text-[12px] text-[var(--color-muted)] cursor-pointer">
+        {title} — as a table
+      </summary>
+      <div className="mt-2 overflow-x-auto">
+        <Table head={["Row", "Estimate", "95% CI"]} caption={title}>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              <Td>{r.label}{r.sub ? ` (${r.sub})` : ""}</Td>
+              <Td num>{r.value.toFixed(2)}</Td>
+              <Td num>
+                {r.lo !== undefined && r.hi !== undefined
+                  ? `${r.lo.toFixed(2)} to ${r.hi.toFixed(2)}`
+                  : "not estimable"}
+              </Td>
+            </tr>
+          ))}
+        </Table>
+      </div>
+    </details>
+    </>
   );
 }

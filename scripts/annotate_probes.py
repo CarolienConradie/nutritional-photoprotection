@@ -5,11 +5,22 @@ RefSeq nuccore titles carry the symbol in parentheses, e.g.
 cached so the annotation runs once.
 """
 from __future__ import annotations
-import json, pathlib, re, sys, time, urllib.parse, urllib.request
+
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 import pandas as pd
+from _ncbi import request_interval, tool_params
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
-TOOL = {"tool": "npi", "email": "you@example.com"}
+
+TOOL = tool_params()
+PAUSE = request_interval()
 CACHE = pathlib.Path("data/metadata/refseq_symbol_cache.json")
 SYMBOL = re.compile(r"\(([A-Z0-9][A-Za-z0-9\-_.@]{0,20})\)[,\s]")
 
@@ -51,7 +62,7 @@ def main() -> int:
         if (i // 300) % 10 == 0:
             CACHE.write_text(json.dumps(cache))
             print(f"  {min(i+300,len(todo))}/{len(todo)}", file=sys.stderr)
-        time.sleep(0.4)
+        time.sleep(PAUSE)
 
     CACHE.write_text(json.dumps(cache))
     probes["gene_symbol"] = probes["gb_acc"].map(lambda a: cache.get(a) if isinstance(a, str) else None)

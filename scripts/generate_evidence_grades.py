@@ -5,7 +5,13 @@ grade cannot silently drift from the evidence. Criteria: docs/evidence_grading.m
 """
 from __future__ import annotations
 
-import argparse, datetime, json, pathlib
+import argparse
+import datetime
+import json
+import os
+import pathlib
+
+import _report_json as report_json
 import psycopg2
 import psycopg2.extras
 
@@ -24,7 +30,7 @@ def rpt(name):
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args()
 
     effects = q(a.dsn, """
@@ -126,9 +132,9 @@ def main() -> int:
                       "consumed foods such as oily fish.",
     })
 
-    payload = {"generated": datetime.date.today().isoformat(),
+    payload = {"generated": datetime.datetime.now(datetime.UTC).date().isoformat(),
                "framework": "docs/evidence_grading.md", "grades": G}
-    (GEN / "evidence_grades.json").write_text(json.dumps(payload, indent=2) + "\n")
+    (GEN / "evidence_grades.json").write_text(report_json.dumps(payload))
 
     order = ["Strong", "Moderate", "Limited", "Very limited", "Conflicting",
              "Insufficient evidence"]

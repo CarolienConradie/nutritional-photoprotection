@@ -8,7 +8,12 @@ deliberately left ref.nutrients.fdc_nutrient_id NULL rather than guess; this fil
 """
 from __future__ import annotations
 
-import argparse, csv, pathlib, sys
+import argparse
+import csv
+import os
+import pathlib
+import sys
+
 import numpy as np
 import pandas as pd
 import psycopg2
@@ -43,12 +48,15 @@ SURVEY = "NHANES 2021-2023 (DR1TOT_L, day 1)"
 
 
 def load_fdc(cur) -> tuple[int, int]:
-    cats = {r["id"]: r["description"]
-            for r in csv.DictReader(open(FDC_DIR / "food_category.csv"))}
+    # Closed explicitly, like food_nutrient.csv below: these are the multi-hundred-megabyte
+    # FoodData Central exports, and this is library code that a long-running process imports.
+    with open(FDC_DIR / "food_category.csv") as f:
+        cats = {r["id"]: r["description"] for r in csv.DictReader(f)}
     foods = {}
-    for r in csv.DictReader(open(FDC_DIR / "food.csv")):
-        foods[r["fdc_id"]] = (int(r["fdc_id"]), r["description"],
-                              cats.get(r.get("food_category_id"), None))
+    with open(FDC_DIR / "food.csv") as f:
+        for r in csv.DictReader(f):
+            foods[r["fdc_id"]] = (int(r["fdc_id"]), r["description"],
+                                  cats.get(r.get("food_category_id")))
 
     by_id = {v[0]: (k, v[1]) for k, v in FDC_MAP.items()}
     rows = []
@@ -136,7 +144,7 @@ def load_nhanes(cur) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     a = ap.parse_args(argv)
     conn = psycopg2.connect(a.dsn); conn.autocommit = False
     try:

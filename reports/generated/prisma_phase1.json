@@ -1,19 +1,19 @@
 {
-  "generated": "2026-09-10",
+  "generated": "2026-10-01",
   "source": "PostgreSQL npi_dev (lit.search_queries, lit.records, lit.screening_decisions)",
   "identification": {
     "queries_executed": 20,
-    "total_query_hits_reported_by_source": 2802,
-    "unique_records_retrieved": 2111
+    "total_query_hits_reported_by_source": 2807,
+    "unique_records_retrieved": 2117
   },
   "screening": {
-    "records_screened_title_abstract": 2111,
+    "records_screened_title_abstract": 2117,
     "included": 70,
-    "excluded": 2041,
+    "excluded": 2047,
     "exclusion_reasons": {
-      "review_article": 784,
-      "no_nutritional_exposure": 773,
-      "no_uv_outcome": 380,
+      "review_article": 788,
+      "no_nutritional_exposure": 774,
+      "no_uv_outcome": 381,
       "animal_study": 58,
       "no_human_participants": 17,
       "topical_route": 17,
@@ -21,12 +21,12 @@
     }
   },
   "molecular": {
-    "geo_series_registered": 130
+    "geo_series_registered": 133
   },
   "truncated_queries": [
     {
       "query_id": "g08_nutrient_med_broad",
-      "total_hits": 503,
+      "total_hits": 506,
       "retrieved": 300
     }
   ],

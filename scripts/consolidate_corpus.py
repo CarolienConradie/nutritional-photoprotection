@@ -1,11 +1,21 @@
 """Merge gap-search PMIDs into the corpus, fetch missing abstracts, and quantify the
 subset with an ORAL nutritional exposure AND a reported MED/erythemal-threshold outcome."""
 from __future__ import annotations
-import json, re, time, urllib.parse, urllib.request, pathlib, datetime
+
+import datetime
+import json
+import pathlib
+import re
+import time
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
+
+from _ncbi import request_interval, tool_params
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
-RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.date.today().isoformat()
+TOOL=tool_params(); PAUSE=request_interval()
+RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 abstracts=json.load(open(RAW/"abstracts.json"))
 gaps=json.load(open(RAW/"gap_searches.json"))
@@ -36,7 +46,7 @@ for i in range(0,len(new),200):
             "doi":next((e.text for e in art.iter("ArticleId") if e.get("IdType")=="doi"),None),
             "pmc":next((e.text for e in art.iter("ArticleId") if e.get("IdType")=="pmc"),None),
             "retrieval_date":TODAY}
-    time.sleep(0.5)
+    time.sleep(PAUSE)
 json.dump(abstracts,open(RAW/"abstracts.json","w"),indent=1)
 print(f"corpus size: {len(abstracts)}")
 
@@ -53,18 +63,45 @@ NUT  = re.compile(r"omega[- ]?3|\bn-3\b|eicosapentaenoic|docosahexaenoic|\bEPA\b
                   r"anthocyan|proanthocyan|isoflavone|resveratrol|melon|citrus|xanthophyll|zeaxanthin|probiotic|collagen peptide",re.I)
 REV  = re.compile(r"Review|Meta-Analysis|Editorial|Comment|Letter",re.I)
 
+def matched(rx, text, limit=6):
+    """The distinct strings a pattern actually matched, lowercased and capped.
+
+    These are the terms that justify each screening decision. They were already being
+    computed here and thrown away as booleans, while lit.screening_decisions took its
+    evidence_terms from data/interim_screening.json -- written two steps earlier, before the
+    gap searches were merged in. The result was that 695 of 2,128 decisions (32.7%) landed
+    with evidence_terms = '{}', every one of them a gap-search arrival, while the loader's
+    docstring promised "every screening decision carries the terms that triggered it".
+    """
+    seen = {}
+    for m in rx.finditer(text):
+        key = m.group(0).strip().lower()
+        if key:
+            seen.setdefault(key, None)
+        if len(seen) >= limit:
+            break
+    return list(seen)
+
+
 rows=[]
 for pmid,r in abstracts.items():
     t=f"{r['title']} {r['abstract']}"; pt=" ".join(r["pubtypes"])
     is_review = bool(REV.search(pt)) and not re.search(r"Clinical Trial|Randomized",pt,re.I)
     animal_only = bool(ANIM.search(t)) and not HUM.search(t)
     oral,top = bool(ORAL.search(t)), bool(TOP.search(t))
+    evidence = {k:v for k,v in {
+        "med": matched(MED,t), "numeric_uv": matched(NUM,t), "nutrient": matched(NUT,t),
+        "oral": matched(ORAL,t), "topical": matched(TOP,t),
+        "human": matched(HUM,t), "animal": matched(ANIM,t),
+        "review_pubtype": matched(REV,pt),
+    }.items() if v}
     rows.append({"pmid":pmid,"year":r["year"],"title":r["title"],"journal":r["journal"],
         "doi":r.get("doi"),"pmc":r.get("pmc"),"pubtypes":r["pubtypes"],
         "has_med_outcome":bool(MED.search(t)),"has_numeric_uv":bool(NUM.search(t)),
         "oral":oral,"topical":top,"route":"oral" if oral and not top else "topical" if top and not oral else "both" if oral and top else "unclear",
         "human":bool(HUM.search(t)) or "Humans" in r["mesh"],"animal_only":animal_only,
-        "is_review":is_review,"nutritional":bool(NUT.search(t)),"abstract":r["abstract"]})
+        "is_review":is_review,"nutritional":bool(NUT.search(t)),
+        "evidence_terms":evidence,"abstract":r["abstract"]})
 
 def extractable(r):
     return (r["has_med_outcome"] and r["nutritional"] and r["human"] and not r["animal_only"]

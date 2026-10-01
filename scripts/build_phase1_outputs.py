@@ -5,10 +5,16 @@ scripts/generate_prisma.py, which builds them from the database rather than from
 discovery JSON snapshots this script reads.
 """
 from __future__ import annotations
-import json, csv, pathlib, datetime, collections
+
+import collections
+import csv
+import datetime
+import json
+import pathlib
+
 OUT=pathlib.Path("reports/generated"); OUT.mkdir(parents=True,exist_ok=True)
 META=pathlib.Path("data/metadata"); META.mkdir(parents=True,exist_ok=True)
-TODAY=datetime.date.today().isoformat()
+TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 # When these payloads were actually fetched from each source. A provenance field, so it is a
 # constant: stamping it with today's date on every re-run would assert a retrieval that did
 # not happen. Change it only when the data is genuinely re-harvested.

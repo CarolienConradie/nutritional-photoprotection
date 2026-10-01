@@ -8,12 +8,22 @@ Stores the raw payload plus a text rendering under data/raw/fulltext/, with a ma
 recording the URL, licence and retrieval date for provenance.
 """
 from __future__ import annotations
-import datetime, json, pathlib, subprocess, sys, time, urllib.request
+
+import datetime
+import json
+import pathlib
+import subprocess
+import sys
+import time
+import urllib.request
+
+from _ncbi import user_agent
 
 RAW = pathlib.Path("data/raw/fulltext"); RAW.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path("data/metadata/fulltext_sources.json")
 MANIFEST = pathlib.Path("data/metadata/fulltext_manifest.json")
-UA = "NPI-research-bot/0.1 (systematic review; you@example.com)"
+
+UA = user_agent()
 
 
 def fetch(url: str) -> tuple[bytes, str]:
@@ -35,7 +45,7 @@ def to_text(pmid: str, blob: bytes, ctype: str) -> tuple[pathlib.Path, int]:
     for tag in soup(["script", "style", "nav", "header", "footer"]):
         tag.decompose()
     body = soup.find("article") or soup.find("main") or soup
-    text = "\n".join(l.strip() for l in body.get_text("\n").splitlines() if l.strip())
+    text = "\n".join(ln.strip() for ln in body.get_text("\n").splitlines() if ln.strip())
     txt = RAW / f"{pmid}.txt"; txt.write_text(text)
     return txt, len(text)
 
@@ -55,13 +65,15 @@ def main() -> int:
             manifest[pmid] = {"url": v["fetch_url"], "license": v["license"],
                               "doi": v.get("doi"), "content_type": ctype,
                               "text_path": str(path), "chars": n,
-                              "retrieved": datetime.date.today().isoformat()}
+                              "retrieved": datetime.datetime.now(datetime.UTC).date().isoformat()}
             flag = "OK " if n > 3000 else "THIN"
             print(f"  {flag} {pmid}  {n:>7,} chars  {v['title'][:52]}")
-        except Exception as e:
+        # Network and file I/O (OSError), a failed pdftotext (SubprocessError), or an
+        # undecodable payload (ValueError). Recorded in the manifest, not swallowed.
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
             manifest[pmid] = {"url": v["fetch_url"], "license": v["license"],
                               "error": str(e)[:160],
-                              "retrieved": datetime.date.today().isoformat()}
+                              "retrieved": datetime.datetime.now(datetime.UTC).date().isoformat()}
             print(f"  FAIL {pmid}  {str(e)[:70]}")
         time.sleep(2.0)
     MANIFEST.write_text(json.dumps(manifest, indent=2))

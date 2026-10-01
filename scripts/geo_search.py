@@ -1,10 +1,21 @@
 """Discover and inspect GEO series relevant to human skin UV response."""
 from __future__ import annotations
-import json, sys, time, urllib.parse, urllib.request, pathlib, datetime, re
+
+import datetime
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+from _ncbi import request_interval, tool_params
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-TOOL={"tool":"nutritional-photoprotection","email":"you@example.com"}
+TOOL=tool_params(); PAUSE=request_interval()
 RAW=pathlib.Path("data/raw/geo"); RAW.mkdir(parents=True,exist_ok=True)
-TODAY=datetime.date.today().isoformat()
+TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
 QUERIES={
  "geo01_uv_skin_human":'(ultraviolet[All Fields] OR "UVB"[All Fields] OR "UVA"[All Fields] OR "solar simulated"[All Fields]) AND skin[All Fields] AND "Homo sapiens"[Organism] AND ("expression profiling by array"[DataSet Type] OR "expression profiling by high throughput sequencing"[DataSet Type])',
@@ -29,7 +40,7 @@ for k,term in QUERIES.items():
     ids=res["esearchresult"]["idlist"]; n=int(res["esearchresult"]["count"])
     (RAW/f"{k}.esearch.json").write_text(json.dumps({"query":term,"retrieved":TODAY,"result":res},indent=2))
     print(f"{k}: {n} hits, {len(ids)} retrieved")
-    time.sleep(0.4)
+    time.sleep(PAUSE)
     for i in range(0,len(ids),100):
         s=json.loads(eutil("esummary",{"db":"gds","id":",".join(ids[i:i+100]),"retmode":"json"}))
         (RAW/f"{k}.esummary.{i}.json").write_text(json.dumps(s,indent=2))
@@ -44,7 +55,7 @@ for k,term in QUERIES.items():
                 "url":f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={acc}",
                 "found_by":[],"retrieval_date":TODAY})
             rec["found_by"].append(k)
-        time.sleep(0.4)
+        time.sleep(PAUSE)
 
 UVRX=re.compile(r"\bUV[ABC]?\b|ultraviolet|solar[- ]simulat|sunburn|photoag|erythema",re.I)
 HUMAN=lambda r: "Homo sapiens" in (r["taxon"] or "")
@@ -61,4 +72,4 @@ prio.sort(key=lambda r:(not r["in_vivo_skin"], -(r["n_samples"] or 0)))
 print(f"\nTotal GSE found: {len(scored)} | human+UV relevant: {len(prio)}\n")
 print("=== HUMAN + UV-RELEVANT GEO SERIES (in-vivo first) ===")
 for r in prio[:45]:
-    print(f"{r['accession']:10s} n={str(r['n_samples']):>4s} {'INVIVO' if r['in_vivo_skin'] else '      '} {r['pubdate'][:10]:10s} {r['title'][:92]}")
+    print(f"{r['accession']:10s} n={r['n_samples']!s:>4s} {'INVIVO' if r['in_vivo_skin'] else '      '} {r['pubdate'][:10]:10s} {r['title'][:92]}")

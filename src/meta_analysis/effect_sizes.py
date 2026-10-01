@@ -114,8 +114,11 @@ def hedges_g(m1, sd1, n1, m2, sd2, n2, assumptions=None) -> EffectSize:
     for name, v in (("m1", m1), ("sd1", sd1), ("n1", n1), ("m2", m2), ("sd2", sd2), ("n2", n2)):
         if v is None:
             raise InsufficientData(f"hedges_g requires {name}")
-    if n1 + n2 < 3:
-        raise InsufficientData("Hedges' g needs n1 + n2 >= 3")
+    # n1 + n2 must be at least 4, not 3: at exactly 3 the correction factor below is
+    # J = 1 - 3/(4*3 - 9) = 0, which would multiply a real difference by zero and report
+    # g = 0.0 with SE = 0.0 and a zero-width CI -- a manufactured certainty of no effect.
+    if n1 + n2 < 4:
+        raise InsufficientData("Hedges' g needs n1 + n2 >= 4 (J is zero at 3)")
     df = n1 + n2 - 2
     s_pooled = math.sqrt(((n1 - 1) * sd1 ** 2 + (n2 - 1) * sd2 ** 2) / df)
     if s_pooled == 0:

@@ -3,7 +3,9 @@
 The design-decoding test matters most: GSE86406's sample titles are actively misleading, and
 reading them wrongly would invert the project's main mechanistic contrast.
 """
-import sys, pathlib
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import numpy as np
@@ -13,7 +15,6 @@ import pytest
 from src.molecular.differential import benjamini_hochberg, differential_expression, dose_response
 from src.molecular.geo_matrix import annotate_gse86406
 from src.molecular.pathways import PATHWAYS, enrichment
-
 
 # ------------------------------------------------------------------ multiple testing
 
@@ -148,7 +149,7 @@ def test_dose_is_parsed_and_placebo_is_zero():
 # ------------------------------------------------------------------ pathway enrichment
 
 def test_enrichment_finds_a_planted_signal():
-    bg = set(f"G{i}" for i in range(1000)) | PATHWAYS["DNA damage and repair"]
+    bg = {f"G{i}" for i in range(1000)} | PATHWAYS["DNA damage and repair"]
     hits = set(PATHWAYS["DNA damage and repair"])
     res = {r["pathway"]: r for r in enrichment(hits, bg)}
     dna = res["DNA damage and repair"]
@@ -157,7 +158,7 @@ def test_enrichment_finds_a_planted_signal():
 
 
 def test_enrichment_is_null_for_unrelated_hits():
-    bg = set(f"G{i}" for i in range(1000)) | PATHWAYS["DNA damage and repair"]
+    bg = {f"G{i}" for i in range(1000)} | PATHWAYS["DNA damage and repair"]
     hits = {f"G{i}" for i in range(50)}
     res = {r["pathway"]: r for r in enrichment(hits, bg)}
     assert res["DNA damage and repair"]["p_value"] > 0.2
@@ -180,3 +181,52 @@ def test_hit_genes_are_reported_for_auditability():
     bg = set(PATHWAYS["COX / prostaglandin"]) | {f"G{i}" for i in range(500)}
     res = {r["pathway"]: r for r in enrichment({"PTGS2", "PTGES"}, bg)}
     assert set(res["COX / prostaglandin"]["hit_genes"]) == {"PTGS2", "PTGES"}
+
+
+# ------------------------------------------------------------------ BH properties
+
+def test_bh_matches_a_reference_implementation_across_sizes():
+    """Agreement with scipy's false_discovery_control, which is the published algorithm.
+
+    The hand-rolled implementation in src/molecular/differential.py decides every FDR in
+    the molecular chapter, including the nulls that H5 rests on, so it is checked against
+    an independent implementation rather than against itself.
+    """
+    from scipy.stats import false_discovery_control
+    rng = np.random.default_rng(20260930)
+    for n in (1, 2, 10, 100, 5000):
+        p = rng.uniform(0, 1, n)
+        assert np.allclose(benjamini_hochberg(p), false_discovery_control(p, method="bh")), n
+
+
+def test_bh_is_monotone_bounded_and_never_below_the_raw_p_value():
+    """The three properties that make a q-value usable, on random and adversarial input."""
+    rng = np.random.default_rng(7)
+    cases = [rng.uniform(0, 1, 500), np.full(50, 0.5), np.linspace(0, 1, 101),
+             np.array([0.0, 1.0]), rng.beta(0.2, 5, 400)]
+    for p in cases:
+        q = benjamini_hochberg(p)
+        assert np.all(q >= p - 1e-12), "a q-value below its own p-value"
+        assert np.all(q <= 1.0), "a q-value above 1"
+        order = np.argsort(p)
+        assert np.all(np.diff(q[order]) >= -1e-12), "not monotone in p"
+
+
+def test_bh_is_invariant_to_input_order():
+    """Probe order comes out of a dict, so the result must not depend on it."""
+    rng = np.random.default_rng(99)
+    p = rng.uniform(0, 1, 300)
+    shuffle = rng.permutation(300)
+    direct = benjamini_hochberg(p)
+    reordered = benjamini_hochberg(p[shuffle])
+    assert np.allclose(direct[shuffle], reordered)
+
+
+def test_bh_excludes_nan_from_the_test_count():
+    """A probe that could not be tested must not inflate n and deflate everyone's q."""
+    p = np.array([0.001, 0.5, 0.9])
+    with_nans = np.array([0.001, np.nan, 0.5, np.nan, 0.9])
+    got = benjamini_hochberg(with_nans)
+    assert np.isnan(got[[1, 3]]).all()
+    assert np.allclose(got[[0, 2, 4]], benjamini_hochberg(p))
+

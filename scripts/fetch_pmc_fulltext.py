@@ -2,13 +2,32 @@
 
 Uses the official API rather than scraping publisher sites. Articles outside the PMC Open
 Access subset return metadata only; those are reported as unavailable rather than guessed at.
+
+Body text is kept only where the article's own <permissions> block carries a Creative
+Commons licence. Being inside PMC is not a licence: PMC also hosts NIH author manuscripts
+whose only statement is "available for text mining ... consistent with the principles of
+fair use", which is not a reuse grant. This script previously filtered on nothing but the
+presence of a PMCID, so five articles had their full bodies stored with no licence recorded
+at all, against a LICENSE file that promised the opposite.
 """
 from __future__ import annotations
-import datetime, json, pathlib, time, urllib.parse, urllib.request, sys
+
+import datetime
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
+from _ncbi import request_interval, tool_params
+
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-TOOL = {"tool": "nutritional-photoprotection", "email": "you@example.com"}
+
+TOOL = tool_params()
+PAUSE = request_interval()
 RAW = pathlib.Path("data/raw/fulltext"); RAW.mkdir(parents=True, exist_ok=True)
 SRC = pathlib.Path("data/metadata/fulltext_sources.json")
 MANIFEST = pathlib.Path("data/metadata/fulltext_manifest.json")
@@ -29,6 +48,30 @@ def efetch_pmc(pmcid: str) -> str:
             time.sleep(3 * (attempt + 1))
 
 
+XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+CC_URL = re.compile(r"creativecommons\.org/(?:licenses|publicdomain)/([a-z0-9-]+)", re.I)
+
+
+def licence_of(xml: str) -> str | None:
+    """The article's own Creative Commons licence, or None if it does not carry one.
+
+    Read from <permissions><license>, which is the authoritative statement travelling with
+    the article, rather than inferred from the fact that PMC served it.
+    """
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return None
+    for lic in root.iter("license"):
+        href = lic.get(XLINK_HREF) or lic.get("href") or ""
+        blob = f"{href} {' '.join(lic.itertext())}"
+        m = CC_URL.search(blob)
+        if m:
+            slug = m.group(1).lower()
+            return "cc0" if slug in {"zero", "cc0"} else f"cc-{slug}"
+    return None
+
+
 def xml_to_text(xml: str) -> tuple[str, bool]:
     """Return (text, has_body). has_body is False when only metadata came back."""
     root = ET.fromstring(xml)
@@ -47,7 +90,7 @@ def xml_to_text(xml: str) -> tuple[str, bool]:
     # tables carry the MED numbers, so keep them
     for tw in root.iter("table-wrap"):
         lab = tw.findtext("label") or "TABLE"
-        cap = " ".join((tw.find("caption").itertext() if tw.find("caption") is not None else []))
+        cap = " ".join(tw.find("caption").itertext() if tw.find("caption") is not None else [])
         rows = []
         for tr in tw.iter("tr"):
             cells = [" ".join(c.itertext()).strip() for c in tr]
@@ -66,21 +109,37 @@ def main() -> int:
         try:
             xml = efetch_pmc(v["pmcid"])
             (RAW / f"{pmid}.pmc.xml").write_text(xml)
+            # The licence the article states about itself wins over anything Unpaywall
+            # inferred about where a copy is hosted.
+            licence = licence_of(xml) or v.get("license")
+            licensed = bool(licence and licence.startswith("cc"))
             text, has_body = xml_to_text(xml)
             path = RAW / f"{pmid}.txt"
+            if not licensed:
+                # No Creative Commons grant: keep the record and its licence status, discard
+                # the body. Storing it would contradict the project's own LICENSE.
+                path.unlink(missing_ok=True)
+                manifest[pmid] = {
+                    "source": "pmc_efetch", "pmcid": v["pmcid"], "license": licence,
+                    "doi": v.get("doi"), "has_body": False, "chars": 0,
+                    "skipped": "no Creative Commons licence in the article's permissions block",
+                    "retrieved": datetime.datetime.now(datetime.UTC).date().isoformat()}
+                print(f"  SKIP {pmid}  licence={licence or 'none'}  {v['title'][:44]}")
+                continue
             path.write_text(text)
             n = len(text)
             manifest[pmid] = {"source": "pmc_efetch", "pmcid": v["pmcid"],
-                              "license": v.get("license"), "doi": v.get("doi"),
+                              "license": licence, "doi": v.get("doi"),
                               "text_path": str(path), "chars": n, "has_body": has_body,
-                              "retrieved": datetime.date.today().isoformat()}
+                              "retrieved": datetime.datetime.now(datetime.UTC).date().isoformat()}
             flag = "FULL" if has_body and n > 5000 else "META"
             if flag == "FULL":
                 got += 1
             print(f"  {flag} {pmid}  {n:>7,} chars  {v['title'][:52]}")
-        except Exception as e:
+        # Network (OSError) or XML that EFetch returned truncated (ParseError/ValueError).
+        except (OSError, ValueError, ET.ParseError) as e:
             print(f"  FAIL {pmid}  {str(e)[:70]}")
-        time.sleep(0.5)
+        time.sleep(PAUSE)
     MANIFEST.write_text(json.dumps(manifest, indent=2))
     print(f"\nfull bodies retrieved: {got}/{len(targets)}")
     return 0

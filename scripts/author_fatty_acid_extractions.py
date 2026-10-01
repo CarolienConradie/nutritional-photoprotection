@@ -15,11 +15,28 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from src.extraction.schemas import (  # noqa: E402
-    ArmExtraction, ArmRole, Confidence, DispersionType, ErythemaScoring, ExtractionMethod,
-    InterventionComponent, InterventionExtraction, InterventionType, OutcomeDomain,
-    OutcomeExtraction, PopulationType, Provenance, Quantity, ReportRole, StudyDesign,
-    StudyReference, TrialFamilyExtraction, UvProtocolExtraction, UvSourceType, ValueClass,
+from src.extraction.schemas import (
+    ArmExtraction,
+    ArmRole,
+    Confidence,
+    DispersionType,
+    ErythemaScoring,
+    ExtractionMethod,
+    InterventionComponent,
+    InterventionExtraction,
+    InterventionType,
+    OutcomeDomain,
+    OutcomeExtraction,
+    PopulationType,
+    Provenance,
+    Quantity,
+    ReportRole,
+    StudyDesign,
+    StudyReference,
+    TrialFamilyExtraction,
+    UvProtocolExtraction,
+    UvSourceType,
+    ValueClass,
     ValueType,
 )
 
@@ -479,7 +496,7 @@ def main() -> int:
     print(f"{'family_key':20s} {'design':26s} {'pubs':>4s} {'arms':>4s} {'n':>5s} {'synth':>5s}  confounded")
     for t in sorted(TRIALS, key=lambda x: x.family_key):
         print(f"{t.family_key:20s} {t.design.value:26s} {len(t.studies):4d} {len(t.arms):4d} "
-              f"{str(t.n_randomised or '-'):>5s} {len(t.synthesis_outcomes()):5d}  {t.is_confounded}")
+              f"{t.n_randomised or '-'!s:>5s} {len(t.synthesis_outcomes()):5d}  {t.is_confounded}")
     tot_pubs = sum(len(t.studies) for t in TRIALS)
     tot_n = sum(t.n_randomised or 0 for t in TRIALS)
     print(f"\n{len(TRIALS)} trials / {tot_pubs} publications / {tot_n} participants "

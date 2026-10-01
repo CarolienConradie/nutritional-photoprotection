@@ -10,6 +10,9 @@ type Mol = {
                    odds_ratio?: number | null; p_value?: number; adjusted_p_value?: number;
                    skipped: boolean }[];
   top_up: Gene[]; top_down: Gene[];
+  positive_control: { gene: string; probe_id: string | null;
+                      c1_log2_fold_change?: number; c1_adjusted_p?: number;
+                      c2_log2_fold_change?: number; c2_adjusted_p?: number }[];
 };
 type Rep = {
   signature_genes: number;
@@ -26,6 +29,8 @@ export default function Molecular() {
   const vd = data.contrasts.C2_vitamin_d_effect ?? {};
   const dose = data.contrasts.C3_dose_response ?? {};
   const reps = (rep?.replications ?? []).filter((r) => !r.insufficient);
+  const control = data.positive_control ?? [];
+  const cyp = control.find((g) => g.gene === "CYP24A1");
 
   return (
     <>
@@ -45,16 +50,41 @@ export default function Molecular() {
       </div>
 
       <h2 className="text-lg font-semibold mt-10 mb-2">The positive control fails</h2>
-      <Panel><p className="text-sm text-[var(--color-muted)] max-w-[82ch]">
-        <Code>CYP24A1</Code> is the most reliably vitamin-D-inducible gene in the genome — the
-        canonical readout that circulating vitamin D has reached a tissue and engaged its receptor.
-        Here it moves <strong>+0.24 log2 (FDR 0.61)</strong>: no induction. <Code>VDR</Code> is
-        flat. The trial's own published findings — reduced TNF-α and iNOS by targeted protein
-        assay — are not reproduced in the array data. Both methods can be right about different
-        things; a whole-transcriptome array is less sensitive than a targeted assay. But the
-        absence of <Code>CYP24A1</Code> induction is harder to explain away than a subtle
-        inflammatory endpoint.
-      </p></Panel>
+      <Panel>
+        <p className="text-sm text-[var(--color-muted)] max-w-[82ch]">
+          <Code>CYP24A1</Code> is the most reliably vitamin-D-inducible gene in the genome — the
+          canonical readout that circulating vitamin D has reached a tissue and engaged its
+          receptor.{cyp?.c2_adjusted_p !== undefined && <>{" "}Here it moves{" "}
+            <strong>{cyp.c2_log2_fold_change!.toFixed(2)} log2 (FDR{" "}
+            {cyp.c2_adjusted_p.toFixed(2)})</strong>: no induction.</>}{" "}
+          <Code>VDR</Code> is flat. The trial's own published findings — reduced TNF-α and iNOS
+          by targeted protein assay — are not reproduced in the array data. Both methods can be
+          right about different things; a whole-transcriptome array is less sensitive than a
+          targeted assay. But the absence of <Code>CYP24A1</Code> induction is harder to explain
+          away than a subtle inflammatory endpoint.
+        </p>
+        {control.length > 0 && (
+          <div className="mt-4 overflow-x-auto">
+            <Table head={["Gene", "C1 UV log2FC", "C1 FDR", "C2 vitamin D log2FC", "C2 FDR"]}>
+              {control.map((g) => (
+                <tr key={g.gene}>
+                  <Td><Code>{g.gene}</Code></Td>
+                  {g.probe_id === null ? (
+                    <Td className="text-[var(--color-muted)]" num>not on array</Td>
+                  ) : (
+                    <>
+                      <Td num>{g.c1_log2_fold_change!.toFixed(2)}</Td>
+                      <Td num>{g.c1_adjusted_p!.toFixed(3)}</Td>
+                      <Td num>{g.c2_log2_fold_change!.toFixed(2)}</Td>
+                      <Td num>{g.c2_adjusted_p!.toFixed(3)}</Td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </Table>
+          </div>
+        )}
+      </Panel>
 
       <h2 className="text-lg font-semibold mt-10 mb-2">What UV does</h2>
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(300px,1fr))]">

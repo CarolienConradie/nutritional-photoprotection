@@ -4,19 +4,27 @@ A silent arithmetic error here would propagate into every conclusion the project
 each formula is verified against a worked example rather than against itself.
 """
 import math
-import sys, pathlib
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import pytest
 
 from src.meta_analysis.effect_sizes import (
-    InsufficientData, hedges_g, iqr_to_sd, mean_difference, ratio_of_means,
-    sem_to_sd, summarise, within_arm_percent_change,
+    InsufficientData,
+    hedges_g,
+    iqr_to_sd,
+    mean_difference,
+    ratio_of_means,
+    sem_to_sd,
+    summarise,
+    within_arm_percent_change,
 )
 
 # Worked example used throughout: two balanced arms, equal SD.
 #   arm 1: mean 10, SD 2, n 20      arm 2: mean 8, SD 2, n 20
-A = dict(m1=10.0, sd1=2.0, n1=20, m2=8.0, sd2=2.0, n2=20)
+A = {"m1": 10.0, "sd1": 2.0, "n1": 20, "m2": 8.0, "sd2": 2.0, "n2": 20}
 
 
 def test_mean_difference_matches_hand_calculation():
@@ -64,7 +72,7 @@ def test_effects_agree_in_direction():
 
 
 def test_no_difference_gives_zero_effect():
-    B = dict(m1=8.0, sd1=2.0, n1=20, m2=8.0, sd2=2.0, n2=20)
+    B = {"m1": 8.0, "sd1": 2.0, "n1": 20, "m2": 8.0, "sd2": 2.0, "n2": 20}
     assert mean_difference(**B).value == pytest.approx(0.0)
     assert hedges_g(**B).value == pytest.approx(0.0)
     assert ratio_of_means(**B).value == pytest.approx(0.0)
@@ -122,6 +130,31 @@ def test_negative_sd_is_refused():
         mean_difference(m1=10, sd1=-2, n1=10, m2=8, sd2=2, n2=10)
 
 
+@pytest.mark.parametrize("n1,n2", [(2, 1), (1, 2)])
+def test_hedges_g_refuses_the_degenerate_total_of_three(n1, n2):
+    """At n1+n2 == 3 the correction factor J = 1 - 3/(4*3-9) is exactly zero.
+
+    Computing g anyway multiplies a real difference by zero and reports g = 0.0 with
+    SE = 0.0 and a CI of (0.0, 0.0) -- a fabricated certainty of no effect, which is
+    the single worst answer this module could give. It must refuse instead.
+    """
+    with pytest.raises(InsufficientData):
+        hedges_g(m1=50, sd1=10, n1=n1, m2=30, sd2=10, n2=n2)
+
+
+def test_hedges_correction_is_always_strictly_positive():
+    """No accepted input may produce J <= 0, whatever the arm sizes."""
+    for n1 in range(1, 12):
+        for n2 in range(1, 12):
+            try:
+                e = hedges_g(m1=50, sd1=10, n1=n1, m2=30, sd2=10, n2=n2)
+            except InsufficientData:
+                continue
+            j = e.assumptions["hedges_correction_j"]
+            assert j > 0, f"J={j} for n1={n1}, n2={n2}"
+            assert e.standard_error > 0, f"SE={e.standard_error} for n1={n1}, n2={n2}"
+
+
 # ------------------------------------------------------------------ uncontrolled description
 
 def test_within_arm_change_has_no_standard_error():
@@ -175,3 +208,23 @@ def test_summarise_counts_approximation_dependent_effects():
 
 def test_summarise_handles_empty_stratum():
     assert summarise([])["n_effects"] == 0
+
+
+def test_summarise_median_contract_matches_the_dashboard():
+    """Even counts average the two middle values.
+
+    frontend/src/lib/stats.ts reimplements this median in TypeScript, because the dashboard
+    restates the design-gradient figures, and its docstring says it "must agree with
+    summarise() in src/meta_analysis/effect_sizes.py, which averages the two middle values
+    for an even count". That is the behaviour pinned here. The cross-language agreement
+    itself is not automated -- if this contract ever changes, stats.ts has to change with it.
+    """
+    def med(values):
+        return summarise([within_arm_percent_change(100.0, 100.0 + v) for v in values])["median"]
+
+    assert med([1.0]) == pytest.approx(1.0)
+    assert med([1.0, 3.0]) == pytest.approx(2.0)          # even: mean of the middle pair
+    assert med([1.0, 2.0, 3.0]) == pytest.approx(2.0)     # odd: the middle value
+    assert med([3.0, 1.0, 2.0, 4.0]) == pytest.approx(2.5)
+    assert med([-5.0, 5.0]) == pytest.approx(0.0)
+

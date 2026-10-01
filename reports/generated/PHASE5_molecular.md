@@ -1,6 +1,6 @@
 # Phase 5 — Molecular Analysis
 
-Generated 2026-09-10 by `scripts/run_phase5_molecular.py` (pipeline `npi-molecular-1.0`).
+Generated 2026-10-01 by `scripts/run_phase5_molecular.py` (pipeline `npi-molecular-1.0`).
 
 ## Why this dataset
 
@@ -38,8 +38,8 @@ against UCSC refGene (hg19), the build the platform is annotated on.
 
 | direction | genes |
 |---|---|
-| **Up** | `SERPINB4` (+4.4), `PI3` (+3.8), `S100A9` (+3.7), `SPRR1B` (+3.4), `S100A8` (+3.2), `LCE3D` (+2.9), `HHAT` (+2.8), `SPRR2B` (+2.8), `WTAPP1` (+2.7), `LCE3E` (+2.6), `KRT6C` (+2.4), `VTRNA2-1` (+2.2), `SPRR2G` (+2.0), `FGFBP1` (+1.9), `C10orf99` (+1.8) |
-| **Down** | `POSTN` (-1.7), `CENPP` (-1.6), `CILP` (-1.6), `IL37` (-1.6), `CCDC80` (-1.4), `LAMB4` (-1.4), `MIR1244-4` (-1.4), `COL1A2` (-1.4), `CDHR1` (-1.3), `DKK2` (-1.3) |
+| **Up** | `SERPINB4` (+4.4), `PI3` (+3.8), `S100A9` (+3.7), `SPRR1B` (+3.4), `S100A8` (+3.2), `LCE3D` (+2.9), `HHAT` (+2.8), `SPRR2B` (+2.8), `MMP1` (+2.7), `LCE3E` (+2.6), `KRT6C` (+2.4), `VTRNA2-1` (+2.2), `SPRR2G` (+2.0), `FGFBP1` (+1.9), `C10orf99` (+1.8) |
+| **Down** | `POSTN` (-1.7), `CENPP` (-1.6), `CILP` (-1.6), `IL37` (-1.6), `CCDC80` (-1.4), `LAMB4` (-1.4), `CLEC2A` (-1.4), `COL1A2` (-1.4), `CDHR1` (-1.3), `DKK2` (-1.3) |
 
 This is textbook UV biology: alarmins (`S100A8`/`S100A9`), antimicrobial and
 cornified-envelope genes (`PI3`, `SPRR1B`, `SPRR2B`, `LCE3D`, `SERPINB4`) and stress
@@ -53,21 +53,21 @@ interpreted.
 
 | pathway | genes on array | hits | expected | odds ratio | p | FDR |
 |---|---|---|---|---|---|---|
-| Cornified envelope / barrier | 24 | 11 | 1.36 | 14.21 | 2.35e-08 | 0.000 |
-| DNA damage and repair | 19 | 8 | 1.08 | 12.18 | 4.51e-06 | 0.000 |
-| COX / prostaglandin | 21 | 4 | 1.19 | 3.92 | 2.85e-02 | 0.085 |
-| NF-kB signalling | 13 | 3 | 0.74 | 5.0 | 3.40e-02 | 0.085 |
-| Oxidative stress response | 15 | 3 | 0.85 | 4.16 | 4.97e-02 | 0.099 |
-| Lipid metabolism | 17 | 2 | 0.96 | 2.22 | 2.51e-01 | 0.418 |
+| Cornified envelope / barrier | 23 | 11 | 1.24 | 16.21 | 8.06e-09 | 0.000 |
+| DNA damage and repair | 18 | 8 | 0.97 | 14.11 | 1.90e-06 | 0.000 |
+| COX / prostaglandin | 23 | 5 | 1.24 | 4.88 | 6.79e-03 | 0.023 |
+| Inflammatory cytokines | 14 | 2 | 0.76 | 2.92 | 1.73e-01 | 0.333 |
+| NF-kB signalling | 15 | 2 | 0.81 | 2.7 | 1.93e-01 | 0.333 |
+| Oxidative stress response | 16 | 2 | 0.86 | 2.5 | 2.13e-01 | 0.333 |
 
 **Down-regulated after UV:**
 
 | pathway | genes on array | hits | expected | odds ratio | p | FDR |
 |---|---|---|---|---|---|---|
-| Dermal extracellular matrix | 16 | 6 | 0.45 | 20.9 | 3.08e-06 | 0.000 |
-| COX / prostaglandin | 21 | 2 | 0.59 | 3.64 | 1.17e-01 | 0.587 |
-| Vitamin D signalling | 9 | 1 | 0.25 | 4.31 | 2.27e-01 | 0.622 |
-| Melanogenesis / pigmentation | 10 | 1 | 0.28 | 3.83 | 2.49e-01 | 0.622 |
+| Dermal extracellular matrix | 15 | 5 | 0.4 | 18.38 | 3.22e-05 | 0.000 |
+| COX / prostaglandin | 23 | 2 | 0.61 | 3.48 | 1.25e-01 | 0.593 |
+| Melanogenesis / pigmentation | 8 | 1 | 0.21 | 5.21 | 1.95e-01 | 0.593 |
+| Vitamin D signalling | 10 | 1 | 0.27 | 4.05 | 2.37e-01 | 0.593 |
 
 > These are hand-curated gene sets (`src/molecular/pathways.py`), not MSigDB or GO.
 > They answer *'is this named mechanism moving?'*, not *'what is the top pathway
@@ -88,7 +88,7 @@ interpreted.
 | `TNF` | -0.04 | 0.839 | +0.08 | 0.770 |
 | `NOS2` | +0.00 | 0.994 | +0.09 | 0.817 |
 | `PTGS2` | +0.80 | 0.027 | +0.58 | 0.676 |
-| `CDKN1A` | +0.61 | 0.020 | +0.18 | 0.708 |
+| `CDKN1A` | -0.42 | 0.268 | -0.31 | 0.563 |
 
 `CYP24A1` is the most reliably vitamin-D-inducible gene in the genome — it is the
 canonical readout that circulating vitamin D has reached a tissue and engaged its
@@ -139,10 +139,8 @@ of both erythema and a 41-sample array.
 
 * One dataset, one nutrient (vitamin D), one timepoint, n=41.
 * Welch t-test rather than limma/eBayes; conservative, and stated as such.
-* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes; genes
-  whose probes lack coordinates (for example `IL6`) cannot be assessed at all.
+* Probe-to-gene assignment by genomic overlap covers 33,133 of 53,981 probes on the platform; genes whose probes lack
+  coordinates (for example `IL6`) cannot be assessed at all.
 * Curated pathway sets, not an unbiased genome-wide GO/KEGG screen.
-* GSE22083, GSE45493 and GSE85443 are registered in `mol.datasets` but **not yet
-  analysed**; they would allow the UV signature to be replicated on independent
-  cohorts and platforms.
+* This report analyses GSE86406 alone. The UV signature is replicated against `GSE22083` and `GSE45493` in [`PHASE5b_replication.md`](PHASE5b_replication.md) (6 contrasts); other registered series in `mol.datasets` remain unanalysed.
 

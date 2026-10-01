@@ -12,11 +12,12 @@ import argparse
 import datetime as dt
 import json
 import logging
+import os
 import pathlib
 import sys
 
 import psycopg2
-from psycopg2.extras import execute_values, Json
+from psycopg2.extras import Json, execute_values
 
 log = logging.getLogger("npi.ingest")
 
@@ -75,6 +76,30 @@ def load_queries(cur, retrieved_at: dt.datetime) -> dict[str, str]:
     """, rows)
     log.info("search_queries: %d", len(rows))
     return {r[0]: r[1] for r in rows}
+
+
+def prune_absent_records(cur, pubmed_ids: set[str]) -> int:
+    """Delete discovery records that are no longer in the corpus. Returns the count.
+
+    Without this the loader only ever grew: a corpus that shrank between runs left the
+    superseded records in place, and because the PRISMA flow is a SQL query over
+    lit.records, every identification and screening count was inflated by rows no
+    current query had returned.
+
+    Records adopted by the extraction layer are never pruned -- lit.studies.record_id has
+    no ON DELETE, so extracted evidence deliberately outranks the discovery corpus.
+    lit.search_results and lit.screening_decisions cascade.
+    """
+    cur.execute("""
+        DELETE FROM lit.records r
+         WHERE r.pubmed_id IS NOT NULL
+           AND NOT (r.pubmed_id = ANY(%s))
+           AND NOT EXISTS (SELECT 1 FROM lit.studies s WHERE s.record_id = r.record_id)
+    """, (list(pubmed_ids),))
+    removed = cur.rowcount
+    if removed:
+        log.warning("pruned %d record(s) no longer in the discovery corpus", removed)
+    return removed
 
 
 def load_records(cur, abstracts: dict) -> dict[str, int]:
@@ -139,8 +164,15 @@ def load_screening(cur, record_ids: dict[str, int]) -> dict[str, int]:
     """Record one rule-based title/abstract decision per record, with its evidence."""
     corpus = _load(DATA / "corpus_screened.json")
     core = {r["pmid"] for r in _load(DATA / "core_candidates.json")}
+    # Evidence terms come from the corpus itself, which consolidate_corpus.py screens in
+    # full. data/interim_screening.json is written two steps earlier, before the gap-search
+    # records are merged, so taking evidence from it left a third of the decisions with no
+    # terms at all. It is still consulted as a fallback for anything the corpus lacks.
     screened = _load(DATA / "interim_screening.json")
     evidence = {r["pmid"]: r.get("evidence_terms", {}) for r in screened}
+    for r in corpus:
+        if r.get("evidence_terms"):
+            evidence[r["pmid"]] = r["evidence_terms"]
 
     rows, counts = [], {"include": 0}
     for r in corpus:
@@ -195,14 +227,14 @@ def load_geo(cur) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     ap.add_argument("--skip-geo", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     abstracts = _load(DATA / "raw" / "pubmed" / "abstracts.json")
     retrieved_at = dt.datetime.fromisoformat(
-        next(iter(abstracts.values()))["retrieval_date"]).replace(tzinfo=dt.timezone.utc)
+        next(iter(abstracts.values()))["retrieval_date"]).replace(tzinfo=dt.UTC)
 
     conn = connect(args.dsn)
     try:
@@ -214,6 +246,8 @@ def main(argv=None) -> int:
 
             load_queries(cur, retrieved_at)
             record_ids = load_records(cur, abstracts)
+            if prune_absent_records(cur, set(abstracts)):
+                record_ids = {p: r for p, r in record_ids.items() if p in abstracts}
             load_search_results(cur, record_ids)
             counts = load_screening(cur, record_ids)
             if not args.skip_geo:

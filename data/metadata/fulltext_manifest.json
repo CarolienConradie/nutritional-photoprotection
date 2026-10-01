@@ -45,7 +45,8 @@
     "text_path": "data/raw/fulltext/31601842.txt",
     "chars": 61472,
     "has_body": true,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": "cc-by"
   },
   "32072695": {
     "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/phpp.12541",
@@ -62,7 +63,8 @@
     "text_path": "data/raw/fulltext/33491323.txt",
     "chars": 31471,
     "has_body": true,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": "cc-by-nc-nd"
   },
   "35037373": {
     "source": "pmc_efetch",
@@ -118,7 +120,9 @@
     "text_path": "data/raw/fulltext/36099100.txt",
     "chars": 1562,
     "has_body": false,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": null,
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "31797305": {
     "source": "pmc_efetch",
@@ -126,7 +130,8 @@
     "text_path": "data/raw/fulltext/31797305.txt",
     "chars": 59873,
     "has_body": true,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": "cc-by-nc"
   },
   "31518521": {
     "source": "pmc_efetch",
@@ -134,7 +139,8 @@
     "text_path": "data/raw/fulltext/31518521.txt",
     "chars": 77498,
     "has_body": true,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": "cc-by"
   },
   "25741399": {
     "source": "pmc_efetch",
@@ -142,15 +148,18 @@
     "text_path": "data/raw/fulltext/25741399.txt",
     "chars": 1748,
     "has_body": false,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": null,
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "22849563": {
     "source": "pmc_efetch",
     "pmcid": "PMC4556114",
-    "text_path": "data/raw/fulltext/22849563.txt",
-    "chars": 37133,
-    "has_body": true,
-    "retrieved": "2026-08-22"
+    "chars": 0,
+    "has_body": false,
+    "retrieved": "2026-10-01",
+    "license": null,
+    "skipped": "no Creative Commons licence in the article's permissions block"
   },
   "687504": {
     "source": "pmc_efetch",
@@ -158,6 +167,8 @@
     "text_path": "data/raw/fulltext/687504.txt",
     "chars": 1069,
     "has_body": false,
-    "retrieved": "2026-08-22"
+    "retrieved": "2026-08-22",
+    "license": null,
+    "skipped": "no Creative Commons licence in the article's permissions block"
   }
 }

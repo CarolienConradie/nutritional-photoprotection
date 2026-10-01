@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import logging
+import os
 import pathlib
 import sys
 from decimal import Decimal
@@ -19,7 +20,7 @@ from decimal import Decimal
 import psycopg2
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
-from src.extraction.schemas import TrialFamilyExtraction  # noqa: E402
+from src.extraction.schemas import TrialFamilyExtraction
 
 log = logging.getLogger("npi.load")
 EXTRACTION_DIR = pathlib.Path("data/extraction")
@@ -145,7 +146,7 @@ class Loader:
             """, (tf_id, row[0] if row else None, s.report_role.value, s.title, s.pub_year,
                   s.journal, s.doi, s.pubmed_id, s.pmcid, s.open_access, s.funding_source,
                   s.conflicts_of_interest, f"https://pubmed.ncbi.nlm.nih.gov/{s.pubmed_id}/",
-                  dt.date.today()))
+                  dt.datetime.now(dt.UTC).date()))
             study_ids[s.pubmed_id] = cur.fetchone()[0]
 
         protocol_ids = {}
@@ -252,7 +253,7 @@ class Loader:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dsn", default="dbname=npi_dev")
+    ap.add_argument("--dsn", default=os.environ.get("NPI_DSN", "dbname=npi_dev"))
     ap.add_argument("--dir", default=str(EXTRACTION_DIR))
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -266,7 +267,8 @@ def main(argv=None) -> int:
     for f in files:
         try:
             trials.append(TrialFamilyExtraction.model_validate_json(f.read_text()))
-        except Exception as exc:
+        # pydantic's ValidationError subclasses ValueError; an unreadable file is OSError.
+        except (OSError, ValueError) as exc:
             log.error("VALIDATION FAILED %s: %s", f.name, exc)
             errors += 1
     if errors:

@@ -9,31 +9,62 @@ the module docstring above is about.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import pathlib
+from typing import Annotated
 
 import psycopg2
 import psycopg2.extras
-from fastapi import FastAPI
+import psycopg2.pool
+from fastapi import FastAPI, HTTPException, Query
 
 DSN = os.environ.get("NPI_DSN", "dbname=npi_dev")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
+# One pool for the process. `with psycopg2.connect(...)` commits the transaction but does
+# NOT close the connection -- conn.closed stays 0 -- so the previous code opened a fresh
+# backend on every query and left it to the garbage collector, twice per request on the
+# endpoints that run two queries.
+_pool = psycopg2.pool.ThreadedConnectionPool(minconn=1, maxconn=8, dsn=DSN)
+
+
+@contextlib.asynccontextmanager
+async def lifespan(_app: FastAPI):
+    yield
+    _pool.closeall()
+
+
 app = FastAPI(title="Nutritional Photoprotection Intelligence",
-              description="Read-only evidence API. Not medical advice.")
+              description="Read-only evidence API. Not medical advice.",
+              lifespan=lifespan)
 
 
 def q(sql: str, params=None) -> list[dict]:
-    with psycopg2.connect(DSN) as conn:
-        with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+    conn = _pool.getconn()
+    try:
+        with conn, conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute(sql, params or ())
             return [dict(r) for r in cur.fetchall()]
+    finally:
+        _pool.putconn(conn)
 
 
 def _report(name: str) -> dict:
+    """Read a generated report, or fail loudly.
+
+    Returning {} for an absent file made a missing report indistinguishable from an empty
+    one: the endpoint answered 200, and because {} is truthy the dashboard's `if (!data)`
+    guard passed and the page then crashed dereferencing a key that was never there.
+    """
     p = ROOT / "reports" / "generated" / name
-    return json.loads(p.read_text()) if p.exists() else {}
+    if not p.exists():
+        raise HTTPException(
+            status_code=503,
+            detail=f"{name} has not been generated yet; run the scripts that write "
+                   f"reports/generated/ before querying this endpoint.")
+    return json.loads(p.read_text())
 
 
 @app.get("/api/overview")
@@ -107,6 +138,9 @@ def molecular():
         ORDER BY log_fold_change ASC LIMIT 8""")
     return {"dataset": r.get("dataset"), "samples": r.get("samples"),
             "contrasts": r.get("contrasts", {}), "enrichment_up": r.get("enrichment_up", []),
+            # The vitamin D positive control. Served so the dashboard can state CYP24A1's
+            # result rather than carrying it as a hardcoded sentence.
+            "positive_control": r.get("positive_control", []),
             "top_up": top, "top_down": bottom}
 
 
@@ -136,7 +170,9 @@ def nutrients():
 
 
 @app.get("/api/foods")
-def foods(nutrient: str = "EPA", limit: int = 25, search: str | None = None):
+def foods(nutrient: str = "EPA",
+          limit: Annotated[int, Query(ge=1, le=200)] = 25,
+          search: str | None = None):
     """Top foods per 100 g for a nutrient, optionally filtered by name."""
     return q("""
         SELECT f.description, f.food_category, fn.nutrient_code,
@@ -145,11 +181,11 @@ def foods(nutrient: str = "EPA", limit: int = 25, search: str | None = None):
         WHERE fn.nutrient_code = %s
           AND (%s IS NULL OR f.description ILIKE '%%' || %s || '%%')
         ORDER BY fn.amount_per_100g DESC LIMIT %s""",
-        (nutrient, search, search, min(limit, 200)))
+        (nutrient, search, search, limit))
 
 
 @app.get("/api/foods/combined")
-def foods_combined(limit: int = 20):
+def foods_combined(limit: Annotated[int, Query(ge=1, le=100)] = 20):
     """Foods ranked by combined EPA+DHA, with the daily portion matching a 4 g/day trial dose."""
     return q("""
         SELECT f.description, f.food_category,
@@ -158,7 +194,7 @@ def foods_combined(limit: int = 20):
         FROM ref.food_nutrients fn JOIN ref.foods f USING (fdc_id)
         WHERE fn.nutrient_code IN ('EPA','DHA')
         GROUP BY 1,2 HAVING sum(fn.amount_per_100g) > 0
-        ORDER BY 3 DESC LIMIT %s""", (min(limit, 100),))
+        ORDER BY 3 DESC LIMIT %s""", (limit,))
 
 
 @app.get("/api/population")

@@ -1,6 +1,6 @@
 # Evidence Grades
 
-Generated 2026-09-10 by `scripts/generate_evidence_grades.py`.
+Generated 2026-10-01 by `scripts/generate_evidence_grades.py`.
 Criteria: [`docs/evidence_grading.md`](../../docs/evidence_grading.md). Every figure
 cited below is a query result, so a grade cannot drift from its evidence.
 

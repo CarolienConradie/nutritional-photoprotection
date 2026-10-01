@@ -28,12 +28,12 @@ export function median(a: number[]): number {
 export const approx = (e: Effect) => Boolean(e.assumptions?.sd_approximated);
 export const excludesZero = (e: Effect) => !(+e.ci_low <= 0 && 0 <= +e.ci_high);
 
-export const STRATA = [
+const STRATA = [
   "single-arm, uncontrolled",
   "active arm of controlled trial",
   "control arm of controlled trial",
 ] as const;
-export type Stratum = (typeof STRATA)[number];
+type Stratum = (typeof STRATA)[number];
 
 /** Within-arm MED changes grouped by how well the study was controlled. */
 export function designStrata(unc: Uncontrolled[]): Record<Stratum, number[]> {

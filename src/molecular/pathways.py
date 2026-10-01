@@ -8,6 +8,8 @@ read as "is this named mechanism moving?", not as an unbiased pathway screen.
 """
 from __future__ import annotations
 
+from typing import Any
+
 from scipy import stats
 
 PATHWAYS: dict[str, set[str]] = {
@@ -59,7 +61,7 @@ PATHWAYS: dict[str, set[str]] = {
 
 
 def enrichment(hits: set[str], background: set[str],
-               pathways: dict[str, set[str]] | None = None) -> list[dict]:
+               pathways: dict[str, set[str]] | None = None) -> list[dict[str, Any]]:
     """One-sided Fisher exact test for over-representation of each pathway among hits.
 
     ``background`` must be the set of genes that were actually testable on the array, not all
@@ -67,7 +69,7 @@ def enrichment(hits: set[str], background: set[str],
     """
     pathways = pathways or PATHWAYS
     hits = {g for g in hits if g in background}
-    rows = []
+    rows: list[dict[str, Any]] = []
     for name, genes in pathways.items():
         in_bg = genes & background
         if len(in_bg) < 3:
@@ -84,10 +86,12 @@ def enrichment(hits: set[str], background: set[str],
                      "p_value": float(p), "skipped": False,
                      "hit_genes": sorted(hits & in_bg)})
     tested = [r for r in rows if not r["skipped"]]
-    ps = sorted(range(len(tested)), key=lambda i: tested[i]["p_value"])
+    # These rows hold mixed value types, so the p-values are read back as float explicitly
+    # rather than relying on what came out of the dict.
+    ps = sorted(range(len(tested)), key=lambda i: float(tested[i]["p_value"]))
     n = len(tested)
     prev = 1.0
     for rank, i in enumerate(reversed(ps), 1):
-        q = min(prev, tested[i]["p_value"] * n / (n - rank + 1))
+        q = min(prev, float(tested[i]["p_value"]) * n / (n - rank + 1))
         tested[i]["adjusted_p_value"] = prev = q
-    return sorted(rows, key=lambda r: (r["skipped"], r.get("p_value", 1.0)))
+    return sorted(rows, key=lambda r: (bool(r["skipped"]), float(r.get("p_value", 1.0))))

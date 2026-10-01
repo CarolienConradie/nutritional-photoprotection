@@ -8,10 +8,27 @@ import pytest
 from pydantic import ValidationError
 
 from src.extraction.schemas import (
-    ArmExtraction, ArmRole, Confidence, DispersionType, ErythemaScoring, ExtractionMethod,
-    InterventionComponent, InterventionExtraction, InterventionType, OutcomeDomain,
-    OutcomeExtraction, PopulationType, Provenance, Quantity, ReportRole, StudyDesign,
-    StudyReference, TrialFamilyExtraction, UvProtocolExtraction, UvSourceType, ValueClass,
+    ArmExtraction,
+    ArmRole,
+    Confidence,
+    DispersionType,
+    ErythemaScoring,
+    ExtractionMethod,
+    InterventionComponent,
+    InterventionExtraction,
+    InterventionType,
+    OutcomeDomain,
+    OutcomeExtraction,
+    PopulationType,
+    Provenance,
+    Quantity,
+    ReportRole,
+    StudyDesign,
+    StudyReference,
+    TrialFamilyExtraction,
+    UvProtocolExtraction,
+    UvSourceType,
+    ValueClass,
     ValueType,
 )
 
@@ -52,17 +69,17 @@ OA_INT = InterventionExtraction(
 
 
 def rhodes_2003(**overrides):
-    kwargs = dict(
-        family_key="rhodes_2003", family_label="EPA 4 g/day vs oleic acid",
-        design=StudyDesign.rct_parallel, research_group="Rhodes / Manchester", n_randomised=42,
-        studies=[
+    kwargs = {
+        "family_key": "rhodes_2003", "family_label": "EPA 4 g/day vs oleic acid",
+        "design": StudyDesign.rct_parallel, "research_group": "Rhodes / Manchester", "n_randomised": 42,
+        "studies": [
             StudyReference(pubmed_id="12771037", report_role=ReportRole.primary_outcome_report,
                            title="Effect of EPA on UVR-related cancer risk", pub_year=2003),
             StudyReference(pubmed_id="15362934", report_role=ReportRole.companion_report,
                            title="Influence of EPA on UVB generation of PGE2", pub_year=2004),
         ],
-        uv_protocols=[PROTOCOL],
-        arms=[
+        "uv_protocols": [PROTOCOL],
+        "arms": [
             ArmExtraction(arm_key="epa_4g", arm_label="EPA 4 g/day",
                           arm_role=ArmRole.active_intervention, n_allocated=21, n_analysed=21,
                           population_type=PopulationType.healthy_volunteer, intervention=EPA_INT,
@@ -71,7 +88,7 @@ def rhodes_2003(**overrides):
                           arm_role=ArmRole.active_comparator, n_allocated=21, n_analysed=21,
                           population_type=PopulationType.healthy_volunteer, intervention=OA_INT),
         ],
-    )
+    }
     kwargs.update(overrides)
     return TrialFamilyExtraction(**kwargs)
 
