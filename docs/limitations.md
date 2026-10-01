@@ -41,6 +41,15 @@ not.
   replicated because no second dataset exists.
 * **Risk of bias was assessed structurally** — design, blinding, control, baseline balance —
   rather than by two independent raters, so no inter-rater agreement can be reported.
+* **No formal RoB 2 or ROBINS-I assessment was carried out.** The two frameworks supplied the
+  domains the structural appraisal looks at, and the concerns it found are recorded as the
+  downgrade rationale on each conclusion — but there is no per-outcome, per-domain judgement
+  with a named assessor and a date. `lit.rob_assessments` and `lit.rob_domain_judgements` are
+  in the schema and hold no rows. `docs/inclusion_exclusion_criteria.md` was written as a
+  protocol and says uncontrolled designs "are included and assessed with ROBINS-I"; that is
+  the intended design, not a description of work completed. The pre-specified
+  controlled-designs-only sensitivity analysis promised alongside it *was* done — it is the
+  design-stratum table in `PHASE4_synthesis.md`.
 * **Curated pathway sets, not a genome-wide screen.** Enrichment answers a narrower question
   than it would with GO or KEGG.
 

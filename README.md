@@ -171,8 +171,16 @@ against hand-worked examples in `tests/test_effect_sizes.py`. Within-arm changes
 standard error**, because the variance of a paired change needs the pre/post correlation and no
 trial reports it. The effect-size layer raises `InsufficientData` rather than guessing.
 
-Risk of bias: **Cochrane RoB 2** for randomised trials, **ROBINS-I** for uncontrolled
-before/after designs. See [`docs/methodology.md`](docs/methodology.md).
+Risk of bias is appraised **structurally, not formally**. Design, blinding, presence of a
+concurrent control and baseline balance are read off each arm, and the resulting concerns are
+recorded as the downgrade rationale attached to every conclusion in
+[`EVIDENCE_GRADES.md`](reports/generated/EVIDENCE_GRADES.md). **Cochrane RoB 2** and
+**ROBINS-I** supplied the domains that appraisal looks at; neither was applied as a formal
+per-outcome assessment, so no domain-level judgement, assessor or inter-rater agreement is
+reported. `lit.rob_assessments` and `lit.rob_domain_judgements` exist in the schema for that
+work and are **deliberately empty** — the alternative was inventing judgements, and a
+fabricated risk-of-bias table is worse than an absent one. See
+[`docs/limitations.md`](docs/limitations.md).
 
 ## Molecular analysis
 
@@ -212,13 +220,29 @@ psql -d npi_dev -f db/seed_reference.sql
 for m in db/migrations/*.sql; do psql -d npi_dev -f "$m"; done
 ```
 
-The test fixtures are optional locally and applied in CI, where they let the PRISMA and
-data-invariant tests run against evidence instead of an empty schema:
+### The test database
+
+The DB-backed tests insert evidence and roll it back, so they need a database that is
+expendable — **not** `npi_dev`, which holds your analysis. `NPI_TEST_DSN` is required and has
+no default; the suite refuses to run rather than guess, and refuses outright if it resolves to
+the same database as `NPI_DSN`. The fixtures are what the PRISMA and data-invariant tests
+assert against, so they are applied here rather than being optional:
 
 ```bash
-psql -d npi_dev -f db/fixture_discovery.sql
-psql -d npi_dev -f db/fixture_phase1_trials.sql
+createdb npi_test
+psql -d npi_test -f db/schema.sql
+psql -d npi_test -f db/seed_reference.sql
+for m in db/migrations/*.sql; do psql -d npi_test -f "$m"; done
+psql -d npi_test -f db/fixture_discovery.sql
+psql -d npi_test -f db/fixture_phase1_trials.sql
+
+export NPI_TEST_DSN='dbname=npi_test'
 ```
+
+This used to default to `dbname=npi_dev`, which silently pointed the data-invariant tests at
+the development database — so they asserted against whatever happened to be loaded there, and
+the suite's result depended on the freshness of a database nobody had reloaded. CI always set
+the variable, so CI stayed green while a fresh clone failed.
 
 ## Running the pipeline
 
@@ -255,13 +279,15 @@ python3 scripts/run_phase5_molecular.py
 python3 scripts/run_phase5b_replication.py
 python3 scripts/run_phase6_ml_feasibility.py
 
-# Reports
+# Reports -- check the database still matches the committed inputs before regenerating,
+# or a stale database quietly rewrites every count in them.
+python3 scripts/check_db_freshness.py
 python3 scripts/generate_prisma.py
 python3 scripts/generate_coverage_report.py
 python3 scripts/generate_evidence_grades.py
 python3 scripts/generate_data_dictionary.py
 
-pytest tests -q      # 137 tests, none skipped
+NPI_TEST_DSN='dbname=npi_test' pytest tests -q   # 159 tests, none skipped
 ```
 
 ## Running the dashboard
@@ -298,10 +324,15 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 
 ## Engineering notes
 
-* **137 tests.** Schema-integrity tests assert the database *physically refuses* to store
+* **159 tests.** Schema-integrity tests assert the database *physically refuses* to store
   malformed evidence: a companion paper cannot double-enter the synthesis set, an erythema
   outcome cannot exist without its UV protocol, a value digitised from a figure cannot be marked
   high confidence.
+* **The suite will not guess which database to write to.** `NPI_TEST_DSN` is required and
+  refuses to resolve to the analysis database — see *The test database* above for why.
+* **Database drift is detectable** (`scripts/check_db_freshness.py`). The generated reports are
+  only reproducible while the database matches the committed pipeline inputs; this compares the
+  two and exits non-zero on disagreement, naming the remedy.
 * **Provenance is per field, not per study** — 133 records covering where each value came from,
   and whether it was reported, derived, imputed or read off a plot.
 * **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the

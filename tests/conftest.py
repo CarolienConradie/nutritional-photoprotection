@@ -1,14 +1,97 @@
+"""Shared pytest fixtures, and the guard that decides which database the suite may touch.
+
+The DB-backed tests in this suite INSERT. They do it inside a transaction the `cur`
+fixture always rolls back, but a rollback is a promise about the happy path: an
+interpreter killed mid-test, a fixture that opens its own connection, or a future test
+that forgets the fixture all leave writes behind. So the target database is chosen
+explicitly and never inferred.
+"""
+from __future__ import annotations
+
 import os
+from collections.abc import Mapping
 
 import psycopg2
 import pytest
 
-DSN = os.environ.get("NPI_TEST_DSN", "dbname=npi_dev")
+# Every entry point in the project resolves the analysis database this way -- api/main.py:23
+# and each loader and report generator under src/ and scripts/. The test harness needs the
+# same expression so it can refuse to point the suite at it.
+ANALYSIS_DSN_DEFAULT = "dbname=npi_dev"
+
+# Snapshotted at import, not read at call time. tests/test_api.py:18 repoints NPI_DSN at the
+# test database on purpose, so the API it imports talks to the fixtures instead of the real
+# evidence. pytest imports this conftest before any test module, so the value captured here
+# is the operator's -- reading os.environ later would compare the test DSN against itself and
+# refuse to run.
+_ANALYSIS_DSN_AT_IMPORT = os.environ.get("NPI_DSN") or ANALYSIS_DSN_DEFAULT
+
+_UNSET = """\
+NPI_TEST_DSN is not set, so there is no test database to run against.
+
+The DB-backed tests insert evidence and roll it back, so they need a database that is
+expendable -- not the one holding your analysis. Create one and point the suite at it:
+
+    createdb npi_test
+    psql -d npi_test -f db/schema.sql
+    psql -d npi_test -f db/seed_reference.sql
+    for m in db/migrations/*.sql; do psql -d npi_test -f "$m"; done
+    psql -d npi_test -f db/fixture_discovery.sql
+    psql -d npi_test -f db/fixture_phase1_trials.sql
+
+    export NPI_TEST_DSN='dbname=npi_test'
+
+This used to default to dbname=npi_dev. That silently ran the data-invariant tests
+against the development database, so they asserted against whatever happened to be
+loaded there rather than against the fixtures -- and the suite's result depended on the
+state of a database nobody had reloaded. CI always set the variable, so CI stayed green
+while a fresh clone failed."""
+
+_SAME_AS_ANALYSIS = """\
+NPI_TEST_DSN and the analysis database are the same database ({name!r}).
+
+The suite would insert into the database your reports are generated from. Point
+NPI_TEST_DSN at a separate, expendable database -- see db/schema.sql for the setup."""
+
+
+def _dbname(dsn: str) -> str | None:
+    """The database a DSN names, or None if it cannot be parsed.
+
+    psycopg2 understands both the keyword form (`dbname=x`) and URIs, which is why this
+    defers to it rather than splitting on '='. An unparseable DSN is not this function's
+    error to raise: psycopg2.connect will report it far better a moment later.
+    """
+    try:
+        return psycopg2.extensions.parse_dsn(dsn).get("dbname")
+    except psycopg2.ProgrammingError:
+        return None
+
+
+def resolve_test_dsn(env: Mapping[str, str] | None = None) -> str:
+    """Return the DSN the suite may write to, or raise explaining how to set one.
+
+    Takes `env` so the rules are testable without mutating the process environment.
+    """
+    if env is None:
+        env = {**os.environ, "NPI_DSN": _ANALYSIS_DSN_AT_IMPORT}
+
+    dsn = (env.get("NPI_TEST_DSN") or "").strip()
+    if not dsn:
+        raise RuntimeError(_UNSET)
+
+    analysis = env.get("NPI_DSN") or ANALYSIS_DSN_DEFAULT
+    test_name, analysis_name = _dbname(dsn), _dbname(analysis)
+    # Only refuse on a confident match. If either side will not parse, psycopg2 is about to
+    # say so with a better message than a guess from here.
+    if test_name is not None and test_name == analysis_name:
+        raise RuntimeError(_SAME_AS_ANALYSIS.format(name=test_name))
+
+    return dsn
 
 
 @pytest.fixture(scope="session")
 def conn():
-    c = psycopg2.connect(DSN)
+    c = psycopg2.connect(resolve_test_dsn())
     yield c
     c.close()
 
