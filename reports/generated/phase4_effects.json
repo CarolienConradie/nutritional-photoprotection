@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-10",
+  "generated": "2026-10-01",
   "pipeline_version": "npi-effects-1.0",
   "controlled": [
     {
@@ -15,10 +15,10 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 1.0189655385821095,
-        "standard_error": 0.33513845871222364,
-        "ci_low": 0.3620941595061512,
-        "ci_high": 1.6758369176580676,
+        "value": 1.01896553858,
+        "standard_error": 0.335138458712,
+        "ci_low": 0.362094159506,
+        "ci_high": 1.67583691766,
         "n_comparison": 18,
         "n_reference": 21,
         "method": "hedges_g_v1",
@@ -31,9 +31,9 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 660.0,
-        "standard_error": 201.77977937612917,
-        "ci_low": 264.5116324227868,
-        "ci_high": 1055.4883675772132,
+        "standard_error": 201.779779376,
+        "ci_low": 264.511632423,
+        "ci_high": 1055.48836758,
         "n_comparison": 18,
         "n_reference": 21,
         "method": "md_independent_groups_v1",
@@ -44,10 +44,10 @@
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.14563128940020845,
-        "standard_error": 0.044960623458471946,
-        "ci_low": 0.05750846742160344,
-        "ci_high": 0.23375411137881347,
+        "value": 0.1456312894,
+        "standard_error": 0.0449606234585,
+        "ci_low": 0.0575084674216,
+        "ci_high": 0.233754111379,
         "n_comparison": 18,
         "n_reference": 21,
         "method": "log_rom_v1",
@@ -72,10 +72,10 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 0.5796733511050887,
-        "standard_error": 0.41131378597712964,
-        "ci_low": -0.22650166941008543,
-        "ci_high": 1.3858483716202628,
+        "value": 0.579673351105,
+        "standard_error": 0.411313785977,
+        "ci_low": -0.22650166941,
+        "ci_high": 1.38584837162,
         "n_comparison": 12,
         "n_reference": 11,
         "method": "hedges_g_v1",
@@ -88,9 +88,9 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 44.0,
-        "standard_error": 30.162690178229774,
-        "ci_low": -15.118872749330357,
-        "ci_high": 103.11887274933036,
+        "standard_error": 30.1626901782,
+        "ci_low": -15.1188727493,
+        "ci_high": 103.118872749,
         "n_comparison": 12,
         "n_reference": 11,
         "method": "md_independent_groups_v1",
@@ -101,10 +101,10 @@
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.09531017980432493,
-        "standard_error": 0.0647842870427889,
-        "ci_low": -0.03166702279954128,
-        "ci_high": 0.22228738240819115,
+        "value": 0.0953101798043,
+        "standard_error": 0.0647842870428,
+        "ci_low": -0.0316670227995,
+        "ci_high": 0.222287382408,
         "n_comparison": 12,
         "n_reference": 11,
         "method": "log_rom_v1",
@@ -129,10 +129,10 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 1.3287958115183247,
-        "standard_error": 0.3084860294777368,
-        "ci_low": 0.7241631937419606,
-        "ci_high": 1.9334284292946888,
+        "value": 1.32879581152,
+        "standard_error": 0.308486029478,
+        "ci_low": 0.724163193742,
+        "ci_high": 1.93342842929,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "hedges_g_v1",
@@ -148,9 +148,9 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 80.0,
-        "standard_error": 16.76104962812557,
-        "ci_low": 47.148342728873885,
-        "ci_high": 112.85165727112611,
+        "standard_error": 16.7610496281,
+        "ci_low": 47.1483427289,
+        "ci_high": 112.851657271,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "md_independent_groups_v1",
@@ -164,10 +164,10 @@
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.3364722366212129,
-        "standard_error": 0.07282391760459365,
-        "ci_low": 0.19373735811620935,
-        "ci_high": 0.47920711512621644,
+        "value": 0.336472236621,
+        "standard_error": 0.0728239176046,
+        "ci_low": 0.193737358116,
+        "ci_high": 0.479207115126,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "log_rom_v1",
@@ -195,15 +195,17 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 0.7133346579370703,
-        "standard_error": 0.2873936510050189,
-        "ci_low": 0.15004310196723325,
-        "ci_high": 1.2766262139069073,
+        "value": 0.713334657937,
+        "standard_error": 0.287393651005,
+        "ci_low": 0.150043101967,
+        "ci_high": 1.27662621391,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "hedges_g_v1",
         "assumptions": {
           "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2,
           "hedges_correction_j": 0.98429
         },
         "uncontrolled": false
@@ -211,28 +213,32 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 624.0,
-        "standard_error": 243.53463819342002,
-        "ci_low": 146.67210914089674,
-        "ci_high": 1101.3278908591033,
+        "standard_error": 243.534638193,
+        "ci_low": 146.672109141,
+        "ci_high": 1101.32789086,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "md_independent_groups_v1",
         "assumptions": {
-          "comparator_arm": "placebo"
+          "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2
         },
         "uncontrolled": false
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.15694788444831959,
-        "standard_error": 0.062159853395929214,
-        "ci_low": 0.03511457179229832,
-        "ci_high": 0.27878119710434085,
+        "value": 0.156947884448,
+        "standard_error": 0.0621598533959,
+        "ci_low": 0.0351145717923,
+        "ci_high": 0.278781197104,
         "n_comparison": 25,
         "n_reference": 25,
         "method": "log_rom_v1",
         "assumptions": {
-          "comparator_arm": "placebo"
+          "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2
         },
         "uncontrolled": false
       },
@@ -252,15 +258,17 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 0.4926995020879494,
-        "standard_error": 0.2855598602898204,
-        "ci_low": -0.06699782408009852,
-        "ci_high": 1.0523968282559972,
+        "value": 0.492699502088,
+        "standard_error": 0.28555986029,
+        "ci_low": -0.0669978240801,
+        "ci_high": 1.05239682826,
         "n_comparison": 24,
         "n_reference": 25,
         "method": "hedges_g_v1",
         "assumptions": {
           "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2,
           "hedges_correction_j": 0.98396
         },
         "uncontrolled": false
@@ -268,28 +276,32 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 511.0,
-        "standard_error": 292.9889673690803,
-        "ci_low": -63.258376043397334,
-        "ci_high": 1085.2583760433972,
+        "standard_error": 292.988967369,
+        "ci_low": -63.2583760434,
+        "ci_high": 1085.25837604,
         "n_comparison": 24,
         "n_reference": 25,
         "method": "md_independent_groups_v1",
         "assumptions": {
-          "comparator_arm": "placebo"
+          "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2
         },
         "uncontrolled": false
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.13029221970181737,
-        "standard_error": 0.07388959308963165,
-        "ci_low": -0.014531382753860678,
-        "ci_high": 0.2751158221574954,
+        "value": 0.130292219702,
+        "standard_error": 0.0738895930896,
+        "ci_low": -0.0145313827539,
+        "ci_high": 0.275115822157,
         "n_comparison": 24,
         "n_reference": 25,
         "method": "log_rom_v1",
         "assumptions": {
-          "comparator_arm": "placebo"
+          "comparator_arm": "placebo",
+          "shared_comparator_arm": true,
+          "comparator_shared_with_n_active_arms": 2
         },
         "uncontrolled": false
       },
@@ -309,10 +321,10 @@
       "set": "antioxidant",
       "hedges_g": {
         "measure": "hedges_g",
-        "value": 0.5076138705341564,
-        "standard_error": 0.2778658563745839,
-        "ci_low": -0.037003207960027984,
-        "ci_high": 1.0522309490283408,
+        "value": 0.507613870534,
+        "standard_error": 0.277865856375,
+        "ci_low": -0.03700320796,
+        "ci_high": 1.05223094903,
         "n_comparison": 27,
         "n_reference": 25,
         "method": "hedges_g_v1",
@@ -325,9 +337,9 @@
       "mean_difference": {
         "measure": "mean_difference",
         "value": 660.0,
-        "standard_error": 352.08732081897165,
-        "ci_low": -30.09114880518439,
-        "ci_high": 1350.0911488051843,
+        "standard_error": 352.087320819,
+        "ci_low": -30.0911488052,
+        "ci_high": 1350.09114881,
         "n_comparison": 27,
         "n_reference": 25,
         "method": "md_independent_groups_v1",
@@ -338,10 +350,10 @@
       },
       "log_rom": {
         "measure": "ratio_of_means",
-        "value": 0.12709387843974493,
-        "standard_error": 0.06723174463483768,
-        "ci_low": -0.0046803410445369065,
-        "ci_high": 0.25886809792402676,
+        "value": 0.12709387844,
+        "standard_error": 0.0672317446348,
+        "ci_low": -0.00468034104454,
+        "ci_high": 0.258868097924,
         "n_comparison": 27,
         "n_reference": 25,
         "method": "log_rom_v1",
@@ -365,7 +377,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 17.349397590361445,
+        "value": 17.3493975904,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -389,7 +401,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 1.4457831325301205,
+        "value": 1.44578313253,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -413,7 +425,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 13.348946135831383,
+        "value": 13.3489461358,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -461,7 +473,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": -28.57142857142857,
+        "value": -28.5714285714,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -509,7 +521,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 29.838709677419356,
+        "value": 29.8387096774,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -533,7 +545,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": -4.424778761061947,
+        "value": -4.42477876106,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -557,7 +569,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 8.266129032258064,
+        "value": 8.26612903226,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -581,7 +593,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 9.045881126173096,
+        "value": 9.04588112617,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -605,7 +617,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 23.713646532438478,
+        "value": 23.7136465324,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -629,7 +641,7 @@
       "set": "antioxidant",
       "effect": {
         "measure": "percent_change",
-        "value": 2.3109243697478994,
+        "value": 2.31092436975,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -653,7 +665,7 @@
       "set": "fatty_acid",
       "effect": {
         "measure": "percent_change",
-        "value": 117.46031746031747,
+        "value": 117.46031746,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -677,7 +689,7 @@
       "set": "fatty_acid",
       "effect": {
         "measure": "percent_change",
-        "value": 70.70707070707071,
+        "value": 70.7070707071,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,
@@ -701,7 +713,7 @@
       "set": "fatty_acid",
       "effect": {
         "measure": "percent_change",
-        "value": 36.11111111111111,
+        "value": 36.1111111111,
         "standard_error": null,
         "ci_low": null,
         "ci_high": null,

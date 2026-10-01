@@ -1,6 +1,6 @@
 # Phase 5 — Molecular Analysis
 
-Generated 2026-09-10 by `scripts/run_phase5_molecular.py` (pipeline `npi-molecular-1.0`).
+Generated 2026-10-01 by `scripts/run_phase5_molecular.py` (pipeline `npi-molecular-1.0`).
 
 ## Why this dataset
 
@@ -139,10 +139,8 @@ of both erythema and a 41-sample array.
 
 * One dataset, one nutrient (vitamin D), one timepoint, n=41.
 * Welch t-test rather than limma/eBayes; conservative, and stated as such.
-* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes; genes
-  whose probes lack coordinates (for example `IL6`) cannot be assessed at all.
+* Probe-to-gene assignment by genomic overlap covers 33,583 of 53,981 probes on the platform; genes whose probes lack
+  coordinates (for example `IL6`) cannot be assessed at all.
 * Curated pathway sets, not an unbiased genome-wide GO/KEGG screen.
-* GSE22083, GSE45493 and GSE85443 are registered in `mol.datasets` but **not yet
-  analysed**; they would allow the UV signature to be replicated on independent
-  cohorts and platforms.
+* This report analyses GSE86406 alone. The UV signature is replicated against `GSE22083` and `GSE45493` in [`PHASE5b_replication.md`](PHASE5b_replication.md) (6 contrasts); other registered series in `mol.datasets` remain unanalysed.
 

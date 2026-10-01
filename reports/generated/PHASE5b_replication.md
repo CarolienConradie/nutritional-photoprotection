@@ -1,6 +1,6 @@
 # Phase 5b — Does the UV signature replicate?
 
-Generated 2026-09-10 by `scripts/run_phase5b_replication.py`.
+Generated 2026-10-01 by `scripts/run_phase5b_replication.py`.
 
 Phase 5 reported that UV moves 1,960 probes in GSE86406 while oral vitamin D moves
 none. The second half of that claim rests on one dataset; the first half can be

@@ -1,7 +1,7 @@
 # Data Dictionary
 
 **Generated from the live schema** by `scripts/generate_data_dictionary.py`. Do not edit by
-hand — regenerate it. Last generated 2026-09-10 from `db/schema.sql`.
+hand — regenerate it. Last generated 2026-10-01 from `db/schema.sql`.
 
 25 tables across three schemas. The authoritative definition is `db/schema.sql`;
 this file exists so the schema can be read without reading SQL.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-10",
+  "generated": "2026-10-01",
   "rows_with_paired_med": 14,
   "independent_trials": 9,
   "feature_coverage": {
@@ -38,34 +38,34 @@
     "random forest": {
       "n": 13,
       "predictions": 13,
-      "mae": 16.0,
-      "r2": 0.537
+      "mae": 15.9,
+      "r2": 0.539
     }
   },
   "ablation_random_forest": {
     "all viable features": {
       "n": 13,
       "predictions": 13,
-      "mae": 16.0,
-      "r2": 0.537
+      "mae": 15.9,
+      "r2": 0.539
     },
     "without med_baseline": {
       "n": 13,
       "predictions": 13,
-      "mae": 13.6,
-      "r2": 0.666
+      "mae": 13.7,
+      "r2": 0.665
     },
     "without is_active": {
       "n": 13,
       "predictions": 13,
       "mae": 16.2,
-      "r2": 0.529
+      "r2": 0.533
     },
     "without design flag (is_controlled)": {
       "n": 13,
       "predictions": 13,
       "mae": 16.4,
-      "r2": 0.506
+      "r2": 0.51
     },
     "duration_days alone": {
       "n": 13,
@@ -87,8 +87,8 @@
     }
   },
   "stability_jackknife_r2": {
-    "min": -0.132,
-    "max": 0.628,
+    "min": -0.129,
+    "max": 0.631,
     "n_rows": 13
   },
   "mean_change_by_design": {

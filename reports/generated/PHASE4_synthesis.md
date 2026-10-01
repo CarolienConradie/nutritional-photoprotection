@@ -1,6 +1,6 @@
 # Phase 4 — Stratified Descriptive Synthesis
 
-Generated 2026-09-10 by `scripts/run_phase4_synthesis.py` (pipeline `npi-effects-1.0`). Every figure is computed from the database.
+Generated 2026-10-01 by `scripts/run_phase4_synthesis.py` (pipeline `npi-effects-1.0`). Every figure is computed from the database.
 
 ## Why this is not a pooled meta-analysis
 
@@ -38,6 +38,14 @@ equals the median (both 28 mJ/cm²), so the distribution is clumped at the scale
 maximum and the derived SD is far too small. The trial's own nonparametric test
 found no difference. **The apparent significance is an artefact of the
 conversion, not a finding.**
+
+### Shared comparator arms
+
+| trial / comparator | active arms compared against it |
+|---|---|
+| pomegranate_2019 / placebo | `pom_extract`, `pom_juice` |
+
+Each of these comparisons is against the **same control participants**, so the estimates are correlated and the control arm's n is counted once per comparison. Nothing here pools them, so no summary estimate is biased, but the effect count below is not a count of independent experiments.
 
 ### Sensitivity: dropping every approximation-dependent estimate
 
