@@ -14,6 +14,24 @@ actually worth.
 
 ---
 
+## Highlights
+
+Measured, not asserted. Every number here was reproduced by running the thing it describes.
+
+| | |
+|---|---|
+| **226 tests, none skipped** | Up from 137, of which one failed on a fresh clone because the suite silently wrote to the *development* database. `NPI_TEST_DSN` is now required and refuses to resolve to the analysis database. |
+| **The headline finding survives removal** | The design gradient holds in **all 10** leave-one-trial-out runs, with no stratum emptied. Dropped by trial family, never by publication. The direction is robust; the magnitude is not, and the report says which. |
+| **The review re-runs itself** | A monthly Action re-executes the 20 pre-registered queries and opens a pull request. A live run takes **23 seconds** and ~20 requests, because the 2,117-PMID baseline is committed and only unseen records are fetched. |
+| **It found a real gap on its first run** | 211 records the corpus had never screened — but only 11 published in the last two years. Lifting the ESearch cap uncapped three queries (519 vs 500, 507 vs 300, 308), and the corpus was never re-run. The report calls that a retrieval backlog, not new literature. |
+| **Database drift is now detectable** | `check_db_freshness.py` caught `npi_dev` sitting at exactly the pre-fix state: 2,128 records against the corpus's 2,117, and 67.3% evidence-term coverage against the 99.0% a merged commit had established. |
+| **The dashboard runs without a server** | 26 JSON files, 523 KB, exported by driving the real FastAPI app in-process so the output cannot drift from the API. Verified against `frontend/dist` with no API process running. |
+| **Three documentation claims corrected** | The README claimed Cochrane RoB 2 and ROBINS-I assessments that no code performs and no table holds; that `pytest tests -q` passes on a clone; and that every dashboard figure is a live query. All three now say what is true. |
+
+Two findings that made the project *less* flattering and are reported anyway: the corpus
+under-recalls its own search, and no formal risk-of-bias assessment was ever carried out.
+Both are in [`docs/limitations.md`](docs/limitations.md).
+
 ## The research question
 
 Can dietary fatty-acid composition and antioxidant status influence human UV resilience,
@@ -392,6 +410,7 @@ hand-curated screening table carrying human judgement calls in its columns.
 | `LIVING_REVIEW.md` | What the monthly search found that the baseline had not screened |
 
 Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitations.md) ·
+[60-second demo](docs/demo.md) ·
 [data dictionary](docs/data_dictionary.md) · [inclusion criteria](docs/inclusion_exclusion_criteria.md) ·
 [provenance](docs/provenance.md) · [evidence grading](docs/evidence_grading.md)
 
