@@ -91,7 +91,7 @@ or below the erythema threshold (46.2%) — so it is UV biology, not a batch eff
 the nutrient null more informative rather than less.
 
 **6. A model beat the mean, and that was the problem.**
-A random forest reached R² = 0.52 under leave-one-study-out validation. Ablation showed the
+A random forest reached R² = 0.54 under leave-one-study-out validation. Ablation showed the
 signal was `duration_days` and `is_controlled` — study *design*, not biology. Its top feature
 would publish as *"longer supplementation produces greater photoprotection"*, when what it
 learned is that older uncontrolled studies ran longer and reported bigger numbers. **No model is
@@ -156,7 +156,7 @@ trial_family (the experiment)
 
 | Source | Role | Access |
 |---|---|---|
-| **PubMed** (E-utilities) | Literature discovery — 2,111 records | Public API |
+| **PubMed** (E-utilities) | Literature discovery — 2,117 records | Public API |
 | **Unpaywall + PMC** | Legal full-text retrieval; CC-licensed only | Public API |
 | **NCBI GEO** | Human skin UV transcriptomes (GSE86406, GSE22083, GSE45493) | Public FTP |
 | **USDA FoodData Central** | Food composition — 7,730 foods | Public download |
@@ -177,8 +177,9 @@ before/after designs. See [`docs/methodology.md`](docs/methodology.md).
 ## Molecular analysis
 
 Welch t-tests with Benjamini–Hochberg FDR (conservative, and stated as such — limma is not
-available here). Probe-to-gene mapping by **genomic overlap against UCSC refGene hg19**; the
-RefSeq-accession route silently omitted `CYP24A1`, `VDR` and `NOS2`. Hand-curated pathway sets
+available here). Probe-to-gene mapping by **genomic overlap against UCSC refGene hg19**
+(`scripts/annotate_probes_by_position.py`); the RefSeq-accession route
+(`scripts/annotate_probes.py`) silently omitted `CYP24A1`, `VDR` and `NOS2`. Hand-curated pathway sets
 so a reader can see which genes drive each enrichment.
 
 ---
@@ -194,16 +195,29 @@ so a reader can see which genes drive each enrichment.
 
 ## Installation
 
-Requires Python 3.12+, PostgreSQL 14+, Node 22+.
+Requires Python 3.12+, PostgreSQL 14+, Node 22+, and `pdftotext` (poppler) for the
+CC-licensed PDF route.
+
+Use a `psql` client from the same major version as the server. A 16 client against a 17
+server fails on `psql -l` (`daticulocale` was renamed), which is easy to misread as a
+connection problem.
 
 ```bash
 git clone https://github.com/CarolienConradie/nutritional-photoprotection.git
 cd nutritional-photoprotection
-pip install -r requirements.txt
+pip install -r requirements.txt          # add -r requirements-dev.txt for ruff and mypy
 createdb npi_dev
 psql -d npi_dev -f db/schema.sql
 psql -d npi_dev -f db/seed_reference.sql
 for m in db/migrations/*.sql; do psql -d npi_dev -f "$m"; done
+```
+
+The test fixtures are optional locally and applied in CI, where they let the PRISMA and
+data-invariant tests run against evidence instead of an empty schema:
+
+```bash
+psql -d npi_dev -f db/fixture_discovery.sql
+psql -d npi_dev -f db/fixture_phase1_trials.sql
 ```
 
 ## Running the pipeline
@@ -235,7 +249,8 @@ python3 src/ingestion/load_reference_nutrition.py
 
 # Phases 4-6  analysis
 python3 scripts/run_phase4_synthesis.py
-python3 scripts/annotate_probes.py
+python3 scripts/fetch_geo_matrices.py            # series matrices, platforms, refGene hg19
+python3 scripts/annotate_probes_by_position.py   # the annotation the analysis uses
 python3 scripts/run_phase5_molecular.py
 python3 scripts/run_phase5b_replication.py
 python3 scripts/run_phase6_ml_feasibility.py
@@ -246,7 +261,7 @@ python3 scripts/generate_coverage_report.py
 python3 scripts/generate_evidence_grades.py
 python3 scripts/generate_data_dictionary.py
 
-pytest tests -q      # 100 tests (one skips until the discovery corpus is loaded)
+pytest tests -q      # 137 tests, none skipped
 ```
 
 ## Running the dashboard
@@ -283,7 +298,7 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 
 ## Engineering notes
 
-* **100 tests.** Schema-integrity tests assert the database *physically refuses* to store
+* **137 tests.** Schema-integrity tests assert the database *physically refuses* to store
   malformed evidence: a companion paper cannot double-enter the synthesis set, an erythema
   outcome cannot exist without its UV protocol, a value digitised from a figure cannot be marked
   high confidence.
@@ -292,8 +307,9 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 * **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the
   data after a hand-written conclusion went stale when new evidence arrived.
 * **Verified end-to-end** from an empty database.
-* **CI on every push** (`.github/workflows/ci.yml`): pytest against a fresh Postgres 17 with the
-  schema, reference seed and migrations applied, plus the dashboard's oxlint and type-checked build.
+* **CI on every push, every branch** (`.github/workflows/ci.yml`): ruff, mypy and pytest
+  against a fresh Postgres 17 with the schema, reference seed, migrations and test fixtures
+  applied, plus the dashboard's oxlint and type-checked build.
 
 ## Citation
 
