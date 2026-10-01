@@ -208,3 +208,23 @@ def test_summarise_counts_approximation_dependent_effects():
 
 def test_summarise_handles_empty_stratum():
     assert summarise([])["n_effects"] == 0
+
+
+def test_summarise_median_contract_matches_the_dashboard():
+    """Even counts average the two middle values.
+
+    frontend/src/lib/stats.ts reimplements this median in TypeScript, because the dashboard
+    restates the design-gradient figures, and its docstring says it "must agree with
+    summarise() in src/meta_analysis/effect_sizes.py, which averages the two middle values
+    for an even count". That is the behaviour pinned here. The cross-language agreement
+    itself is not automated -- if this contract ever changes, stats.ts has to change with it.
+    """
+    def med(values):
+        return summarise([within_arm_percent_change(100.0, 100.0 + v) for v in values])["median"]
+
+    assert med([1.0]) == pytest.approx(1.0)
+    assert med([1.0, 3.0]) == pytest.approx(2.0)          # even: mean of the middle pair
+    assert med([1.0, 2.0, 3.0]) == pytest.approx(2.0)     # odd: the middle value
+    assert med([3.0, 1.0, 2.0, 4.0]) == pytest.approx(2.5)
+    assert med([-5.0, 5.0]) == pytest.approx(0.0)
+

@@ -181,6 +181,47 @@ def test_truncated_query_is_detected_automatically(cur):
     assert cur.fetchone()[0] is False
 
 
+def test_every_stored_number_carries_provenance(cur):
+    """No numeric outcome may exist without a value_provenance row.
+
+    schema.sql states this as an invariant -- "every single field carries a row in
+    value_provenance classifying it" -- but no DDL enforces it and none can: the link is
+    polymorphic (entity_table text, entity_id bigint) with no foreign key, so PostgreSQL
+    cannot check it. The Pydantic contract in src/extraction/schemas.py makes Quantity
+    impossible to build without Provenance, which is the real guard; this test is what
+    catches anything that writes to the database around it, including psql by hand.
+    """
+    cur.execute("""
+        SELECT count(*) FROM lit.outcomes o
+         WHERE (o.original_value IS NOT NULL OR o.std_value IS NOT NULL)
+           AND NOT EXISTS (SELECT 1 FROM lit.value_provenance vp
+                            WHERE vp.entity_table = 'lit.outcomes'
+                              AND vp.entity_id = o.outcome_id)
+    """)
+    assert cur.fetchone()[0] == 0
+
+
+def test_no_provenance_row_points_at_a_vanished_outcome(cur):
+    """The same missing foreign key lets provenance outlive what it describes."""
+    cur.execute("""
+        SELECT count(*) FROM lit.value_provenance vp
+         WHERE vp.entity_table = 'lit.outcomes'
+           AND NOT EXISTS (SELECT 1 FROM lit.outcomes o WHERE o.outcome_id = vp.entity_id)
+    """)
+    assert cur.fetchone()[0] == 0
+
+
+def test_effect_sizes_reference_outcomes_that_exist(cur):
+    """input_outcome_ids is a bigint[], so it has no referential integrity either."""
+    cur.execute("""
+        SELECT count(*) FROM lit.effect_sizes es
+         WHERE EXISTS (SELECT 1 FROM unnest(es.input_outcome_ids) i
+                        WHERE NOT EXISTS (SELECT 1 FROM lit.outcomes o
+                                           WHERE o.outcome_id = i))
+    """)
+    assert cur.fetchone()[0] == 0
+
+
 def test_positive_screening_decisions_cite_their_evidence(cur):
     """A decision made because something matched must record what matched.
 
