@@ -27,7 +27,7 @@ client = TestClient(app)
 LIST_ENDPOINTS = ["/api/effects", "/api/trials", "/api/design-gradient",
                   "/api/nutrients", "/api/foods", "/api/foods/combined",
                   "/api/nutrient-outcomes"]
-DICT_ENDPOINTS = ["/api/overview", "/api/molecular", "/api/population"]
+DICT_ENDPOINTS = ["/api/overview", "/api/molecular", "/api/population", "/api/robustness"]
 
 
 @pytest.mark.parametrize("path", LIST_ENDPOINTS)
@@ -83,3 +83,18 @@ def test_a_missing_report_is_an_error_not_an_empty_success(monkeypatch):
     r = client.get("/api/grades")
     assert r.status_code == 503, f"expected 503, got {r.status_code}: {r.text}"
     assert "detail" in r.json()
+
+
+def test_robustness_endpoint_serves_the_leave_one_out_result():
+    """The dashboard renders "holds"/"breaks" per trial, so the shape has to be there."""
+    r = client.get("/api/robustness")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert {"full", "runs", "holds_everywhere", "method"} <= set(body)
+    assert len(body["full"]["strata"]) == 3
+    for run in body["runs"]:
+        assert {"dropped", "dropped_arms", "survives", "gradient"} <= set(run)
+        # A stratum with no arms must report a null median, never a number, or the UI
+        # would print an ordering it cannot support.
+        for stratum in run["gradient"]["strata"]:
+            assert (stratum["median"] is None) == (stratum["n_arms"] == 0)

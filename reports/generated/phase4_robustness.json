@@ -1,0 +1,315 @@
+{
+  "generated": "2026-10-01",
+  "source": "reports/generated/phase4_effects.json",
+  "full": {
+    "n_arms": 15,
+    "n_trials": 10,
+    "complete": true,
+    "is_monotonic": true,
+    "strata": [
+      {
+        "name": "single-arm / uncontrolled",
+        "n_arms": 3,
+        "median": 70.7070707071
+      },
+      {
+        "name": "active arm of a controlled trial",
+        "n_arms": 8,
+        "median": 15.3491718631
+      },
+      {
+        "name": "control arm of a controlled trial",
+        "n_arms": 4,
+        "median": -1.489497814265
+      }
+    ]
+  },
+  "holds_everywhere": true,
+  "n_trials_tested": 10,
+  "n_survived": 10,
+  "n_influential": 0,
+  "n_incomplete": 0,
+  "runs": [
+    {
+      "dropped": "almond_2021",
+      "dropped_arms": 2,
+      "survives": true,
+      "gradient": {
+        "n_arms": 13,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 13.3489461358
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 3,
+            "median": -4.42477876106
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "astaxanthin_2018",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 17.3493975904
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "greentea_2015",
+      "dropped_arms": 2,
+      "survives": true,
+      "gradient": {
+        "n_arms": 13,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 17.3493975904
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 3,
+            "median": 1.44578313253
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "melon_2018",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 13.3489461358
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "polypodium_2013",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 2,
+            "median": 94.08369408355
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 8,
+            "median": 15.3491718631
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "pomegranate_2019",
+      "dropped_arms": 3,
+      "survives": true,
+      "gradient": {
+        "n_arms": 12,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 6,
+            "median": 17.5746987952
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 3,
+            "median": 1.44578313253
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "redorange_2025",
+      "dropped_arms": 2,
+      "survives": true,
+      "gradient": {
+        "n_arms": 13,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 13.3489461358
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 3,
+            "median": -4.42477876106
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "rhodes_1994",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 2,
+            "median": 50.27289019225
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 8,
+            "median": 15.3491718631
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "rhodes_1995",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 2,
+            "median": 73.6495135687
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 8,
+            "median": 15.3491718631
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    },
+    {
+      "dropped": "rhodes_2003",
+      "dropped_arms": 1,
+      "survives": true,
+      "gradient": {
+        "n_arms": 14,
+        "n_trials": 9,
+        "complete": true,
+        "is_monotonic": true,
+        "strata": [
+          {
+            "name": "single-arm / uncontrolled",
+            "n_arms": 3,
+            "median": 70.7070707071
+          },
+          {
+            "name": "active arm of a controlled trial",
+            "n_arms": 7,
+            "median": 13.3489461358
+          },
+          {
+            "name": "control arm of a controlled trial",
+            "n_arms": 4,
+            "median": -1.489497814265
+          }
+        ]
+      }
+    }
+  ],
+  "method": "leave-one-trial-out on the three design-stratum medians; dropped by trial family so companion papers cannot leave their own arms behind. Not a leave-one-out meta-analysis: no pooled estimate is computed."
+}

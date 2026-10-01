@@ -64,7 +64,11 @@ over by widening inclusion criteria.
 | Control arm of a controlled trial | 4 | **−1.5%** |
 
 This survived every addition of new data, and a machine-learning model independently
-rediscovered it (see finding 6).
+rediscovered it (see finding 6). It also survives **removal**: dropping each of the 10 trials
+in turn and recomputing the three medians keeps the ordering in **all 10 runs**, with no
+stratum emptied ([`PHASE4_robustness.md`](reports/generated/PHASE4_robustness.md)). The
+*direction* is robust; the *magnitude* is not — the single-arm median moves between +50.3%
+and +94.1% across those runs, because that stratum holds only three arms.
 
 ![Design gradient](reports/figures/fig2_design_gradient.png)
 
@@ -249,6 +253,7 @@ python3 src/ingestion/load_reference_nutrition.py
 
 # Phases 4-6  analysis
 python3 scripts/run_phase4_synthesis.py
+python3 scripts/run_phase4_robustness.py      # leave-one-trial-out on the gradient
 python3 scripts/fetch_geo_matrices.py            # series matrices, platforms, refGene hg19
 python3 scripts/annotate_probes_by_position.py   # the annotation the analysis uses
 python3 scripts/run_phase5_molecular.py
@@ -271,8 +276,37 @@ python3 -m uvicorn api.main:app --port 8137 --reload   # API
 npm --prefix frontend install && npm --prefix frontend run dev   # UI on :5183
 ```
 
-Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/molecular`,
+Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/robustness`, `/molecular`,
 `/replication`, `/grades`, `/foods`, `/foods/combined`, `/population`, `/nutrient-outcomes`, `/nutrients`.
+
+## Serving the dashboard without a server
+
+The dashboard reads relative paths, so the same build works against the live API or against
+exported JSON. `scripts/export_static_api.py` drives the real FastAPI app in-process with
+Starlette's `TestClient` and writes each response to disk — so what ships is byte-for-byte
+what the API returns, not a reimplementation that could drift.
+
+```bash
+npm --prefix frontend run build:static        # VITE_STATIC_API=1
+python3 scripts/export_static_api.py --out frontend/dist/api
+```
+
+That produces a self-contained directory: **26 JSON files, 523 KB, 888 KB including the app**.
+Verified by serving `frontend/dist` with `python3 -m http.server` and no API process running.
+
+Two things change, and the build says so on every page rather than pretending otherwise:
+
+* **It is a snapshot.** A banner carries the export date and the commit it came from, and the
+  Overview lede says the figures were exported at build time instead of claiming they are live
+  queries.
+* **Food search becomes client-side** over the top 200 foods per nutrient, where the live API
+  does an `ILIKE` scan over all 7,730 server-side. `manifest.json` records this.
+
+`_redirects` is written alongside so a host returns `index.html` for unknown paths — without
+it a deep link like `/synthesis` 404s on first load while in-app navigation to the same route
+works, which only shows up after publishing.
+
+**Nothing is published.** This builds and runs locally; no host is configured.
 
 ## Reports
 
@@ -290,6 +324,7 @@ hand-curated screening table carrying human judgement calls in its columns.
 | [`PHASE5_molecular.md`](reports/generated/PHASE5_molecular.md) | GSE86406 differential expression |
 | [`PHASE5b_replication.md`](reports/generated/PHASE5b_replication.md) | UV signature replication |
 | [`PHASE6_ml_feasibility.md`](reports/generated/PHASE6_ml_feasibility.md) | Why no model is reported |
+| [`PHASE4_robustness.md`](reports/generated/PHASE4_robustness.md) | Leave-one-trial-out on the design gradient |
 | [`EVIDENCE_GRADES.md`](reports/generated/EVIDENCE_GRADES.md) | Every conclusion, graded |
 
 Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitations.md) ·

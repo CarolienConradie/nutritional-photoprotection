@@ -1,7 +1,6 @@
 {
   "name": "frontend",
   "license": "MIT",
-
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,7 +11,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:static": "VITE_STATIC_API=1 tsc -b && VITE_STATIC_API=1 vite build"
   },
   "dependencies": {
     "react": "^19.2.8",

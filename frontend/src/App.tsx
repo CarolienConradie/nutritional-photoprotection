@@ -1,5 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import SnapshotNotice from "./components/SnapshotNotice";
 import Overview from "./pages/Overview";
 import Evidence from "./pages/Evidence";
 import MetaAnalysis from "./pages/MetaAnalysis";
@@ -64,6 +65,8 @@ export default function App() {
           </nav>
         </div>
       </header>
+
+      <SnapshotNotice />
 
       <main id="main" className="max-w-[1140px] mx-auto px-6 py-8">
         <ErrorBoundary key={pathname}>

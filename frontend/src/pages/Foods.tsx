@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useApi, num } from "../lib/api";
+import { useApi, num, STATIC_API } from "../lib/api";
 import { Loading, PageHead, Panel, Table, Td } from "../components/UI";
 
 type Food = { description: string; food_category: string | null; amount_per_100g: string; unit: string };
@@ -25,9 +25,18 @@ export default function Foods() {
     const t = setTimeout(() => setQuery(search), 250);
     return () => clearTimeout(t);
   }, [search]);
-  const qs = `/api/foods?nutrient=${nutrient}&limit=25${query ? `&search=${encodeURIComponent(query)}` : ""}`;
-  const { data, error } = useApi<Food[]>(qs);
+  // A static build has one file per nutrient and no query string to send, so the name
+  // filter and the row cap are applied here instead of by the database. The live API keeps
+  // doing both server-side, over all 7,730 foods rather than the exported slice.
+  const qs = STATIC_API
+    ? `/api/foods?nutrient=${nutrient}`
+    : `/api/foods?nutrient=${nutrient}&limit=25${query ? `&search=${encodeURIComponent(query)}` : ""}`;
+  const { data: fetched, error } = useApi<Food[]>(qs);
   const { data: combined } = useApi<Combined[]>("/api/foods/combined?limit=12");
+
+  const data = !fetched ? fetched : !STATIC_API ? fetched : fetched
+    .filter((f) => !query || f.description.toLowerCase().includes(query.toLowerCase()))
+    .slice(0, 25);
 
   return (
     <>

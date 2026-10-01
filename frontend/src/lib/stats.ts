@@ -46,3 +46,30 @@ export function designStrata(unc: Uncontrolled[]): Record<Stratum, number[]> {
   }
   return out;
 }
+
+/** Leave-one-trial-out on the design-gradient medians (`/api/robustness`).
+ *
+ * Mirrors src/meta_analysis/robustness.py's to_json(). `median` is null when a stratum has
+ * no arms left, and `complete` is false there — an ordering over two strata is undefined
+ * rather than satisfied, so the UI must not render it as "holds". */
+export type GradientStratum = { name: string; n_arms: number; median: number | null };
+
+export type GradientSnapshot = {
+  n_arms: number;
+  n_trials: number;
+  complete: boolean;
+  is_monotonic: boolean;
+  strata: GradientStratum[];
+};
+
+export type Robustness = {
+  full: GradientSnapshot;
+  holds_everywhere: boolean;
+  n_trials_tested: number;
+  n_survived: number;
+  n_influential: number;
+  n_incomplete: number;
+  runs: { dropped: string; dropped_arms: number; survives: boolean;
+          gradient: GradientSnapshot }[];
+  method: string;
+};
