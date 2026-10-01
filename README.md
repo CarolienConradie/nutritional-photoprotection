@@ -300,6 +300,43 @@ npm --prefix frontend install && npm --prefix frontend run dev   # UI on :5183
 Endpoints: `/api/overview`, `/effects`, `/trials`, `/design-gradient`, `/molecular`,
 `/replication`, `/grades`, `/foods`, `/foods/combined`, `/population`, `/nutrient-outcomes`, `/nutrients`.
 
+## The living review
+
+A synthesis is a snapshot of a literature that keeps moving. A monthly GitHub Action
+(`.github/workflows/living-review.yml`) re-runs the 20 pre-registered queries, screens
+anything the committed baseline has not seen using **the same rules as the original corpus
+pass**, and opens a pull request listing the candidates with the terms that triggered each
+tier.
+
+```bash
+python3 scripts/living_review.py --init       # seed the baseline from the screened corpus
+python3 scripts/living_review.py --dry-run    # search and screen, write nothing
+python3 scripts/living_review.py              # write the report and update the baseline
+```
+
+Exit codes are what the workflow branches on: `0` nothing new (no pull request), `2` new
+records (open one), `3` NCBI unreachable (finish green and retry next month — an outage at
+NCBI is not a defect here).
+
+**It is cheap because it is incremental.** The baseline
+(`data/metadata/living_review_baseline.json`, 2,117 PMIDs, 29 KB) is committed, so a run
+makes 20 ESearch calls that return ids only and fetches abstracts just for the PMIDs it has
+never seen. A measured live run took **23 seconds**. Twelve runs a year against 2,000 free
+private-repo minutes a month.
+
+**What it is not.** Screening is rule-based on title and abstract only, so a candidate is a
+record for a human to read — not an included study. Nothing it finds enters the database,
+the synthesis or any report; adding a trial means extracting it against the Pydantic
+contract by hand. The report says all of this every time.
+
+**Its first run found a recall backlog, not new literature.** 211 records were unseen, but
+only 11 were published in the last two years. Lifting the ESearch retmax cap (commit
+`51513cb`) uncapped three queries — `q11_reviews` now returns 519 where it was truncated at
+500, `g08_nutrient_med_broad` 507 where it kept 300, `q10_uv_p53_diet` 308 — and the corpus
+was never re-run afterwards. So the search reaches records it previously could not, some
+from the 1960s. The report separates recent publications from that backlog rather than
+presenting 211 new findings, and `docs/limitations.md` records the under-recall.
+
 ## Reports
 
 Everything in `reports/generated/` is written by a script and can be reproduced by re-running
@@ -317,6 +354,7 @@ hand-curated screening table carrying human judgement calls in its columns.
 | [`PHASE5b_replication.md`](reports/generated/PHASE5b_replication.md) | UV signature replication |
 | [`PHASE6_ml_feasibility.md`](reports/generated/PHASE6_ml_feasibility.md) | Why no model is reported |
 | [`EVIDENCE_GRADES.md`](reports/generated/EVIDENCE_GRADES.md) | Every conclusion, graded |
+| `LIVING_REVIEW.md` | What the monthly search found that the baseline had not screened |
 
 Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitations.md) ·
 [data dictionary](docs/data_dictionary.md) · [inclusion criteria](docs/inclusion_exclusion_criteria.md) ·
@@ -338,6 +376,10 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 * **Reports are generated, not written.** Conclusions in the Phase 4 report are computed from the
   data after a hand-written conclusion went stale when new evidence arrived.
 * **Verified end-to-end** from an empty database.
+* **The review re-runs itself** (`.github/workflows/living-review.yml`): one scheduled job a
+  month, 20 ESearch calls, 23 seconds measured, opening a pull request only when PubMed has
+  something the baseline has not screened. The screening rules it uses are the same module
+  the original corpus pass uses, not a second copy.
 * **CI on every push, every branch** (`.github/workflows/ci.yml`): ruff, mypy and pytest
   against a fresh Postgres 17 with the schema, reference seed, migrations and test fixtures
   applied, plus the dashboard's oxlint and type-checked build.

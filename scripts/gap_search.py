@@ -11,20 +11,14 @@ import urllib.request
 
 from _ncbi import request_interval, tool_params
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from src.screening.queries import GAPS
+
 BASE="https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL=tool_params(); PAUSE=request_interval()
 RAW=pathlib.Path("data/raw/pubmed"); TODAY=datetime.datetime.now(datetime.UTC).date().isoformat()
 
-GAPS={
- "g01_linoleic_human_uv":'(linoleic[tiab] OR "omega-6"[tiab] OR "n-6"[tiab] OR "seed oil*"[tiab] OR "safflower"[tiab] OR "sunflower oil"[tiab] OR "corn oil"[tiab] OR "soybean oil"[tiab]) AND (erythema[tiab] OR sunburn[tiab] OR "minimal erythema"[tiab]) AND humans[mh]',
- "g02_dietary_fat_uv_human":'(("dietary fat"[tiab] OR "fat intake"[tiab] OR "low-fat diet"[tiab] OR "saturated fat"[tiab] OR "polyunsaturated fat"[tiab]) AND (skin[tiab] AND (ultraviolet[tiab] OR UV[tiab] OR sun[tiab]))) AND humans[mh]',
- "g03_rhodes_group":'Rhodes LE[au] AND (erythema[tiab] OR ultraviolet[tiab] OR photoprotect*[tiab] OR "fatty acid*"[tiab])',
- "g04_pilkington":'Pilkington SM[au] OR (Kendall AC[au] AND skin[tiab])',
- "g05_med_trial_any":'"minimal erythema dose"[tiab] AND (randomized controlled trial[pt] OR clinical trial[pt] OR "double-blind"[tiab] OR placebo[tiab])',
- "g06_omega3_sunburn_sysrev":'((omega-3[tiab] OR "fish oil"[tiab] OR EPA[tiab]) AND (erythema[tiab] OR sunburn[tiab] OR photoprotect*[tiab])) AND (systematic[sb] OR meta-analysis[pt])',
- "g07_black_dietaryfat":'Black HS[au] AND (fat[tiab] OR "fatty acid*"[tiab] OR skin[tiab])',
- "g08_nutrient_med_broad":'("erythema* threshold*"[tiab] OR "sunburn threshold"[tiab] OR "UV sensitivity"[tiab] OR "photosensitivity"[tiab]) AND (supplement*[tiab] OR dietary[tiab] OR oral[tiab]) AND humans[mh]',
-}
 def eutil(ep,params):
     q=urllib.parse.urlencode({**TOOL,**params})
     for a in range(4):

@@ -1,0 +1,135 @@
+name: Living review
+
+# A synthesis is a snapshot of a literature that keeps moving. This re-runs the
+# pre-registered search monthly and opens a pull request listing what PubMed has added.
+#
+# Cost: 20 ESearch calls return ids only, and abstracts are fetched just for PMIDs the
+# committed baseline has not seen -- so a quiet month is ~20 requests and about a minute of
+# runner time. Twelve runs a year against 2,000 free private-repo minutes a month.
+on:
+  schedule:
+    # 06:00 UTC on the 1st. GitHub disables scheduled workflows on a repository with no
+    # activity for 60 days; a run_review dispatch re-enables them.
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Search and screen, but write nothing and open no pull request"
+        type: boolean
+        default: false
+
+# Opening a pull request needs write access to contents and pull-requests. Nothing else.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: living-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: Re-run the search
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      # The job only searches, screens and writes markdown: no database, no analysis
+      # libraries. Installing the full pinned set would pull pandas, scipy and sklearn for
+      # nothing.
+      - run: pip install -r requirements.txt
+        name: Install
+
+      - name: Re-run the search and screen what is new
+        id: review
+        env:
+          # Identifies the caller to NCBI, as they ask automated clients to do. Raising the
+          # rate limit needs NCBI_API_KEY, which is free and needs no card; without it the
+          # client paces itself at 3 requests/second.
+          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: |
+          set +e
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/living_review.py --dry-run
+          else
+            python3 scripts/living_review.py
+          fi
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          case "$code" in
+            0) echo "outcome=nothing-new" >> "$GITHUB_OUTPUT" ;;
+            2) echo "outcome=new-records" >> "$GITHUB_OUTPUT" ;;
+            # NCBI being unreachable is not a defect in this repository. Record it and
+            # finish green; the next run picks the records up.
+            3) echo "outcome=ncbi-unavailable" >> "$GITHUB_OUTPUT" ;;
+            *) echo "living_review.py failed with $code" >&2; exit "$code" ;;
+          esac
+
+      - name: Report a quiet month
+        if: steps.review.outputs.outcome == 'nothing-new'
+        run: echo "::notice::No new records. Nothing to open a pull request for."
+
+      - name: Report an NCBI outage
+        if: steps.review.outputs.outcome == 'ncbi-unavailable'
+        run: echo "::warning::NCBI was unreachable; no changes made. The next run retries."
+
+      - name: Open a pull request
+        if: steps.review.outputs.outcome == 'new-records' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          branch="living-review/$(date -u +%Y-%m)"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # A re-run in the same month updates the existing branch rather than failing.
+          git checkout -B "$branch"
+          git add data/metadata/living_review_baseline.json reports/generated/LIVING_REVIEW.md
+          git commit -m "living review: new candidate records from the $(date -u +%Y-%m) search
+
+          Opened by .github/workflows/living-review.yml. The report lists every PMID the
+          pre-registered search returned that the baseline had not seen, with the tier the
+          existing screening rules assigned and the terms that triggered it.
+
+          Screening is rule-based on title and abstract only: a candidate is a record for a
+          human to read, not an included study. Nothing has entered the database."
+          # --force, not --force-with-lease: the branch is rebuilt from the base on every
+          # run, so a second run in the same month holds no lease on what it pushed the
+          # first time and --force-with-lease would reject it. The branch name is owned
+          # solely by this workflow, and nothing but this job ever commits to it.
+          git push --force origin "$branch"
+
+          # `gh pr create` is a no-op failure if the PR already exists, so check first.
+          if gh pr list --head "$branch" --state open --json number --jq 'length' | grep -qv '^0$'; then
+            echo "::notice::Pull request for $branch already open; branch updated."
+            exit 0
+          fi
+
+          {
+            echo "Re-ran the 20 pre-registered PubMed queries and screened everything the"
+            echo "baseline had not seen, using the same rules as the original corpus pass."
+            echo
+            cat reports/generated/LIVING_REVIEW.md
+          } > body.md
+
+          gh pr create \
+            --title "Living review: new candidate records ($(date -u +%Y-%m))" \
+            --body-file body.md \
+            --base "${{ github.ref_name }}" \
+            --head "$branch"
+
+      - name: Note that the bot's pull request does not run CI
+        if: steps.review.outputs.outcome == 'new-records' && inputs.dry_run != true
+        run: |
+          echo "::notice::Pull requests opened with GITHUB_TOKEN do not trigger workflow runs."
+          echo "::notice::This change only adds markdown and a PMID list, so CI has nothing"
+          echo "::notice::to verify -- but push an empty commit to the branch if you want it."
