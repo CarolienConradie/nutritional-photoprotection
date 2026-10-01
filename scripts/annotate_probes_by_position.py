@@ -38,8 +38,8 @@ Measured consequences of switching, on GSE86406:
   * changed: CDKN1A resolves to a different probe (C2 log2FC +0.18 -> -0.31), and a few
     pathway hit and background counts move by one or two genes.
 
-So this script is safe to adopt but is not a no-op, and the committed annotation is left in
-place until someone decides to re-baseline the affected report numbers deliberately.
+This annotation was adopted deliberately in the commit that records those numbers. The
+earlier annotation is not recoverable, which is the whole reason this script exists.
 """
 from __future__ import annotations
 

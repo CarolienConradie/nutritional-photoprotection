@@ -86,8 +86,8 @@ positive control for the supplement having reached the skin at all.
 
 ![UV signature replication](reports/figures/fig5_uv_signature_replication.png)
 
-The UV signature **collapses to chance when the same dose is delivered through sunscreen** (49.2%)
-or below the erythema threshold (46.2%) — so it is UV biology, not a batch effect, which makes
+The UV signature **collapses to chance when the same dose is delivered through sunscreen** (49.4%)
+or below the erythema threshold (44.8%) — so it is UV biology, not a batch effect, which makes
 the nutrient null more informative rather than less.
 
 **6. A model beat the mean, and that was the problem.**

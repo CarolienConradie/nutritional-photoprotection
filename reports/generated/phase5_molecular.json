@@ -8,7 +8,7 @@
   "fdr_threshold": 0.05,
   "min_log2_expression": 4.0,
   "probes_annotated": 53981,
-  "probes_with_position": 33583,
+  "probes_with_position": 33133,
   "groups": {
     "irradiated_untreated": 18,
     "irradiated_vitaminD": 14,
@@ -37,11 +37,11 @@
   "enrichment_up": [
     {
       "pathway": "Cornified envelope / barrier",
-      "genes_in_pathway": 24,
+      "genes_in_pathway": 23,
       "hits_in_pathway": 11,
-      "expected": 1.36,
-      "odds_ratio": 14.21,
-      "p_value": 2.34920018259e-08,
+      "expected": 1.24,
+      "odds_ratio": 16.21,
+      "p_value": 8.05626438667e-09,
       "skipped": false,
       "hit_genes": [
         "IVL",
@@ -56,15 +56,15 @@
         "SPRR2B",
         "TGM1"
       ],
-      "adjusted_p_value": 2.34920018259e-07
+      "adjusted_p_value": 8.05626438667e-08
     },
     {
       "pathway": "DNA damage and repair",
-      "genes_in_pathway": 19,
+      "genes_in_pathway": 18,
       "hits_in_pathway": 8,
-      "expected": 1.08,
-      "odds_ratio": 12.18,
-      "p_value": 4.5107958716e-06,
+      "expected": 0.97,
+      "odds_ratio": 14.11,
+      "p_value": 1.90156323185e-06,
       "skipped": false,
       "hit_genes": [
         "CDKN1A",
@@ -76,99 +76,99 @@
         "PPM1D",
         "SESN2"
       ],
-      "adjusted_p_value": 2.2553979358e-05
+      "adjusted_p_value": 9.50781615925e-06
     },
     {
       "pathway": "COX / prostaglandin",
-      "genes_in_pathway": 21,
-      "hits_in_pathway": 4,
-      "expected": 1.19,
-      "odds_ratio": 3.92,
-      "p_value": 0.028472917546,
+      "genes_in_pathway": 23,
+      "hits_in_pathway": 5,
+      "expected": 1.24,
+      "odds_ratio": 4.88,
+      "p_value": 0.00678874666381,
       "skipped": false,
       "hit_genes": [
         "PLA2G2A",
         "PTGES",
         "PTGIS",
-        "PTGS2"
+        "PTGS2",
+        "TBXAS1"
       ],
-      "adjusted_p_value": 0.0849576803796
+      "adjusted_p_value": 0.022629155546
+    },
+    {
+      "pathway": "Inflammatory cytokines",
+      "genes_in_pathway": 14,
+      "hits_in_pathway": 2,
+      "expected": 0.76,
+      "odds_ratio": 2.92,
+      "p_value": 0.173010506817,
+      "skipped": false,
+      "hit_genes": [
+        "CXCL10",
+        "IL36G"
+      ],
+      "adjusted_p_value": 0.333278546651
     },
     {
       "pathway": "NF-kB signalling",
-      "genes_in_pathway": 13,
-      "hits_in_pathway": 3,
-      "expected": 0.74,
-      "odds_ratio": 5.0,
-      "p_value": 0.0339830721518,
+      "genes_in_pathway": 15,
+      "hits_in_pathway": 2,
+      "expected": 0.81,
+      "odds_ratio": 2.7,
+      "p_value": 0.192864104782,
       "skipped": false,
       "hit_genes": [
         "NFKB2",
-        "NFKBIA",
-        "TRAF2"
+        "NFKBIA"
       ],
-      "adjusted_p_value": 0.0849576803796
+      "adjusted_p_value": 0.333278546651
     },
     {
       "pathway": "Oxidative stress response",
-      "genes_in_pathway": 15,
-      "hits_in_pathway": 3,
-      "expected": 0.85,
-      "odds_ratio": 4.16,
-      "p_value": 0.0497127783299,
+      "genes_in_pathway": 16,
+      "hits_in_pathway": 2,
+      "expected": 0.86,
+      "odds_ratio": 2.5,
+      "p_value": 0.212987942954,
       "skipped": false,
       "hit_genes": [
         "GPX1",
-        "HMOX1",
-        "SOD2"
+        "HMOX1"
       ],
-      "adjusted_p_value": 0.0994255566598
+      "adjusted_p_value": 0.333278546651
     },
     {
       "pathway": "Lipid metabolism",
       "genes_in_pathway": 17,
       "hits_in_pathway": 2,
-      "expected": 0.96,
-      "odds_ratio": 2.22,
-      "p_value": 0.250757728048,
+      "expected": 0.92,
+      "odds_ratio": 2.34,
+      "p_value": 0.233294982656,
       "skipped": false,
       "hit_genes": [
         "ALOX12B",
         "PPARD"
       ],
-      "adjusted_p_value": 0.417929546746
-    },
-    {
-      "pathway": "Inflammatory cytokines",
-      "genes_in_pathway": 12,
-      "hits_in_pathway": 1,
-      "expected": 0.68,
-      "odds_ratio": 1.51,
-      "p_value": 0.504053835921,
-      "skipped": false,
-      "hit_genes": [
-        "IL36G"
-      ],
-      "adjusted_p_value": 0.720076908459
+      "adjusted_p_value": 0.333278546651
     },
     {
       "pathway": "Dermal extracellular matrix",
-      "genes_in_pathway": 16,
+      "genes_in_pathway": 15,
       "hits_in_pathway": 1,
-      "expected": 0.91,
-      "odds_ratio": 1.11,
-      "p_value": 0.607475732189,
+      "expected": 0.81,
+      "odds_ratio": 1.25,
+      "p_value": 0.565427054724,
       "skipped": false,
       "hit_genes": [
-        "MMP9"
+        "MMP1"
       ],
-      "adjusted_p_value": 0.759344665236
+      "adjusted_p_value": 0.706783818406
     },
     {
       "pathway": "Vitamin D signalling",
-      "genes_in_pathway": 9,
+      "genes_in_pathway": 10,
       "hits_in_pathway": 0,
-      "expected": 0.51,
+      "expected": 0.54,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -177,9 +177,9 @@
     },
     {
       "pathway": "Melanogenesis / pigmentation",
-      "genes_in_pathway": 10,
+      "genes_in_pathway": 8,
       "hits_in_pathway": 0,
-      "expected": 0.57,
+      "expected": 0.43,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -190,65 +190,75 @@
   "enrichment_down": [
     {
       "pathway": "Dermal extracellular matrix",
-      "genes_in_pathway": 16,
-      "hits_in_pathway": 6,
-      "expected": 0.45,
-      "odds_ratio": 20.9,
-      "p_value": 3.07991915436e-06,
+      "genes_in_pathway": 15,
+      "hits_in_pathway": 5,
+      "expected": 0.4,
+      "odds_ratio": 18.38,
+      "p_value": 3.21608096027e-05,
       "skipped": false,
       "hit_genes": [
         "CCDC80",
         "CILP",
         "COL1A2",
         "DCN",
-        "POSTN",
-        "TIMP2"
+        "POSTN"
       ],
-      "adjusted_p_value": 3.07991915436e-05
+      "adjusted_p_value": 0.000321608096027
     },
     {
       "pathway": "COX / prostaglandin",
-      "genes_in_pathway": 21,
+      "genes_in_pathway": 23,
       "hits_in_pathway": 2,
-      "expected": 0.59,
-      "odds_ratio": 3.64,
-      "p_value": 0.11735495209,
+      "expected": 0.61,
+      "odds_ratio": 3.48,
+      "p_value": 0.124900427511,
       "skipped": false,
       "hit_genes": [
         "HPGDS",
         "PTGDS"
       ],
-      "adjusted_p_value": 0.586774760448
-    },
-    {
-      "pathway": "Vitamin D signalling",
-      "genes_in_pathway": 9,
-      "hits_in_pathway": 1,
-      "expected": 0.25,
-      "odds_ratio": 4.31,
-      "p_value": 0.227084293325,
-      "skipped": false,
-      "hit_genes": [
-        "RXRA"
-      ],
-      "adjusted_p_value": 0.622245131593
+      "adjusted_p_value": 0.593378199687
     },
     {
       "pathway": "Melanogenesis / pigmentation",
-      "genes_in_pathway": 10,
+      "genes_in_pathway": 8,
       "hits_in_pathway": 1,
-      "expected": 0.28,
-      "odds_ratio": 3.83,
-      "p_value": 0.248898052637,
+      "expected": 0.21,
+      "odds_ratio": 5.21,
+      "p_value": 0.194872594399,
       "skipped": false,
       "hit_genes": [
         "DCT"
       ],
-      "adjusted_p_value": 0.622245131593
+      "adjusted_p_value": 0.593378199687
+    },
+    {
+      "pathway": "Vitamin D signalling",
+      "genes_in_pathway": 10,
+      "hits_in_pathway": 1,
+      "expected": 0.27,
+      "odds_ratio": 4.05,
+      "p_value": 0.237351279875,
+      "skipped": false,
+      "hit_genes": [
+        "RXRA"
+      ],
+      "adjusted_p_value": 0.593378199687
     },
     {
       "pathway": "NF-kB signalling",
-      "genes_in_pathway": 13,
+      "genes_in_pathway": 15,
+      "hits_in_pathway": 0,
+      "expected": 0.4,
+      "odds_ratio": 0.0,
+      "p_value": 1.0,
+      "skipped": false,
+      "hit_genes": [],
+      "adjusted_p_value": 1.0
+    },
+    {
+      "pathway": "Inflammatory cytokines",
+      "genes_in_pathway": 14,
       "hits_in_pathway": 0,
       "expected": 0.37,
       "odds_ratio": 0.0,
@@ -258,21 +268,10 @@
       "adjusted_p_value": 1.0
     },
     {
-      "pathway": "Inflammatory cytokines",
-      "genes_in_pathway": 12,
-      "hits_in_pathway": 0,
-      "expected": 0.34,
-      "odds_ratio": 0.0,
-      "p_value": 1.0,
-      "skipped": false,
-      "hit_genes": [],
-      "adjusted_p_value": 1.0
-    },
-    {
       "pathway": "Oxidative stress response",
-      "genes_in_pathway": 15,
+      "genes_in_pathway": 16,
       "hits_in_pathway": 0,
-      "expected": 0.42,
+      "expected": 0.43,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -281,9 +280,9 @@
     },
     {
       "pathway": "DNA damage and repair",
-      "genes_in_pathway": 19,
+      "genes_in_pathway": 18,
       "hits_in_pathway": 0,
-      "expected": 0.54,
+      "expected": 0.48,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -294,7 +293,7 @@
       "pathway": "Lipid metabolism",
       "genes_in_pathway": 17,
       "hits_in_pathway": 0,
-      "expected": 0.48,
+      "expected": 0.45,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -303,9 +302,9 @@
     },
     {
       "pathway": "Cornified envelope / barrier",
-      "genes_in_pathway": 24,
+      "genes_in_pathway": 23,
       "hits_in_pathway": 0,
-      "expected": 0.68,
+      "expected": 0.61,
       "odds_ratio": 0.0,
       "p_value": 1.0,
       "skipped": false,
@@ -356,11 +355,11 @@
     },
     {
       "gene": "CDKN1A",
-      "probe_id": "17008007",
-      "c1_log2_fold_change": 0.610086312117,
-      "c1_adjusted_p": 0.0196074326766,
-      "c2_log2_fold_change": 0.181895695266,
-      "c2_adjusted_p": 0.708049383075
+      "probe_id": "17007982",
+      "c1_log2_fold_change": -0.417490973272,
+      "c1_adjusted_p": 0.268304119942,
+      "c2_log2_fold_change": -0.308443131279,
+      "c2_adjusted_p": 0.563334207483
     }
   ]
 }
