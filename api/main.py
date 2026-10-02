@@ -123,6 +123,16 @@ def design_gradient():
     return _report("phase4_effects.json").get("uncontrolled", [])
 
 
+@app.get("/api/robustness")
+def robustness():
+    """Does the design gradient survive dropping any one trial?
+
+    Leave-one-trial-out on the three stratum medians, not a leave-one-out meta-analysis:
+    the synthesis computes no pooled estimate to perturb. See src/meta_analysis/robustness.py
+    """
+    return _report("phase4_robustness.json")
+
+
 @app.get("/api/molecular")
 def molecular():
     r = _report("phase5_molecular.json")

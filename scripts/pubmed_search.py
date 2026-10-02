@@ -16,6 +16,10 @@ import urllib.request
 
 from _ncbi import request_interval, tool_params
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from src.screening.queries import QUERIES
+
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 RAW = pathlib.Path("data/raw/pubmed")
 RAW.mkdir(parents=True, exist_ok=True)
@@ -24,20 +28,6 @@ TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
 TOOL = tool_params()
 PAUSE = request_interval()
 
-QUERIES = {
- "q01_med_omega3": '"minimal erythema dose"[tiab] AND (omega-3[tiab] OR n-3[tiab] OR EPA[tiab] OR DHA[tiab] OR "fish oil"[tiab] OR eicosapentaenoic[tiab] OR docosahexaenoic[tiab])',
- "q02_med_linoleic": '"minimal erythema dose"[tiab] AND (linoleic[tiab] OR omega-6[tiab] OR n-6[tiab] OR PUFA[tiab] OR "polyunsaturated"[tiab] OR arachidonic[tiab])',
- "q03_med_antioxidant": '"minimal erythema dose"[tiab] AND (antioxidant*[tiab] OR carotenoid*[tiab] OR "beta-carotene"[tiab] OR lycopene[tiab] OR "vitamin E"[tiab] OR "vitamin C"[tiab] OR tocopherol[tiab] OR polyphenol*[tiab] OR flavanol*[tiab])',
- "q04_med_any_supp": '"minimal erythema dose"[tiab] AND (supplement*[tiab] OR diet*[tiab] OR nutrition*[tiab] OR oral[tiab]) AND humans[mh]',
- "q05_uv_erythema_diet": '(erythema[tiab] AND (ultraviolet[tiab] OR UV[tiab] OR "solar simulated"[tiab])) AND (diet*[tiab] OR nutrition*[tiab] OR supplement*[tiab]) AND humans[mh]',
- "q06_fattyacid_skin_uv": '(("fatty acid"[tiab] OR "fatty acids"[tiab]) AND skin[tiab] AND (ultraviolet[tiab] OR UV[tiab])) AND humans[mh]',
- "q07_photoprotection_nutrition": '("systemic photoprotection"[tiab] OR "oral photoprotection"[tiab] OR "nutritional photoprotection"[tiab] OR "dietary photoprotection"[tiab])',
- "q08_epa_sunburn": '(eicosapentaenoic[tiab] OR "fish oil"[tiab] OR omega-3[tiab]) AND (sunburn[tiab] OR "UV-induced"[tiab] OR photosensitivit*[tiab] OR "solar simulated radiation"[tiab]) AND humans[mh]',
- "q09_carotenoid_uv_human": '(carotenoid*[tiab] OR "beta-carotene"[tiab] OR lycopene[tiab] OR lutein[tiab] OR astaxanthin[tiab]) AND (erythema[tiab] OR "UV protection"[tiab] OR photoprotect*[tiab]) AND humans[mh]',
- "q10_uv_p53_diet": '(ultraviolet[tiab] OR UV[tiab]) AND skin[tiab] AND (p53[tiab] OR "DNA damage"[tiab] OR "thymine dimer"[tiab] OR "cyclobutane pyrimidine"[tiab]) AND (omega-3[tiab] OR "fish oil"[tiab] OR EPA[tiab] OR supplement*[tiab] OR antioxidant*[tiab]) AND humans[mh]',
- "q11_reviews": '(("minimal erythema dose"[tiab] OR photoprotect*[tiab]) AND (diet*[tiab] OR nutrition*[tiab] OR supplement*[tiab] OR "fatty acid*"[tiab] OR antioxidant*[tiab])) AND (systematic[sb] OR meta-analysis[pt] OR review[pt])',
- "q12_uv_prostaglandin_skin": '(ultraviolet[tiab] OR UV[tiab]) AND skin[tiab] AND (prostaglandin*[tiab] OR "PGE2"[tiab] OR "lipid mediator*"[tiab] OR eicosanoid*[tiab]) AND humans[mh]',
-}
 
 def eutil(endpoint: str, params: dict) -> str:
     q = urllib.parse.urlencode({**TOOL, **params})

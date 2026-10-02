@@ -46,6 +46,14 @@ What it does support is stratification — by design, by ingredient count, by nu
 and that stratification produced the project's most robust finding: reported MED gain shrinks
 monotonically as design improves.
 
+That claim is now tested against removal as well as addition. `scripts/run_phase4_robustness.py`
+drops each trial family in turn — by family, never by publication, so a companion paper cannot
+leave its own experiment's arms behind — and recomputes the three stratum medians. The ordering
+holds in all 10 runs and no run empties a stratum. Two deliberate choices: an ordering over
+fewer than three populated strata is reported as *undefined* rather than counted as a survival,
+and this is not a leave-one-out meta-analysis, because there is no pooled estimate here to
+perturb. The direction is robust; the magnitude is not, and the report says so.
+
 ## Effect measures
 
 | Measure | When used |

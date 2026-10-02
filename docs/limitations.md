@@ -27,6 +27,15 @@ not.
   publication-bias concern.
 * **Three GEO queries hit a retrieval cap**, so molecular dataset recall is partial. The
   `truncated` flag in `lit.search_queries` records which.
+* **The committed corpus under-recalls the current search.** The PubMed searches originally
+  truncated at a retmax cap; the paging fix in `51513cb` lifted it, but the corpus was never
+  re-run afterwards. The first living-review run measured the shortfall: `q11_reviews` now
+  returns 519 records against the 500 recorded in the PRISMA output, `g08_nutrient_med_broad`
+  507 against 300, and `q10_uv_p53_diet` 308 — **211 records the corpus has never screened**,
+  of which only 11 were published in the last two years. The rest are a retrieval backlog
+  reaching back to the 1960s. They are candidates for screening, not findings, and none has
+  been extracted; until that backlog is screened, the search is more complete in code than
+  in the database.
 * **Reference chasing has not been performed** from the 27 identified reviews, and would likely
   add pre-1990 studies.
 
@@ -41,6 +50,15 @@ not.
   replicated because no second dataset exists.
 * **Risk of bias was assessed structurally** — design, blinding, control, baseline balance —
   rather than by two independent raters, so no inter-rater agreement can be reported.
+* **No formal RoB 2 or ROBINS-I assessment was carried out.** The two frameworks supplied the
+  domains the structural appraisal looks at, and the concerns it found are recorded as the
+  downgrade rationale on each conclusion — but there is no per-outcome, per-domain judgement
+  with a named assessor and a date. `lit.rob_assessments` and `lit.rob_domain_judgements` are
+  in the schema and hold no rows. `docs/inclusion_exclusion_criteria.md` was written as a
+  protocol and says uncontrolled designs "are included and assessed with ROBINS-I"; that is
+  the intended design, not a description of work completed. The pre-specified
+  controlled-designs-only sensitivity analysis promised alongside it *was* done — it is the
+  design-stratum table in `PHASE4_synthesis.md`.
 * **Curated pathway sets, not a genome-wide screen.** Enrichment answers a narrower question
   than it would with GO or KEGG.
 

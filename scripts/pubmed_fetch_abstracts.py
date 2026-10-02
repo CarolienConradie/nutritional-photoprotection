@@ -1,4 +1,10 @@
-"""Fetch abstracts + MeSH + publication types for every candidate PMID."""
+"""Fetch abstracts + MeSH + publication types for every candidate PMID.
+
+The retry loop and the XML parsing live in src/screening/pubmed.py so that the
+living-review job parses newly published records exactly the way the original corpus was
+parsed. Verified against the committed XML: re-parsing all 12 responses reproduces every
+field of all 2,117 records.
+"""
 from __future__ import annotations
 
 import datetime
@@ -6,13 +12,12 @@ import json
 import pathlib
 import sys
 import time
-import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
 
 from _ncbi import request_interval, tool_params
 
-BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from src.screening.pubmed import chunked, efetch_xml, parse_efetch
 
 TOOL = tool_params()
 PAUSE = request_interval()
@@ -22,41 +27,15 @@ TODAY = datetime.datetime.now(datetime.UTC).date().isoformat()
 pmids = [r["pmid"] for r in json.load(open(RAW / "candidate_register.json"))]
 print(f"fetching {len(pmids)} abstracts", file=sys.stderr)
 
-def efetch(chunk):
-    q = urllib.parse.urlencode({**TOOL, "db": "pubmed", "id": ",".join(chunk),
-                                "retmode": "xml", "rettype": "abstract"})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(f"{BASE}/efetch.fcgi?{q}", timeout=120) as r:
-                return r.read().decode()
-        except Exception as e:
-            if attempt == 3: raise
-            print(f"  retry {attempt+1} ({e})", file=sys.stderr)
-            time.sleep(3 * (attempt + 1))
-
 records = {}
-for i in range(0, len(pmids), 200):
-    chunk = pmids[i:i+200]
-    xml = efetch(chunk)
-    (RAW / f"abstracts.{i:05d}.xml").write_text(xml)
-    root = ET.fromstring(xml)
-    for art in root.iter("PubmedArticle"):
-        pmid = art.findtext(".//PMID")
-        abstract = " ".join(
-            (("" if t.get("Label") in (None, "") else t.get("Label") + ": ") + "".join(t.itertext()))
-            for t in art.iter("AbstractText")
-        ).strip()
-        records[pmid] = {
-            "pmid": pmid,
-            "title": "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else "",
-            "abstract": abstract,
-            "mesh": [d.text for d in art.iter("DescriptorName")],
-            "pubtypes": [p.text for p in art.iter("PublicationType")],
-            "journal": art.findtext(".//Journal/Title") or "",
-            "year": art.findtext(".//PubDate/Year") or art.findtext(".//PubDate/MedlineDate") or "",
-            "retrieval_date": TODAY,
-        }
-    print(f"  {i+len(chunk)}/{len(pmids)}", file=sys.stderr)
+done = 0
+for chunk in chunked(pmids):
+    xml = efetch_xml(chunk, tool=TOOL)
+    # The raw response is kept so the parse is reproducible without re-querying NCBI.
+    (RAW / f"abstracts.{done:05d}.xml").write_text(xml)
+    records.update(parse_efetch(xml, retrieved=TODAY))
+    done += len(chunk)
+    print(f"  {done}/{len(pmids)}", file=sys.stderr)
     time.sleep(PAUSE)
 
 json.dump(records, open(RAW / "abstracts.json", "w"), indent=1)

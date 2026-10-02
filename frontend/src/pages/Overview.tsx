@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { useApi, num, pct } from "../lib/api";
+import { useApi, num, pct , STATIC_API } from "../lib/api";
 import { approx, designStrata, excludesZero, median, type Effect, type Uncontrolled } from "../lib/stats";
 import { Loading, PageHead } from "../components/UI";
 
@@ -74,7 +74,10 @@ export default function Overview() {
         title="Can what you eat change how your skin responds to UV?"
         lede={<>This project collects every human trial that tested a nutrient against sunburn,
           measured as the <strong>minimal erythema dose (MED)</strong>: the smallest UV dose that
-          visibly reddens skin. Every figure here is a live query against the evidence database.</>}
+          visibly reddens skin. Every figure here comes from the evidence database —{" "}
+          {STATIC_API
+            ? "exported to this page at build time, with the date and commit shown above."
+            : "queried live, with nothing hard-coded in this interface."}</>}
         note={<><strong>Not medical advice.</strong> A higher burn threshold does not mean less
           UV damage — one included trial reported <em>increased</em> damage to skin lipids
           alongside a raised threshold. Nothing here supports diet as a substitute for sun
