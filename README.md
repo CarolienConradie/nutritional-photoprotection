@@ -375,6 +375,17 @@ python3 scripts/export_static_api.py --out frontend/dist/api
 That produces a self-contained directory: **26 JSON files, 523 KB, 888 KB including the app**.
 Verified by serving `frontend/dist` with `python3 -m http.server` and no API process running.
 
+**It is live at [nutritional-photoprotection-demo.vercel.app](https://nutritional-photoprotection-demo.vercel.app)**
+(Vercel project `nutritional-photoprotection-demo`). Vercel cannot reach the evidence database,
+so the directory is built here and uploaded as it is:
+
+```bash
+cp deploy/vercel-static.json frontend/dist/vercel.json   # page routes + /api/<name> → <name>.json
+vercel deploy frontend/dist --prod --name nutritional-photoprotection-demo
+```
+
+Re-run the two build commands above first, so the snapshot date and commit move with it.
+
 Two things change, and the build says so on every page rather than pretending otherwise:
 
 * **It is a snapshot.** A banner carries the export date and the commit it came from, and the
