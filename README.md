@@ -466,4 +466,4 @@ increasing UV exposure on the basis of diet.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT for the code — see [`LICENSE`](LICENSE). The source publications and the NCBI, USDA and NHANES data keep their own terms — see [`DATA_LICENSE.md`](DATA_LICENSE.md).
