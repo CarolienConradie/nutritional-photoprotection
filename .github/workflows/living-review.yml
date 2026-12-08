@@ -52,7 +52,7 @@ jobs:
           # Identifies the caller to NCBI, as they ask automated clients to do. Raising the
           # rate limit needs NCBI_API_KEY, which is free and needs no card; without it the
           # client paces itself at 3 requests/second.
-          NCBI_EMAIL: ${{ vars.NCBI_EMAIL }}
+          NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: |
           set +e

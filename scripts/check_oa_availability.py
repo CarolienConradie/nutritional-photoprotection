@@ -17,6 +17,9 @@ import xml.etree.ElementTree as ET
 from _ncbi import CONTACT_EMAIL
 
 EMAIL = CONTACT_EMAIL
+if not EMAIL:
+    # Unpaywall refuses requests without one, so stop before making any.
+    sys.exit("Set NCBI_EMAIL: Unpaywall needs a contact email on every request.")
 OUT = pathlib.Path("data/metadata/oa_availability.json")
 
 def unpaywall(doi):

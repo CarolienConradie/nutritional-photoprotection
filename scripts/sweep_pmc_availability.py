@@ -11,6 +11,8 @@ import time
 import urllib.parse
 import urllib.request
 
+from _ncbi import tool_params
+
 CONV = "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/"
 core = json.load(open("data/core_candidates.json"))
 already = json.load(open("data/metadata/fulltext_sources.json"))
@@ -20,8 +22,7 @@ pmids = [r["pmid"] for r in core]
 out = {}
 for i in range(0, len(pmids), 100):
     chunk = pmids[i:i+100]
-    q = urllib.parse.urlencode({"ids": ",".join(chunk), "format": "json",
-                                "tool": "npi", "email": "you@example.com"})
+    q = urllib.parse.urlencode({"ids": ",".join(chunk), "format": "json", **tool_params()})
     with urllib.request.urlopen(f"{CONV}?{q}", timeout=60) as f:
         recs = json.loads(f.read().decode()).get("records", [])
     for r in recs:

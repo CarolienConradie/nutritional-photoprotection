@@ -10,6 +10,9 @@ card, and is created from an NCBI account at
 https://www.ncbi.nlm.nih.gov/account/settings/. Set NCBI_API_KEY to use it; nothing here
 requires one.
 
+The contact email comes from NCBI_EMAIL and is left out of every request when it is
+unset; no address is written into the code.
+
 Imported as `from _ncbi import ...` -- these scripts are run as `python3 scripts/x.py`, so
 their own directory is on sys.path.
 """
@@ -18,13 +21,15 @@ from __future__ import annotations
 import os
 
 TOOL_NAME = "nutritional-photoprotection"
-CONTACT_EMAIL = os.environ.get("NCBI_EMAIL", "you@example.com")
+CONTACT_EMAIL = os.environ.get("NCBI_EMAIL") or None
 API_KEY = os.environ.get("NCBI_API_KEY") or None
 
 
 def tool_params() -> dict[str, str]:
     """The identifying parameters to merge into every E-utilities request."""
-    params = {"tool": TOOL_NAME, "email": CONTACT_EMAIL}
+    params = {"tool": TOOL_NAME}
+    if CONTACT_EMAIL:
+        params["email"] = CONTACT_EMAIL
     if API_KEY:
         params["api_key"] = API_KEY
     return params
@@ -41,4 +46,5 @@ def request_interval() -> float:
 
 def user_agent() -> str:
     """For the plain-HTTP fetchers that are not hitting E-utilities."""
-    return f"{TOOL_NAME}/1.0 (systematic review; {CONTACT_EMAIL})"
+    contact = f"; {CONTACT_EMAIL}" if CONTACT_EMAIL else ""
+    return f"{TOOL_NAME}/1.0 (systematic review{contact})"
