@@ -100,7 +100,7 @@ def split_by_recency(records: Sequence[NewRecord], *, run_year: int,
     """Separate recently published records from an older retrieval backlog.
 
     The distinction matters because "new to the baseline" and "newly published" are not the
-    same thing. Lifting the ESearch retmax cap (commit 51513cb) made three queries return
+    same thing. Lifting the ESearch retmax cap (commit 474d682) made three queries return
     519, 507 and 308 records where they had been truncated to 500, 300 and 300 -- so the
     first run after that fix surfaces records from the 1960s. Calling those new publications
     would be wrong.
