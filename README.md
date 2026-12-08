@@ -310,7 +310,7 @@ python3 scripts/generate_coverage_report.py
 python3 scripts/generate_evidence_grades.py
 python3 scripts/generate_data_dictionary.py
 
-NPI_TEST_DSN='dbname=npi_test' pytest tests -q   # 159 tests, none skipped
+NPI_TEST_DSN='dbname=npi_test' pytest tests -q   # 226 tests, none skipped
 ```
 
 ## Running the dashboard
@@ -344,8 +344,8 @@ NCBI is not a defect here).
 **It is cheap because it is incremental.** The baseline
 (`data/metadata/living_review_baseline.json`, 2,117 PMIDs, 29 KB) is committed, so a run
 makes 20 ESearch calls that return ids only and fetches abstracts just for the PMIDs it has
-never seen. A measured live run took **23 seconds**. Twelve runs a year against 2,000 free
-private-repo minutes a month.
+never seen. A measured live run took **23 seconds**, and Actions minutes are free on a public
+repository.
 
 **What it is not.** Screening is rule-based on title and abstract only, so a candidate is a
 record for a human to read — not an included study. Nothing it finds enters the database,
@@ -354,7 +354,7 @@ contract by hand. The report says all of this every time.
 
 **Its first run found a recall backlog, not new literature.** 211 records were unseen, but
 only 11 were published in the last two years. Lifting the ESearch retmax cap (commit
-`51513cb`) uncapped three queries — `q11_reviews` now returns 519 where it was truncated at
+`474d682`) uncapped three queries — `q11_reviews` now returns 519 where it was truncated at
 500, `g08_nutrient_med_broad` 507 where it kept 300, `q10_uv_p53_diet` 308 — and the corpus
 was never re-run afterwards. So the search reaches records it previously could not, some
 from the 1960s. The report separates recent publications from that backlog rather than
@@ -398,7 +398,7 @@ Two things change, and the build says so on every page rather than pretending ot
 it a deep link like `/synthesis` 404s on first load while in-app navigation to the same route
 works, which only shows up after publishing.
 
-**Nothing is published.** This builds and runs locally; no host is configured.
+The build itself needs no host: `frontend/dist` serves the same way from any static server.
 
 ## Reports
 
@@ -427,7 +427,7 @@ Design docs: [methodology](docs/methodology.md) · [limitations](docs/limitation
 
 ## Engineering notes
 
-* **159 tests.** Schema-integrity tests assert the database *physically refuses* to store
+* **226 tests.** Schema-integrity tests assert the database *physically refuses* to store
   malformed evidence: a companion paper cannot double-enter the synthesis set, an erythema
   outcome cannot exist without its UV protocol, a value digitised from a figure cannot be marked
   high confidence.

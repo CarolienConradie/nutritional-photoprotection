@@ -28,7 +28,7 @@ not.
 * **Three GEO queries hit a retrieval cap**, so molecular dataset recall is partial. The
   `truncated` flag in `lit.search_queries` records which.
 * **The committed corpus under-recalls the current search.** The PubMed searches originally
-  truncated at a retmax cap; the paging fix in `51513cb` lifted it, but the corpus was never
+  truncated at a retmax cap; the paging fix in `474d682` lifted it, but the corpus was never
   re-run afterwards. The first living-review run measured the shortfall: `q11_reviews` now
   returns 519 records against the 500 recorded in the PRISMA output, `g08_nutrient_med_broad`
   507 against 300, and `q10_uv_p53_diet` 308 — **211 records the corpus has never screened**,

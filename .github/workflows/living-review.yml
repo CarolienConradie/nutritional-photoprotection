@@ -5,7 +5,7 @@ name: Living review
 #
 # Cost: 20 ESearch calls return ids only, and abstracts are fetched just for PMIDs the
 # committed baseline has not seen -- so a quiet month is ~20 requests and about a minute of
-# runner time. Twelve runs a year against 2,000 free private-repo minutes a month.
+# runner time. Actions minutes are free on a public repository.
 on:
   schedule:
     # 06:00 UTC on the 1st. GitHub disables scheduled workflows on a repository with no
