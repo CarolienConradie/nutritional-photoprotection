@@ -22,8 +22,7 @@ export default function SnapshotNotice() {
       <div className="max-w-[1140px] mx-auto px-6 py-2 text-[12.5px] text-[var(--color-muted)]">
         <strong className="text-[var(--color-ink)]">Static snapshot.</strong>{" "}
         Exported {day} from commit <code>{data.commit}</code> — these are the API's answers at
-        that moment, not live queries. Food search covers the top {data.foods_limit} foods per
-        nutrient rather than all 7,730.
+        that moment, not live queries.
       </div>
     </div>
   );

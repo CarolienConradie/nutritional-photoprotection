@@ -6,7 +6,6 @@ import Evidence from "./pages/Evidence";
 import MetaAnalysis from "./pages/MetaAnalysis";
 import Nutrients from "./pages/Nutrients";
 import Molecular from "./pages/Molecular";
-import Foods from "./pages/Foods";
 import Population from "./pages/Population";
 import Conclusions from "./pages/Conclusions";
 
@@ -17,7 +16,6 @@ const NAV = [
   ["/fatty-acids", "Fatty acids"],
   ["/antioxidants", "Antioxidants"],
   ["/molecular", "Molecular"],
-  ["/foods", "Food explorer"],
   ["/population", "Population"],
   ["/conclusions", "Conclusions"],
 ] as const;
@@ -77,7 +75,6 @@ export default function App() {
             <Route path="/fatty-acids" element={<Nutrients kind="fatty" />} />
             <Route path="/antioxidants" element={<Nutrients kind="antioxidant" />} />
             <Route path="/molecular" element={<Molecular />} />
-            <Route path="/foods" element={<Foods />} />
             <Route path="/population" element={<Population />} />
             <Route path="/conclusions" element={<Conclusions />} />
             <Route path="*" element={<Navigate to="/" replace />} />
