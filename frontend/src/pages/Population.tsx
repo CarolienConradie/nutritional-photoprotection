@@ -19,7 +19,16 @@ export default function Population() {
   const la = data.intake.find((i) => i.nutrient_code === "LA");
   const medEpaDha = combined && +combined.p50 > 0 ? +combined.p50 : null;
   const p95EpaDha = combined ? +combined.p95 : null;
-  const TRIAL = 4.0;
+  // EPA and DHA summed per trial, as on the Overview, so the dose and the intake percentile
+  // describe the same exposure. Read from the data: a typed 4.0 here once stood in for a range.
+  const perTrial = new Map<string, number>();
+  for (const d of data.trial_doses) {
+    if (d.nutrient_code === "EPA" || d.nutrient_code === "DHA")
+      perTrial.set(d.family_key, (perTrial.get(d.family_key) ?? 0) + +d.dose);
+  }
+  const doses = [...perTrial.values()];
+  const LOW = doses.length ? Math.min(...doses) : null;
+  const TRIAL = doses.length ? Math.max(...doses) : null;
 
   return (
     <>
@@ -29,21 +38,24 @@ export default function Population() {
         note={<>Single 24-hour recall understates habitual intake of episodically eaten foods such
           as oily fish, so the upper percentiles for EPA and DHA should be read as a lower bound.</>} />
 
-      {medEpaDha !== null && p95EpaDha !== null && (
+      {medEpaDha !== null && p95EpaDha !== null && TRIAL !== null && (
         <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
           <Stat value={`${medEpaDha.toFixed(3)} g`} label="median EPA+DHA intake per day" />
           <Stat value={`${p95EpaDha!.toFixed(3)} g`} label="95th percentile EPA+DHA per day" />
-          <Stat value={`${TRIAL} g`} label="typical trial dose of EPA per day" highlight />
+          <Stat value={`${num(TRIAL, 1)} g`} label="highest trial dose of EPA+DHA per day" highlight />
           <Stat value={`${Math.round(TRIAL / medEpaDha)}×`}
-            label="the trial dose, as a multiple of median intake" highlight />
+            label="the highest dose, as a multiple of median intake" highlight />
         </div>
       )}
 
       <Panel className="mt-4">
         <p className="text-sm text-[var(--color-muted)] max-w-[82ch]">
-          The omega-3 trials used roughly{" "}
-          <strong>{medEpaDha ? `${Math.round(TRIAL / medEpaDha)}×` : "many times"} the median
-          habitual EPA+DHA intake</strong>{combined && +combined.p99 < TRIAL
+          {LOW !== null && TRIAL !== null
+            ? <>The omega-3 trials gave {num(LOW, 1)}–{num(TRIAL, 1)} g of EPA+DHA a day. The
+              highest is roughly{" "}</>
+            : <>The omega-3 trials used roughly{" "}</>}
+          <strong>{medEpaDha && TRIAL ? `${Math.round(TRIAL / medEpaDha)}×` : "many times"} the median
+          habitual EPA+DHA intake</strong>{combined && TRIAL !== null && +combined.p99 < TRIAL
             ? <>, and more than the 99th percentile of the population</>
             : null}. Whatever those trials measured, they were measuring a{" "}
           <strong>pharmacological dose, not a diet</strong>. Any conclusion drawn from them

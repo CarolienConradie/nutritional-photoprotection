@@ -96,9 +96,9 @@ extract (g = +0.71) — and each carries a specific design caveat: a baseline sk
 and open-label assessment with a placebo arm whose MED *fell*.
 
 **4. Trial doses are pharmacological, not dietary.**
-NHANES median EPA+DHA intake is **0.012 g/day**; the trials used **4–5 g/day** — roughly **333×**
-the median and above the 99th percentile. Matching a 4 g/day dose means eating **203 g of farmed
-Atlantic salmon every day**.
+NHANES median EPA+DHA intake is **0.012 g/day**; the omega-3 trials gave **1.4–4.0 g/day** of
+EPA+DHA. The highest dose is roughly **333×** the median and above the 99th percentile (2.7 g/day).
+Matching a 4 g/day dose means eating **203 g of farmed Atlantic salmon every day**.
 
 **5. UV moves 1,960 probes. Oral vitamin D moves none.**
 In GSE86406 — the only human dataset pairing an oral nutrient with a UV challenge and a

@@ -33,6 +33,17 @@ export default function Foods() {
     : `/api/foods?nutrient=${nutrient}&limit=25${query ? `&search=${encodeURIComponent(query)}` : ""}`;
   const { data: fetched, error } = useApi<Food[]>(qs);
   const { data: combined } = useApi<Combined[]>("/api/foods/combined?limit=12");
+  const { data: pop } = useApi<{ trial_doses: { nutrient_code: string; family_key: string; dose: number | string }[] }>("/api/population");
+  // EPA and DHA summed per trial, as on the Overview and Population pages.
+  const perTrial = new Map<string, number>();
+  for (const d of pop?.trial_doses ?? []) {
+    if (d.nutrient_code === "EPA" || d.nutrient_code === "DHA")
+      perTrial.set(d.family_key, (perTrial.get(d.family_key) ?? 0) + +d.dose);
+  }
+  const doses = [...perTrial.values()];
+  const doseRange = doses.length
+    ? `${num(Math.min(...doses), 1)}–${num(Math.max(...doses), 1)}`
+    : null;
 
   const data = !fetched ? fetched : !STATIC_API ? fetched : fetched
     .filter((f) => !query || f.description.toLowerCase().includes(query.toLowerCase()))
@@ -76,8 +87,9 @@ export default function Foods() {
             How much food matches a clinical trial dose?
           </h2>
           <p className="text-[var(--color-muted)] text-sm mb-3 max-w-[80ch]">
-            The omega-3 trials used 4–5 g/day of EPA. This is how much of each food, eaten{" "}
-            <em>every day</em>, would supply 4 g of EPA+DHA.
+            {doseRange && <>The omega-3 trials gave {doseRange} g of EPA+DHA a day. </>}
+            This is how much of each food, eaten <em>every day</em>, would supply 4 g of EPA+DHA,
+            the highest dose used.
           </p>
           <Panel>
             <Table head={["Food", "EPA+DHA per 100 g", "Daily portion for a 4 g dose"]}>
