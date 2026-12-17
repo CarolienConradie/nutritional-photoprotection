@@ -123,11 +123,28 @@ def main() -> int:
                       "rather than limma; array and targeted protein assays are not "
                       "interchangeable.",
     })
+    # Read from the data, not typed: an earlier typed line said "4-5 g/day" while the
+    # trials' recorded doses run 1.4-4.0 g/day. EPA and DHA are summed per trial, as on
+    # the dashboard, because that is the exposure the EPA+DHA intake percentile describes.
+    intake = q(a.dsn, """SELECT n_respondents, p50, p95 FROM ref.population_intake
+                         WHERE nutrient_code = 'EPA_DHA'""")[0]
+    epa = q(a.dsn, """
+        SELECT min(dose) AS lo, max(dose) AS hi FROM (
+          SELECT tf.family_key, sum(c.daily_dose_std_value) AS dose
+          FROM lit.intervention_components c
+          JOIN lit.interventions i USING (intervention_id)
+          JOIN lit.study_arms a USING (arm_id)
+          JOIN lit.trial_families tf USING (trial_family_id)
+          WHERE c.nutrient_code IN ('EPA', 'DHA') AND c.daily_dose_std_unit = 'g/day'
+            AND a.arm_role <> 'placebo_control'
+          GROUP BY tf.family_key) per_trial""")[0]
     G.append({
         "question": "Are clinical-trial nutrient exposures achievable through ordinary food?",
         "grade": "Moderate",
-        "basis": "NHANES 2021-2023 (n=8,860): median EPA+DHA intake 0.012 g/day, 95th percentile "
-                 "0.336 g/day, against trial doses of 4-5 g/day.",
+        "basis": f"NHANES 2021-2023 ({intake['n_respondents']:,} with complete day-1 recalls): "
+                 f"median EPA+DHA intake {float(intake['p50']):g} g/day, 95th percentile "
+                 f"{round(float(intake['p95']), 3):g} g/day, against trial doses of "
+                 f"{float(epa['lo']):.1f}-{float(epa['hi']):.1f} g/day of EPA+DHA.",
         "downgrades": "Single-day dietary recall underestimates habitual intake of episodically "
                       "consumed foods such as oily fish.",
     })

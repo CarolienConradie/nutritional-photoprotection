@@ -1,6 +1,6 @@
 # Evidence Grades
 
-Generated 2026-10-01 by `scripts/generate_evidence_grades.py`.
+Generated 2026-12-17 by `scripts/generate_evidence_grades.py`.
 Criteria: [`docs/evidence_grading.md`](../../docs/evidence_grading.md). Every figure
 cited below is a query result, so a grade cannot drift from its evidence.
 
@@ -35,7 +35,7 @@ cited below is a query result, so a grade cannot drift from its evidence.
 
 **Moderate**
 
-*Basis.* NHANES 2021-2023 (n=8,860): median EPA+DHA intake 0.012 g/day, 95th percentile 0.336 g/day, against trial doses of 4-5 g/day.
+*Basis.* NHANES 2021-2023 (6,694 with complete day-1 recalls): median EPA+DHA intake 0.012 g/day, 95th percentile 0.336 g/day, against trial doses of 1.4-4.0 g/day of EPA+DHA.
 
 *Downgraded for.* Single-day dietary recall underestimates habitual intake of episodically consumed foods such as oily fish.
 
